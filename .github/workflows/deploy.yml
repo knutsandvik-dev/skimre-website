@@ -38,8 +38,10 @@ jobs:
           PUBLIC_RELEASES_REPO: knutsandvik-dev/kornrom
         run: npm run fetch:releases
 
-      - name: Type check
-        run: npm run check
+      - name: Sync Astro types & type check
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npx astro sync && npm run check
 
       - name: Build site
         env:
