@@ -1,14 +1,16 @@
 ---
 title: Analogt fotografi
-description: Oversikt over analog arbeidsflyt med filmruller, tags og batch-eksport som TIFF.
+description: Oversikt over filmruller, filmtype-tags, negativkonvertering og rullbasert arbeidsflyt i SKIMRE.
 ---
 
-Oversikt over analog arbeidsflyt med filmruller, tags og batch-eksport som TIFF.
+SKIMRE behandler skannede filmruller som en fullverdig arbeidsflyt på linje med digitale RAW-arkiver.
 
-:::note[Aktiv betadokumentasjon]
-SKIMRE er i aktiv offentlig beta (MPL-2.0). Detaljer i grensesnittet kan endres mellom betaversjoner. Se [utgivelsene på GitHub](https://github.com/knutsandvik-dev/kornrom/releases) for siste notater.
-:::
+## Nøkkelfunksjoner
 
-## Detaljer
+- **Filmruller:** Organiser negativer med navn, filmtype, ISO, kamera, objektiv, opptaksdato, fremkalling og skannenotater.
+- **Produsent og filmtype som tags:** Velg forslag ved **import** eller i **Nøkkelord** i etterkant. Negativmodulen bruker filmrull eller tag som forslag — alltid overstyrbart per bilde.
+- **Ikke-destruktive kopier:** Originale RAW-negativer (`.CR2`, `.NEF`, `.ARW`, `.RAF` m.fl.) beholdes urørte mens konverterte positiver lagres som 16-bit TIFF- eller PNG-kopier i biblioteket.
+- **Rullbasert redigering:** Bruk samme look på hele rullen samtidig som hvert bilde beholder egen filmbasemåling, utsnitt, oppretting og støvfjerning.
+- **Kontaktark og bøker:** Send ferdige ruller rett til **Layout / Trykk** for kontaktark, ziner og fotobøker.
 
-Denne seksjonen beskriver gjeldende oppførsel for **Analogt fotografi** i SKIMRE. Flere skjermbilder og detaljerte guider legges inn etter hvert som grensesnittet stabiliseres mot v1.0.
+Gå videre til **[Negativkonvertering](/skimre-website/no/docs/negative-conversion/)** for hele 6-stegs guiden.

@@ -1,14 +1,47 @@
 ---
 title: Installasjon
-description: Installere usignerte betabygg på Linux (.deb/.rpm/.AppImage), Windows (NSIS) og macOS.
+description: Last ned, verifiser og installer SKIMRE beta på Linux, Windows og macOS.
 ---
 
-Installere usignerte betabygg på Linux (.deb/.rpm/.AppImage), Windows (NSIS) og macOS.
+Betainstallasjonspakker bygges automatisk i GitHub Actions og publiseres på [nedlastingssiden](/skimre-website/no/download/) og [GitHub Releases](https://github.com/knutsandvik-dev/kornrom/releases).
 
-:::note[Aktiv betadokumentasjon]
-SKIMRE er i aktiv offentlig beta (MPL-2.0). Detaljer i grensesnittet kan endres mellom betaversjoner. Se [utgivelsene på GitHub](https://github.com/knutsandvik-dev/kornrom/releases) for siste notater.
-:::
+## Linux
 
-## Detaljer
+Tre pakkeformater tilbys for `x86_64`:
 
-Denne seksjonen beskriver gjeldende oppførsel for **Installasjon** i SKIMRE. Flere skjermbilder og detaljerte guider legges inn etter hvert som grensesnittet stabiliseres mot v1.0.
+### Debian / Ubuntu (`.deb`)
+```bash
+sudo dpkg -i Skimre_*_amd64.deb
+sudo apt-get install -f   # kun hvis systemet melder manglende avhengigheter
+```
+
+### Fedora / RHEL (`.rpm`)
+```bash
+sudo dnf install ./Skimre-*.x86_64.rpm
+```
+
+### Portabel AppImage (`.AppImage`)
+```bash
+chmod +x Skimre_*_amd64.AppImage
+./Skimre_*_amd64.AppImage
+```
+
+## Windows (`x64`)
+
+1. Last ned `Skimre_*_x64-setup.exe`.
+2. Fordi betabyggene foreløpig er **usignerte**, kan Windows SmartScreen vise en advarsel.
+3. Verifiser filen mot `SHA256SUMS.txt` først, og velg deretter **Mer info → Kjør likevel**.
+
+## macOS (Apple Silicon og Intel)
+
+1. Last ned `aarch64.dmg` (Apple Silicon M-serien) eller `x64.dmg` (Intel).
+2. Dra **SKIMRE** over i **Programmer**.
+3. Fordi betabyggene ennå ikke er notariserte, kan Gatekeeper stoppe første oppstart. Høyreklikk appen og velg **Åpne** (eller tillat under **Systeminnstillinger → Personvern og sikkerhet**).
+
+## Verifisere sjekksummer
+
+Hver komplett utgivelse inkluderer `SHA256SUMS.txt`:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```

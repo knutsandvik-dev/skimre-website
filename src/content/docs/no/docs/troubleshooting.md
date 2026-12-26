@@ -1,14 +1,33 @@
 ---
 title: Feilsøking
-description: Vanlige betaspørsmål, usignerte installasjonsadvarsler og tømming av cache.
+description: Løsninger på advarsler for usignerte betabygg, cache-tømming, filmkantleser og feilrapportering.
 ---
 
-Vanlige betaspørsmål, usignerte installasjonsadvarsler og tømming av cache.
+## Windows SmartScreen / macOS Gatekeeper-advarsel
 
-:::note[Aktiv betadokumentasjon]
-SKIMRE er i aktiv offentlig beta (MPL-2.0). Detaljer i grensesnittet kan endres mellom betaversjoner. Se [utgivelsene på GitHub](https://github.com/knutsandvik-dev/kornrom/releases) for siste notater.
-:::
+Dagens betabygg er **usignerte**. Verifiser alltid nedlastet fil mot `SHA256SUMS.txt` fra GitHub før du overstyrer advarselen:
 
-## Detaljer
+- **Windows:** Klikk **Mer info → Kjør likevel**.
+- **macOS:** Høyreklikk **SKIMRE** i Programmer → **Åpne** (eller tillat under **Systeminnstillinger → Personvern og sikkerhet**).
 
-Denne seksjonen beskriver gjeldende oppførsel for **Feilsøking** i SKIMRE. Flere skjermbilder og detaljerte guider legges inn etter hvert som grensesnittet stabiliseres mot v1.0.
+## Tømme AI-maskecache
+
+RAM-cachen er automatisk begrenset til 40 masker og diskcachen til 200 MiB. Du kan også tømme den manuelt via **Innstillinger → Sikkerhetskopi og data → Tøm AI-maskecache**.
+
+## Filmkantleseren melder at Tesseract mangler
+
+Den eksperimentelle knappen **Les filmkant** bruker lokalt installert `tesseract` (ingen sky). Installer det hvis du vil teste tekstlesing langs filmkanten:
+
+- **Debian / Ubuntu:** `sudo apt install tesseract-ocr`
+- **Fedora:** `sudo dnf install tesseract`
+- **macOS (Homebrew):** `brew install tesseract`
+
+## Filmprofil ser for mørk eller blass ut
+
+- Sjekk at **Rotasjon og utsnitt** ikke tar med sort filmkant eller hvit lysplate.
+- La **Analyser bare markert filmrute** være PÅ.
+- For Kodak UltraMax 400-skann, prøv modusen **Kalibrert** i steg 3.
+
+## Melde en feil
+
+Opprett en feilmelding på [GitHub Issues](https://github.com/knutsandvik-dev/kornrom/issues) med SKIMRE-versjon, operativsystem, steg for å gjenskape feilen og forventet vs. faktisk resultat. Unngå å laste opp private bilder eller sensitiv informasjon.

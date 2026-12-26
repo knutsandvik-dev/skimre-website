@@ -1,14 +1,26 @@
 ---
 title: Systemkrav
-description: Støttede 64-bit operativsystemer og anbefalt maskinvare (WebGL2 GPU).
+description: Støttede operativsystemer, GPU-krav og valgfrie lokale tillegg.
 ---
 
-Støttede 64-bit operativsystemer og anbefalt maskinvare (WebGL2 GPU).
+SKIMRE er laget for å være lett (`~16 MB` `.deb`-pakke), samtidig som GPU-en brukes for jevn og rask redigering.
 
-:::note[Aktiv betadokumentasjon]
-SKIMRE er i aktiv offentlig beta (MPL-2.0). Detaljer i grensesnittet kan endres mellom betaversjoner. Se [utgivelsene på GitHub](https://github.com/knutsandvik-dev/kornrom/releases) for siste notater.
-:::
+## Støttede plattformer
 
-## Detaljer
+- **Linux:** 64-bit (`x86_64`) med WebKitGTK (nyere Ubuntu, Debian, Fedora, Arch m.fl.).
+- **Windows:** Windows 10 / 11 (64-bit `x64`) med WebView2.
+- **macOS:** macOS 13+ på Apple Silicon (`aarch64`) eller Intel (`x64`).
 
-Denne seksjonen beskriver gjeldende oppførsel for **Systemkrav** i SKIMRE. Flere skjermbilder og detaljerte guider legges inn etter hvert som grensesnittet stabiliseres mot v1.0.
+## Anbefalt maskinvare
+
+| Komponent | Minimum | Anbefalt |
+|---|---|---|
+| Prosessor | 64-bit tokjerne | 4+ kjerner (raskere RAW-dekoding og batch-eksport) |
+| Minne (RAM) | 8 GB | 16 GB+ for store RAW-arkiver (24–60 MP) |
+| Grafikk | WebGL2-støtte | Moderne integrert eller dedikert GPU |
+| Diskplass | 200 MB + bildearkiv | SSD for rask katalog og preview-cache |
+
+## Valgfrie lokale tillegg
+
+- **AI-masking og ansiktsgjenkjenning:** Laster kun ned modeller når du ber om det i Innstillinger, og alle modeller verifiseres mot fastlåst SHA-256.
+- **Filmkant-OCR (eksperimentell):** Krever lokalt installert `tesseract` (`tesseract-ocr`) hvis du vil teste lesing av emulsjonstekst på filmkanten.

@@ -1,14 +1,19 @@
 ---
 title: Spørsmål og svar
-description: Svar om åpen kildekode-lisens, personvern, frakoblet bruk og filmprofiler.
+description: Ofte stilte spørsmål om lisens, personvern, plattformer og filmprofiler i SKIMRE.
 ---
 
-Svar om åpen kildekode-lisens, personvern, frakoblet bruk og filmprofiler.
+### Er SKIMRE gratis?
+Ja. SKIMRE er åpen kildekode under **MPL-2.0** uten abonnement eller krav om konto.
 
-:::note[Aktiv betadokumentasjon]
-SKIMRE er i aktiv offentlig beta (MPL-2.0). Detaljer i grensesnittet kan endres mellom betaversjoner. Se [utgivelsene på GitHub](https://github.com/knutsandvik-dev/kornrom/releases) for siste notater.
-:::
+### Lastes bildene mine opp til skyen?
+Nei. Katalogisering, RAW-redigering, valgfri AI-masking og ansiktsgjenkjenning kjører **100 % lokalt**. Anonym bruksstatistikk er strengt opt-in og **AV som standard**.
 
-## Detaljer
+### Endres originalfilene mine?
+Aldri. Redigeringer lagres separat i SQLite-katalogen og i sidecar-filer.
 
-Denne seksjonen beskriver gjeldende oppførsel for **Spørsmål og svar** i SKIMRE. Flere skjermbilder og detaljerte guider legges inn etter hvert som grensesnittet stabiliseres mot v1.0.
+### Hvor kommer D-logE filmprofilene fra?
+Kurvedataene er hentet fra **Film Scan Calibration av OwlMightyCh** (`CC BY 4.0`, [github.com/OwlMightyCh/film-scan-calibration](https://github.com/OwlMightyCh/film-scan-calibration)). Profilene er eksperimentelle — resultatet påvirkes av lyskilde, fremkalling og kamera.
+
+### Kan jeg importere fra Lightroom?
+Ja — SKIMRE støtter skrivebeskyttet import fra `.lrcat`-kataloger og `.xmp`-sidecars uten å røre originalene.

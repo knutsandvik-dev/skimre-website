@@ -1,14 +1,42 @@
 ---
 title: Fotobibliotek
-description: Håndtere mapper, SQLite-indeksering, stjerner, flagg, nøkkelord, samlinger og smarte søk.
+description: Organisere mapper, importere, stjerner, smarte samlinger, utvelgelse, ansikter og kart.
 ---
 
-Håndtere mapper, SQLite-indeksering, stjerner, flagg, nøkkelord, samlinger og smarte søk.
+SKIMRE indekserer bildemappene dine i en rask lokal **SQLite**-database uten å flytte eller kopiere originalfilene.
 
-:::note[Aktiv betadokumentasjon]
-SKIMRE er i aktiv offentlig beta (MPL-2.0). Detaljer i grensesnittet kan endres mellom betaversjoner. Se [utgivelsene på GitHub](https://github.com/knutsandvik-dev/kornrom/releases) for siste notater.
-:::
+## Grunnverktøy
 
-## Detaljer
+- **Rotmapper og undermapper:** Legg til eksisterende mapper via **Innstillinger → Mapper** eller sidepanelet.
+- **Stjerner, flagg og fargeetiketter:** Vurder bilder med 1–5 stjerner, plukk/avvis-flagg og fargekoder.
+- **Nøkkelord og tags:** Legg til søkbare tags på ett eller flere bilder (inkl. forslag til **produsent og filmtype** for analoge ruller).
+- **Samlinger og filmruller:** Samle bilder på tvers av mapper i egne samlinger eller filmruller med ISO, kamera, objektiv og fremkallingsnotater.
+- **Virtuelle kopier:** Lag flere uavhengige redigeringer av samme bilde uten å bruke ekstra diskplass.
 
-Denne seksjonen beskriver gjeldende oppførsel for **Fotobibliotek** i SKIMRE. Flere skjermbilder og detaljerte guider legges inn etter hvert som grensesnittet stabiliseres mot v1.0.
+## Smarte samlinger og søk
+
+Filtrer store arkiver lynraskt med søkeuttrykk:
+
+```text
+rating>=4 iso>3200
+f<2.8 brennvidde:35
+objektiv:50mm
+```
+
+Lagre hyppige søk som **Smarte album** som oppdaterer seg automatisk.
+
+## Serier, duplikater og skarphet
+
+- **Auto-stabling av serier:** Grupperer bilder tatt innen 2 sekunder.
+- **Duplikatsøk:** Bruker perseptuell `dHash` i SQLite for å finne like bilder.
+- **Skarphetsscore og fokus-peaking:** Viser Laplacian-skarphetspoeng og valgfri fokus-peaking (`F`) i Gjennomgang.
+
+## Import fra minnekort eller Lightroom
+
+- **Trygg bildeimport:** Kopiering med duplikatmerking, datomapper, kobling til filmrull og filmtype-tags.
+- **Lightroom-import:** Leser `.lrcat`-kataloger og `.xmp`-sidecars **skrivebeskyttet** uten å røre originalene.
+
+## Lokale ansikter og kart
+
+- **Ansikter:** Valgfri lokal YuNet + SFace ONNX-deteksjon, oppretting og klynging — null skytjenester.
+- **Kart:** Redigerbar kartvisning med OpenStreetMap og GPX-støtte.

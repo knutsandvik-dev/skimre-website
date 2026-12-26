@@ -1,14 +1,26 @@
 ---
 title: System Requirements
-description: Supported 64-bit desktop operating systems and recommended hardware (WebGL2 GPU).
+description: Supported operating systems, GPU expectations, and optional local dependencies.
 ---
 
-Supported 64-bit desktop operating systems and recommended hardware (WebGL2 GPU).
+SKIMRE is designed to stay lightweight (`~16 MB` `.deb` installer) while leveraging your GPU for smooth editing.
 
-:::note[Active Beta Documentation]
-SKIMRE is in active public beta (MPL-2.0). Exact interface controls may evolve between beta builds. Check the [Releases page](https://github.com/knutsandvik-dev/kornrom/releases) for the latest build notes.
-:::
+## Supported Platforms
 
-## Details
+- **Linux:** 64-bit (`x86_64`) with WebKitGTK (modern Ubuntu, Debian, Fedora, Arch, etc.).
+- **Windows:** Windows 10 / 11 (64-bit `x64`) with WebView2 runtime.
+- **macOS:** macOS 13+ on Apple Silicon (`aarch64`) or Intel (`x64`).
 
-This section documents the current behavior of **System Requirements** in SKIMRE. Additional screenshots and detailed step-by-step guides are planned as the UI stabilizes toward v1.0.
+## Hardware Recommendations
+
+| Component | Minimum | Recommended |
+|---|---|---|
+| CPU | 64-bit dual-core | 4+ cores (faster RAW decoding & batch export) |
+| RAM | 8 GB | 16 GB+ for 24–60 MP RAW archives |
+| GPU | WebGL2-capable graphics | Dedicated or modern integrated GPU |
+| Disk | 200 MB + photo archive | SSD for fast catalog & preview cache |
+
+## Optional Local Extras
+
+- **AI Masking / Face Recognition models:** Downloaded *only* if you explicitly opt in inside Settings; all downloads are verified against pinned SHA-256 checksums.
+- **Film Edge OCR (experimental):** Requires system `tesseract` (`tesseract-ocr`) installed locally if you want to try reading rebate text on scanned film edges.
