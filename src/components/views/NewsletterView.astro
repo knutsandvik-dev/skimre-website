@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../../config/site';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isNo = lang === 'no';
+const prefix = lang === 'no' ? '/no' : '';
+const configured = Boolean(SITE.integrations.brevoFormAction);
+---
+<BaseLayout
+  lang={lang}
+  title={isNo ? 'Nyhetsbrev — SKIMRE' : 'Newsletter — SKIMRE'}
+  description={isNo ? 'Meld deg på sporadiske oppdateringer om SKIMRE via Brevo (dobbel bekreftelse).' : 'Subscribe to occasional SKIMRE development and release updates via Brevo (double opt-in).'}
+>
+  <section class="editorial-section">
+    <div class="editorial-container max-w-2xl">
+      <p class="eyebrow">{isNo ? 'Nyhetsbrev · Brevo' : 'Newsletter · Brevo'}</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl text-ink">
+        {isNo ? 'Stille oppdateringer fra utviklingen.' : 'Quiet dispatches from development.'}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-muted">
+        {isNo
+          ? 'Ingen sporing, ingen ukentlig støy. Dobbel bekreftelse (double opt-in) og én-klikks avmelding.'
+          : 'Zero tracking, no weekly clutter. Double opt-in confirmation and one-click unsubscribe.'}
+      </p>
+
+      {!configured && (
+        <div class="mt-8 rounded-md border border-amber/50 bg-amber/10 p-5 text-sm leading-relaxed text-ink" role="status">
+          <strong>{isNo ? 'Integrasjon ikke koblet ennå:' : 'Provider not connected yet:'}</strong>{' '}
+          {isNo
+            ? 'Nyhetsbrev-tjenesten (Brevo) er ikke aktivert ennå. Skjemaet validerer feltene lokalt, men sender ingen personopplysninger før tjenesten er koblet til.'
+            : 'The newsletter provider (Brevo) is not connected yet. Fields validate locally and no personal data is submitted.'}
+        </div>
+      )}
+
+      <form
+        id="newsletter-form"
+        class="mt-8 space-y-6 rounded-md border border-hairline bg-charcoal/40 p-7 sm:p-8"
+        action={SITE.integrations.brevoFormAction || undefined}
+        method="POST"
+        data-configured={configured ? '1' : '0'}
+        novalidate
+      >
+        <div class="hidden" aria-hidden="true">
+          <label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="nl-name" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'Fornavn *' : 'First name *'}
+            </label>
+            <input id="nl-name" name="FIRSTNAME" type="text" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
+          </div>
+          <div>
+            <label for="nl-email" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'E-postadresse *' : 'Email address *'}
+            </label>
+            <input id="nl-email" name="EMAIL" type="email" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
+          </div>
+        </div>
+
+        <div>
+          <label for="nl-lang" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+            {isNo ? 'Foretrukket språk (valgfritt)' : 'Preferred language (optional)'}
+          </label>
+          <select id="nl-lang" name="LANGUAGE" class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink">
+            <option value="en" selected={!isNo}>English</option>
+            <option value="nb" selected={isNo}>Norsk bokmål</option>
+          </select>
+        </div>
+
+        <fieldset class="space-y-2.5">
+          <legend class="text-xs font-semibold uppercase tracking-wider text-ink">
+            {isNo ? 'Emner (valgfritt)' : 'Topics (optional)'}
+          </legend>
+          {(isNo
+            ? ['Produktnyheter', 'Utgivelsesvarsler', 'Utviklingsoppdateringer', 'Veiledninger']
+            : ['Product News', 'Release Announcements', 'Development Updates', 'Tutorials']
+          ).map((topic, i) => (
+            <label class="flex items-center gap-2.5 text-sm text-muted">
+              <input type="checkbox" name="TOPICS" value={`list-${i + 1}`} class="h-4 w-4 accent-[#cca066]" />
+              <span>{topic}</span>
+            </label>
+          ))}
+        </fieldset>
+
+        <label class="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
+          <input id="nl-consent" type="checkbox" name="CONSENT" required class="mt-1 h-4 w-4 accent-[#cca066]" />
+          <span>
+            {isNo
+              ? 'Jeg samtykker til å motta e-post fra SKIMRE om valgte emner (dobbel bekreftelse). Jeg kan melde meg av når som helst. '
+              : 'I consent to receiving occasional emails from SKIMRE about the selected topics (double opt-in). I can unsubscribe at any time. '}
+            <a href={withBase(`${prefix}/privacy/`)} class="underline underline-offset-4 text-ink hover:text-amber">
+              {isNo ? 'Personvernerklæring' : 'Privacy Policy'}
+            </a>
+          </span>
+        </label>
+
+        <button type="submit" class="btn-primary w-full sm:w-auto">
+          {isNo ? 'Meld meg på' : 'Subscribe'}
+        </button>
+
+        <p id="nl-feedback" class="hidden text-sm" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ isNo }}>
+    const form = document.getElementById('newsletter-form');
+    const feedback = document.getElementById('nl-feedback');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!feedback) return;
+      feedback.classList.remove('hidden', 'text-amber', 'text-red-400');
+      const name = document.getElementById('nl-name')?.value?.trim();
+      const email = document.getElementById('nl-email')?.value?.trim();
+      const consent = document.getElementById('nl-consent')?.checked;
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        feedback.classList.add('text-red-400');
+        feedback.textContent = isNo ? 'Fyll ut gyldig fornavn og e-postadresse.' : 'Please enter a valid first name and email address.';
+        return;
+      }
+      if (!consent) {
+        feedback.classList.add('text-red-400');
+        feedback.textContent = isNo ? 'Du må bekrefte samtykke før påmelding.' : 'Please confirm your subscription consent.';
+        return;
+      }
+      if (form.dataset.configured !== '1') {
+        feedback.classList.add('text-amber');
+        feedback.textContent = isNo
+          ? 'Valideringen bestod, men Brevo-integrasjonen er ikke konfigurert ennå. Ingen data ble sendt.'
+          : 'Validation passed, but Brevo is not configured yet. No personal data was submitted.';
+        return;
+      }
+      form.submit();
+    });
+  </script>
+</BaseLayout>

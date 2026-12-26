@@ -1,0 +1,32 @@
+// Central site configuration — update URLs & integration endpoints here without touching templates.
+export const SITE = {
+  name: 'SKIMRE',
+  license: 'MPL-2.0',
+  author: 'Knut Sandvik',
+  githubRepo: 'https://github.com/knutsandvik-dev/kornrom',
+  releasesRepo: 'knutsandvik-dev/kornrom',
+  discussionsUrl: 'https://github.com/knutsandvik-dev/kornrom/discussions',
+  issuesUrl: 'https://github.com/knutsandvik-dev/kornrom/issues',
+  projectsUrl: 'https://github.com/knutsandvik-dev/kornrom/projects',
+  websiteRepo: 'https://github.com/knutsandvik-dev/skimre-website',
+  contactEmail: 'knut@sandvik.bz',
+  // External integration endpoints (leave empty until configured; UI never fakes success).
+  integrations: {
+    brevoFormAction: '', // e.g. https://xxxxx.sibforms.com/serve/...
+    betaFormEndpoint: '', // e.g. Cloudflare Worker / Formspree / Brevo endpoint
+    contactFormEndpoint: '', // e.g. secure form backend endpoint
+    analyticsProvider: 'none' as 'none' | 'plausible' | 'umami',
+    analyticsDomain: '',
+    analyticsSrc: '',
+  },
+} as const;
+
+export const REPO_BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function withBase(path: string): string {
+  if (!path || path.startsWith('http://') || path.startsWith('https://') || path.startsWith('mailto:') || path.startsWith('#')) {
+    return path;
+  }
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return `${REPO_BASE}${clean}`;
+}

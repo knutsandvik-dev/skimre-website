@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, withBase } from '../config/site';
+import { UI, alternatePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang: Lang;
+  ogImage?: string;
+  structuredData?: Record<string, unknown>;
+}
+
+const {
+  lang,
+  title = UI[lang].siteTitle,
+  description = UI[lang].siteDesc,
+  ogImage = '/images/hero-fjord.jpg',
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const altUrl = new URL(alternatePath(Astro.url), Astro.site).toString();
+const ogAbs = new URL(withBase(ogImage), Astro.site).toString();
+const baseRss = withBase(lang === 'no' ? '/no/rss.xml' : '/rss.xml');
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'SKIMRE',
+  applicationCategory: 'PhotographyApplication',
+  operatingSystem: 'Linux, Windows, macOS',
+  license: 'https://www.mozilla.org/en-US/MPL/2.0/',
+  url: Astro.site?.toString(),
+  description,
+  author: {
+    '@type': 'Person',
+    name: SITE.author,
+  },
+};
+const jsonLd = structuredData || defaultJsonLd;
+---
+<!doctype html>
+<html lang={lang === 'no' ? 'nb' : 'en'} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={lang === 'no' ? 'nb' : 'en'} href={canonicalUrl} />
+    <link rel="alternate" hreflang={lang === 'no' ? 'en' : 'nb'} href={altUrl} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonicalUrl : altUrl} />
+    <link rel="icon" type="image/png" href={withBase('/brand/skimre-icon.png')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} News`} href={baseRss} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogAbs} />
+    <meta property="og:locale" content={lang === 'no' ? 'nb_NO' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogAbs} />
+
+    <!-- Zero-flash theme initialization -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('skimre-theme');
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Optional privacy-first analytics (disabled until configured) -->
+    {SITE.integrations.analyticsProvider === 'plausible' && SITE.integrations.analyticsSrc && SITE.integrations.analyticsDomain && (
+      <script defer data-domain={SITE.integrations.analyticsDomain} src={SITE.integrations.analyticsSrc}></script>
+    )}
+    {SITE.integrations.analyticsProvider === 'umami' && SITE.integrations.analyticsSrc && SITE.integrations.analyticsDomain && (
+      <script defer data-website-id={SITE.integrations.analyticsDomain} src={SITE.integrations.analyticsSrc}></script>
+    )}
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary">
+      {UI[lang].nav.skipToContent}
+    </a>
+    <Header lang={lang} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

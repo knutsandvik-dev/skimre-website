@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../StatusBadge.astro';
+import BeforeAfterCompare from '../BeforeAfterCompare.astro';
+import { withBase } from '../../config/site';
+import { UI, type Lang } from '../../i18n/ui';
+import { FEATURES, STATUS_LABELS } from '../../data/features';
+import { RELEASES, formatDate } from '../../lib/releases';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const h = UI[lang].hero;
+const prefix = lang === 'no' ? '/no' : '';
+const isNo = lang === 'no';
+const latestBeta = RELEASES.latestBeta;
+const highlights = FEATURES.slice(0, 6);
+
+const allNews = (await getCollection('news', ({ data }) => !data.draft && data.lang === lang))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+<BaseLayout lang={lang}>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-[#0b0b0a] text-[#f2eee6]">
+    <img
+      src={withBase('/images/hero-fjord.jpg')}
+      alt={h.imgAlt}
+      class="absolute inset-0 -z-10 h-full w-full object-cover object-center opacity-80"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#090908]/95 via-[#090908]/78 to-[#090908]/25" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0b0a]/75 via-transparent to-transparent" aria-hidden="true"></div>
+
+    <div class="editorial-container flex min-h-[78vh] flex-col justify-center py-24 md:py-32">
+      <p class="eyebrow !text-[#d8b17b]">{h.eyebrow}</p>
+      <h1 class="mt-4 text-5xl sm:text-6xl md:text-7xl tracking-[0.04em] text-[#f7f4ee]">{h.title}</h1>
+      <p class="mt-4 font-serif text-2xl sm:text-3xl italic text-[#e5dfd4]">{h.tagline}</p>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-[#cfc8bc]">{h.intro}</p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3.5">
+        <a href={withBase(`${prefix}/beta/`)} class="btn-primary !bg-[#cca066] !text-[#141210]">
+          {h.primaryCta}
+        </a>
+        <a href={withBase(`${prefix}/download/`)} class="btn-secondary !border-[#f2eee6]/35 !text-[#f2eee6] hover:!bg-white/10">
+          {h.secondaryCta}
+        </a>
+      </div>
+
+      <p class="mt-7 max-w-lg text-xs text-[#b8b1a4]">
+        {latestBeta
+          ? (isNo
+              ? `Siste offentlige beta: ${latestBeta.tag} (${formatDate(latestBeta.publishedAt, 'no')}). Usignerte bygg via GitHub Releases.`
+              : `Latest public beta: ${latestBeta.tag} (${formatDate(latestBeta.publishedAt, 'en')}). Unsigned builds via GitHub Releases.`)
+          : h.statusNote}
+      </p>
+    </div>
+  </section>
+
+  <!-- Product Overview -->
+  <section class="editorial-section border-b border-hairline">
+    <div class="editorial-container grid gap-12 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">{isNo ? 'Filosofi' : 'Philosophy'}</p>
+        <h2 class="mt-3 text-4xl sm:text-5xl text-ink">
+          {isNo
+            ? 'Én rolig arbeidsflate for digitalt og analogt.'
+            : 'One calm workspace for digital and analog craft.'}
+        </h2>
+      </div>
+      <div class="lg:col-span-6 space-y-4 text-base leading-relaxed text-muted">
+        <p>
+          {isNo
+            ? 'Mange fotografer må hoppe mellom ulike verktøy for RAW-fremkalling, arkivering, negativkonvertering og trykk. SKIMRE er under aktiv utvikling for å samle disse arbeidsflytene i én lett, rask og lokal applikasjon.'
+            : 'Many photographers juggle separate tools for RAW developing, cataloging, film negative conversion, and print layout. SKIMRE is actively developed to unite these workflows in a single lightweight, local-first desktop application.'}
+        </p>
+        <p>
+          {isNo
+            ? 'Originalfilene dine endres aldri. Alt kjører lokalt på maskinen din — uten tvungen sky, konto eller abonnement.'
+            : 'Your original files are never modified. Everything runs locally on your computer — with no forced cloud storage, account, or subscription.'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Highlights -->
+  <section class="editorial-section border-b border-hairline bg-charcoal/40">
+    <div class="editorial-container">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">{isNo ? 'Kjerneområder' : 'Core Capabilities'}</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
+            {isNo ? 'Bygget for hele den fotografiske prosessen' : 'Built for the full photographic process'}
+          </h2>
+        </div>
+        <a href={withBase(`${prefix}/features/`)} class="btn-secondary !py-2 !px-4 !text-xs">
+          {isNo ? 'Se alle funksjoner →' : 'View all features →'}
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2 text-xs text-muted">
+        <StatusBadge status="available" lang={lang} />
+        <StatusBadge status="in-development" lang={lang} />
+        <StatusBadge status="planned" lang={lang} />
+        <StatusBadge status="under-consideration" lang={lang} />
+      </div>
+
+      <div class="mt-10 grid gap-px overflow-hidden rounded-md border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3">
+        {highlights.map((f) => (
+          <article class="flex flex-col justify-between bg-obsidian p-7">
+            <div>
+              <StatusBadge status={f.status} lang={lang} />
+              <h3 class="mt-4 text-2xl text-ink">{f.title[lang]}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{f.summary[lang]}</p>
+            </div>
+            <p class="mt-5 text-xs leading-relaxed text-muted/85">{f.details[lang]}</p>
+          </article>
+        ))}
+      </div>
+      <p class="sr-only">{Object.values(STATUS_LABELS).map((l) => l[lang]).join(', ')}</p>
+    </div>
+  </section>
+
+  <!-- Analog Showcase -->
+  <section class="editorial-section border-b border-hairline">
+    <div class="editorial-container grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-md border border-hairline bg-charcoal shadow-[var(--shadow-frame)]">
+          <img
+            src={withBase('/images/analog-lighttable.jpg')}
+            alt={isNo
+              ? '35 mm fargenegativer på matt svart lysbord ved siden av en lupe i messing'
+              : '35mm color negative film strips on a matte black light table beside a vintage brass loupe'}
+            class="block aspect-[16/10] w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <p class="mt-3 text-xs text-muted">
+          {isNo
+            ? 'Illustrativt fotografi av analog film på lysbord — ikke et skjermbilde fra applikasjonen.'
+            : 'Illustrative darkroom photography — not an application screenshot.'}
+        </p>
+      </div>
+      <div class="lg:col-span-6">
+        <p class="eyebrow">{isNo ? 'Analogt fotografi' : 'Analog Photography'}</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
+          {isNo
+            ? 'Dedikert mørkerom for kameraskannet film.'
+            : 'A dedicated lab for camera-scanned film.'}
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-muted">
+          {isNo
+            ? 'Konverter C-41 fargenegativer, sorthvittfilm og E-6-dias i en ryddig 6-stegs arbeidsflyt: mål filmbase, rett opp og beskjær, velg filmtype (Auto, Filmprofil eller Kalibrert), finjuster lys og farge, og eksporter hele rullen som 16-bit TIFF-kopier.'
+            : 'Convert C-41 color negatives, black-and-white film, and E-6 slides in a guided 6-step workflow: measure film base, straighten and crop, choose a film mode (Auto, Film Profile, or Calibrated), refine tones, and export rolls as 16-bit TIFF copies.'}
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={withBase(`${prefix}/analog/`)} class="btn-primary">
+            {isNo ? 'Utforsk analog arbeidsflyt' : 'Explore analog workflow'}
+          </a>
+          <a href={withBase(`${prefix}/analog/#profiles`)} class="btn-secondary">
+            {isNo ? 'Se filmprofilkatalog' : 'Film profile catalog'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before/After Comparison -->
+  <section class="editorial-section border-b border-hairline bg-charcoal/35">
+    <div class="editorial-container">
+      <div class="max-w-2xl mx-auto text-center">
+        <p class="eyebrow">{isNo ? 'Interaktiv sammenligning' : 'Interactive Comparison'}</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
+          {isNo ? 'Fra oransjemasket negativ til ferdig positiv.' : 'From orange-masked negative to balanced positive.'}
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          {isNo
+            ? 'Dra håndtaket med mus, berøring eller piltaster for å sammenligne før og etter invertering.'
+            : 'Drag the divider using mouse, touch, or arrow keys to inspect the conversion transition.'}
+        </p>
+      </div>
+      <div class="mx-auto mt-10 max-w-5xl">
+        <BeforeAfterCompare lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Gallery (Honest placeholder notice) -->
+  <section class="editorial-section border-b border-hairline">
+    <div class="editorial-container">
+      <div class="max-w-2xl">
+        <p class="eyebrow">{isNo ? 'Visuell retning & galleri' : 'Product Gallery'}</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
+          {isNo ? 'Designet for å la bildet stå i sentrum' : 'Designed to keep photography first'}
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          {isNo
+            ? 'Offisielle, redigerte produktskjermbilder publiseres her etter hvert som grensesnittet låses mot v1.0. Bildene under er midlertidige, lisensfrie illustrasjonsfotografier.'
+            : 'Approved product screenshots will be published here as the interface stabilizes toward v1.0. The frames below are temporary editorial mood photographs.'}
+        </p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
+          <img src={withBase('/images/hero-fjord.jpg')} alt={isNo ? 'Nordisk fjordmotiv (illustrasjonsfoto)' : 'Nordic fjord study (illustrative photograph)'} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <figcaption class="p-4 text-xs text-muted">{isNo ? 'RAW-utvikling — midlertidig motivfoto' : 'RAW Developing — illustrative photograph'}</figcaption>
+        </figure>
+        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
+          <img src={withBase('/images/analog-lighttable.jpg')} alt={isNo ? 'Lysbord med filmnegativer (illustrasjonsfoto)' : 'Light table film negatives (illustrative photograph)'} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <figcaption class="p-4 text-xs text-muted">{isNo ? 'Negativ-lab — midlertidig motivfoto' : 'Negative Lab — illustrative photograph'}</figcaption>
+        </figure>
+        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
+          <img src={withBase('/images/demo-coastal-positive.jpg')} alt={isNo ? 'Kystnaust i nordisk lys (illustrasjonsfoto)' : 'Nordic coastal boathouse (illustrative photograph)'} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <figcaption class="p-4 text-xs text-muted">{isNo ? 'Trykk & layout — midlertidig motivfoto' : 'Print & Layout — illustrative photograph'}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Development Updates -->
+  <section class="editorial-section border-b border-hairline bg-charcoal/40">
+    <div class="editorial-container">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">{isNo ? 'Nyheter og oppdateringer' : 'Development Updates'}</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl text-ink">{isNo ? 'Siste fra arbeidet' : 'Latest dispatches'}</h2>
+        </div>
+        <a href={withBase(`${prefix}/news/`)} class="btn-secondary !py-2 !px-4 !text-xs">{isNo ? 'Alle artikler →' : 'All updates →'}</a>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {allNews.map((post) => (
+          <article class="flex flex-col rounded-md border border-hairline bg-obsidian p-6">
+            <time class="text-xs uppercase tracking-[0.12em] text-muted" datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate.toISOString(), lang)}
+            </time>
+            <h3 class="mt-3 text-2xl text-ink">
+              <a href={withBase(`${prefix}/news/${post.slug.replace(/^(en|no)\//, '')}/`)} class="hover:text-amber transition-colors">
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{post.data.description}</p>
+            <a href={withBase(`${prefix}/news/${post.slug.replace(/^(en|no)\//, '')}/`)} class="mt-5 text-xs font-medium text-amber hover:underline underline-offset-4">
+              {UI[lang].common.learnMore} →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Beta & Newsletter Band -->
+  <section class="editorial-section border-b border-hairline">
+    <div class="editorial-container grid gap-8 md:grid-cols-2">
+      <div class="rounded-md border border-hairline bg-charcoal/50 p-8 sm:p-10">
+        <p class="eyebrow">{isNo ? 'Betaprogram' : 'Beta Program'}</p>
+        <h2 class="mt-3 text-3xl text-ink">{isNo ? 'Hjelp til å forme SKIMRE' : 'Help shape SKIMRE'}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          {isNo
+            ? 'Registrer interesse for kommende betatestere på Linux, Windows eller macOS. Tilgang deles fortløpende og loves ikke automatisk til alle.'
+            : 'Register your interest for upcoming beta testing rounds across Linux, Windows, and macOS. Access is rolled out gradually.'}
+        </p>
+        <a href={withBase(`${prefix}/beta/`)} class="btn-primary mt-6">
+          {isNo ? 'Gå til betaregistrering' : 'Open beta registration'}
+        </a>
+      </div>
+
+      <div class="rounded-md border border-hairline bg-charcoal/50 p-8 sm:p-10">
+        <p class="eyebrow">{isNo ? 'Nyhetsbrev' : 'Newsletter'}</p>
+        <h2 class="mt-3 text-3xl text-ink">{isNo ? 'Hold deg oppdatert uten støy' : 'Quiet release dispatches'}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          {isNo
+            ? 'Motta sporadiske oppdateringer om nye utgivelser, analoge filmprofiler og veiledninger. Dobbel bekreftelse og enkel avmelding (Brevo-integrasjon).'
+            : 'Receive occasional notes on new releases, film profile work, and tutorials. Double opt-in and instant unsubscribe (Brevo integration).'}
+        </p>
+        <a href={withBase(`${prefix}/newsletter/`)} class="btn-secondary mt-6">
+          {isNo ? 'Abonner på nyhetsbrev' : 'Newsletter preferences'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="editorial-section">
+    <div class="editorial-container text-center">
+      <p class="eyebrow">{isNo ? 'Åpen utvikling' : 'Open Development'}</p>
+      <h2 class="mx-auto mt-3 max-w-2xl text-4xl sm:text-5xl text-ink">
+        {isNo ? 'Følg utviklingen av et roligere fotoverktøy.' : 'Follow the craft of a calmer photography tool.'}
+      </h2>
+      <div class="mt-8 flex flex-wrap justify-center gap-3.5">
+        <a href={withBase(`${prefix}/development/`)} class="btn-primary">{isNo ? 'Se veikartet' : 'View roadmap'}</a>
+        <a href={withBase(`${prefix}/community/`)} class="btn-secondary">{isNo ? 'Besøk fellesskapet' : 'Visit community'}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

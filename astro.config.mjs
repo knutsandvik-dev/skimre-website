@@ -1,0 +1,81 @@
+import { defineConfig } from 'astro/config';
+import tailwind from '@astrojs/tailwind';
+import sitemap from '@astrojs/sitemap';
+import starlight from '@astrojs/starlight';
+
+const siteUrl = process.env.SITE_URL || 'https://knutsandvik-dev.github.io';
+const basePath = process.env.BASE_PATH || '/skimre-website';
+
+export default defineConfig({
+  site: siteUrl,
+  base: basePath,
+  trailingSlash: 'ignore',
+  integrations: [
+    starlight({
+      title: {
+        en: 'SKIMRE Docs',
+        no: 'SKIMRE Dokumentasjon',
+      },
+      defaultLocale: 'root',
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        no: { label: 'Norsk bokmål', lang: 'nb-NO' },
+      },
+      logo: {
+        src: './public/brand/skimre-icon.png',
+        alt: 'SKIMRE',
+      },
+      customCss: ['./src/styles/starlight.css'],
+      social: {
+        github: 'https://github.com/knutsandvik-dev/kornrom',
+      },
+      sidebar: [
+        {
+          label: 'Getting Started',
+          translations: { 'nb-NO': 'Kom i gang' },
+          items: [
+            { slug: 'docs/getting-started' },
+            { slug: 'docs/installation' },
+            { slug: 'docs/system-requirements' },
+          ],
+        },
+        {
+          label: 'Workflows',
+          translations: { 'nb-NO': 'Arbeidsflyt' },
+          items: [
+            { slug: 'docs/photo-library' },
+            { slug: 'docs/raw-editing' },
+            { slug: 'docs/export' },
+          ],
+        },
+        {
+          label: 'Analog Photography',
+          translations: { 'nb-NO': 'Analogt fotografi' },
+          items: [
+            { slug: 'docs/analog-photography' },
+            { slug: 'docs/negative-conversion' },
+            { slug: 'docs/film-scanning' },
+          ],
+        },
+        {
+          label: 'Help',
+          translations: { 'nb-NO': 'Hjelp' },
+          items: [
+            { slug: 'docs/troubleshooting' },
+            { slug: 'docs/faq' },
+          ],
+        },
+      ],
+      disable404Route: true,
+    }),
+    tailwind({
+      applyBaseStyles: false,
+    }),
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+    }),
+  ],
+  image: {
+    service: { entrypoint: 'astro/assets/services/noop' },
+  },
+});

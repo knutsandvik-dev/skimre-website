@@ -1,0 +1,144 @@
+---
+import { withBase } from '../config/site';
+import { UI, alternatePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang].nav;
+const prefix = lang === 'no' ? '/no' : '';
+
+const links = [
+  { href: withBase(`${prefix}/`), label: t.home },
+  { href: withBase(`${prefix}/features/`), label: t.features },
+  { href: withBase(`${prefix}/analog/`), label: t.analog },
+  { href: withBase(`${prefix}/download/`), label: t.download },
+  { href: withBase(`${prefix}/development/`), label: t.development },
+  { href: withBase(`${prefix}/community/`), label: t.community },
+  { href: withBase(`${prefix}/docs/getting-started/`), label: t.docs },
+];
+
+const altHref = alternatePath(Astro.url);
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/90 backdrop-blur-md">
+  <div class="editorial-container flex h-16 items-center justify-between gap-4">
+    <a href={withBase(`${prefix}/`)} class="flex items-center gap-2.5 shrink-0" aria-label={lang === 'no' ? 'SKIMRE Hjem' : 'SKIMRE Home'}>
+      <img src={withBase('/brand/skimre-icon.png')} alt="" width="28" height="28" class="h-7 w-7 rounded-sm object-cover" />
+      <span class="font-serif text-lg tracking-[0.14em] uppercase text-ink">SKIMRE</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6" aria-label="Primary">
+      {links.map((link) => {
+        const cleanLink = link.href.replace(/\/$/, '') || '/';
+        const active = currentPath === cleanLink || (cleanLink !== withBase(`${prefix}/`).replace(/\/$/, '') && currentPath.startsWith(cleanLink));
+        return (
+          <a
+            href={link.href}
+            class={`text-[0.82rem] tracking-wide transition-colors ${active ? 'text-amber font-medium' : 'text-muted hover:text-ink'}`}
+            aria-current={active ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href={altHref}
+        class="hidden sm:inline-flex items-center rounded-sm border border-hairline px-2.5 py-1.5 text-[0.75rem] font-medium text-muted hover:border-amber hover:text-ink transition-colors"
+        data-lang-switch
+      >
+        {t.langSwitch}
+      </a>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-hairline text-muted hover:border-amber hover:text-ink transition-colors"
+        aria-label={t.themeLight}
+        data-label-light={t.themeLight}
+        data-label-dark={t.themeDark}
+      >
+        <svg class="h-4 w-4 icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+        </svg>
+        <svg class="h-4 w-4 icon-moon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <a href={withBase(`${prefix}/beta/`)} class="hidden sm:inline-flex btn-primary !py-1.5 !px-3.5 !text-[0.8rem]">
+        {t.betaCta}
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="lg:hidden inline-flex h-8 w-8 items-center justify-center rounded-sm border border-hairline text-ink"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={t.menuOpen}
+        data-label-open={t.menuOpen}
+        data-label-close={t.menuClose}
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="lg:hidden border-t border-hairline bg-obsidian" hidden>
+    <nav class="editorial-container flex flex-col gap-1 py-4" aria-label="Mobile">
+      {links.map((link) => (
+        <a href={link.href} class="py-2 text-sm text-ink hover:text-amber transition-colors">
+          {link.label}
+        </a>
+      ))}
+      <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-hairline pt-3">
+        <a href={altHref} class="text-sm text-muted hover:text-ink underline underline-offset-4">{t.langSwitch}</a>
+        <a href={withBase(`${prefix}/beta/`)} class="sm:hidden btn-primary !py-2 !px-4 !text-xs ml-auto">{t.betaCta}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('theme-toggle');
+    const syncIcon = () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (!toggle) return;
+      toggle.querySelector('.icon-sun')?.classList.toggle('hidden', !dark);
+      toggle.querySelector('.icon-moon')?.classList.toggle('hidden', dark);
+      toggle.setAttribute('aria-label', dark ? toggle.dataset.labelLight : toggle.dataset.labelDark);
+    };
+    syncIcon();
+    toggle?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('skimre-theme', next); } catch {}
+      syncIcon();
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-nav');
+    menuBtn?.addEventListener('click', () => {
+      const open = menu?.hasAttribute('hidden');
+      if (open) {
+        menu?.removeAttribute('hidden');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', menuBtn.dataset.labelClose || 'Close menu');
+      } else {
+        menu?.setAttribute('hidden', '');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', menuBtn.dataset.labelOpen || 'Open menu');
+      }
+    });
+  })();
+</script>

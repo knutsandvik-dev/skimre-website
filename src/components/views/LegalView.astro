@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  kind: 'privacy' | 'terms';
+}
+
+const { lang, kind } = Astro.props;
+const isNo = lang === 'no';
+const isPrivacy = kind === 'privacy';
+---
+<BaseLayout
+  lang={lang}
+  title={isPrivacy ? (isNo ? 'Personvern — SKIMRE' : 'Privacy Policy — SKIMRE') : (isNo ? 'Vilkår og merknader — SKIMRE' : 'Terms & Notices — SKIMRE')}
+>
+  <section class="editorial-section">
+    <div class="editorial-container max-w-3xl space-y-6">
+      <p class="eyebrow">{isNo ? 'Juridisk utkast · Krever gjennomgang' : 'Editable Draft · Pending Human Review'}</p>
+      <h1 class="text-5xl text-ink">
+        {isPrivacy
+          ? (isNo ? 'Personvernerklæring' : 'Privacy Policy')
+          : (isNo ? 'Vilkår og merknader' : 'Terms and Notices')}
+      </h1>
+
+      <div class="rounded-md border border-amber/50 bg-amber/10 p-4 text-xs leading-relaxed text-ink">
+        {isNo
+          ? 'Dette dokumentet er et redigerbart utkast utformet for norske og europeiske personvernprinsipper (GDPR). Det må gjennomgås og godkjennes juridisk før endelig publisering.'
+          : 'This document is an editable draft aligned with Norwegian and European privacy principles (GDPR). It requires human legal review before formal publication.'}
+      </div>
+
+      {isPrivacy ? (
+        <div class="space-y-5 text-sm leading-relaxed text-muted">
+          <h2 class="pt-4 text-2xl text-ink">{isNo ? '1. Dataminimering' : '1. Data Minimization'}</h2>
+          <p>{isNo ? 'SKIMRE-appen behandler alle bilder lokalt. Nettstedet bruker ingen reklamecookies og ingen sporing på tvers av nettsteder.' : 'The SKIMRE application processes all images locally. This website sets no advertising cookies and performs no cross-site tracking.'}</p>
+
+          <h2 class="pt-4 text-2xl text-ink">{isNo ? '2. Informasjonskapsler (cookies) og lokal lagring' : '2. Cookies & Local Storage'}</h2>
+          <p>{isNo ? 'Kun én funksjonell nøkkel (skimre-theme) lagres lokalt i nettleseren for å huske valgt lyst/mørkt tema. Analyse (Plausible/Umami) er deaktivert som standard.' : 'Only a single functional key (skimre-theme) is stored in localStorage to persist your chosen theme. Optional analytics (Plausible/Umami) are disabled by default.'}</p>
+
+          <h2 class="pt-4 text-2xl text-ink">{isNo ? '3. Nyhetsbrev og betaregistrering' : '3. Newsletter & Beta Registration'}</h2>
+          <p>{isNo ? 'Når Brevo eller et sikkert betaskjema er aktivert, innhentes separat og eksplisitt samtykke for hvert formål. Du kan når som helst trekke tilbake samtykket eller melde deg av.' : 'Once Brevo or a secure beta endpoint is activated, separate explicit consent is collected per purpose. You may withdraw consent or unsubscribe at any time.'}</p>
+
+          <h2 class="pt-4 text-2xl text-ink">{isNo ? '4. Kontakt' : '4. Contact'}</h2>
+          <p>{isNo ? 'Spørsmål om personvern rettes til ' : 'Privacy inquiries: '}<a class="text-amber underline underline-offset-4" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+        </div>
+      ) : (
+        <div class="space-y-5 text-sm leading-relaxed text-muted">
+          <h2 class="pt-4 text-2xl text-ink">{isNo ? '1. Programvarelisens' : '1. Software License'}</h2>
+          <p>{isNo ? 'SKIMRE distribueres under Mozilla Public License 2.0 (MPL-2.0) slik den er («as is») uten garanti i beta.' : 'SKIMRE is distributed under the Mozilla Public License 2.0 (MPL-2.0) on an “as is” basis without warranty during beta.'}</p>
+
+          <h2 class="pt-4 text-2xl text-ink">{isNo ? '2. Tredjeparts filmprofildata' : '2. Third-Party Film Profile Data'}</h2>
+          <p>{isNo ? 'Eksperimentelle D-logE-kurvedata i SKIMRE er hentet fra Film Scan Calibration av OwlMightyCh (CC BY 4.0, github.com/OwlMightyCh/film-scan-calibration).' : 'Experimental D-logE curve data in SKIMRE derives from Film Scan Calibration by OwlMightyCh (CC BY 4.0, github.com/OwlMightyCh/film-scan-calibration).'}</p>
+
+          <h2 class="pt-4 text-2xl text-ink">{isNo ? '3. Ansvar og sikkerhetskopier' : '3. Backups & Responsibility'}</h2>
+          <p>{isNo ? 'Betaversjoner kan inneholde feil. Ta alltid sikkerhetskopi av originalbilder og bildekataloger.' : 'Beta releases may contain defects. Always maintain independent backups of your original photographs and catalogs.'}</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

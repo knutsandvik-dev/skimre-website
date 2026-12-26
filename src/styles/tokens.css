@@ -1,0 +1,72 @@
+/* SKIMRE Design Token System — Nordic Photographic Craft */
+:root {
+  /* Light mode — warm gallery paper & darkroom graphite */
+  --color-bg-raw: 247 245 240;
+  --color-surface-raw: 239 236 229;
+  --color-surface-2-raw: 230 226 218;
+  --color-fg-raw: 24 23 21;
+  --color-muted-raw: 94 91 84;
+  --color-border-raw: 207 202 192;
+  --color-accent-raw: 158 109 50;
+  --color-silver-raw: 112 110 105;
+
+  --color-bg: rgb(var(--color-bg-raw));
+  --color-surface: rgb(var(--color-surface-raw));
+  --color-surface-2: rgb(var(--color-surface-2-raw));
+  --color-fg: rgb(var(--color-fg-raw));
+  --color-muted: rgb(var(--color-muted-raw));
+  --color-border: rgb(var(--color-border-raw));
+  --color-accent: rgb(var(--color-accent-raw));
+  --color-on-accent: #faf8f5;
+
+  /* Status tokens (AA contrast in both themes) */
+  --status-available-bg: rgba(45, 118, 72, 0.12);
+  --status-available-fg: #1f5c35;
+  --status-dev-bg: rgba(158, 109, 50, 0.14);
+  --status-dev-fg: #7e531f;
+  --status-planned-bg: rgba(66, 98, 138, 0.13);
+  --status-planned-fg: #2f507a;
+  --status-consider-bg: rgba(112, 110, 105, 0.13);
+  --status-consider-fg: #4b4945;
+
+  /* Spacing & radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --space-section: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-med: 280ms;
+
+  /* Elevation */
+  --shadow-soft: 0 18px 48px rgba(24, 23, 21, 0.08);
+  --shadow-frame: 0 28px 70px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="dark"] {
+  /* Dark mode — Leica/Hasselblad matte obsidian & warm silver halide white */
+  --color-bg-raw: 13 13 12;
+  --color-surface-raw: 22 22 20;
+  --color-surface-2-raw: 31 30 28;
+  --color-fg-raw: 242 238 230;
+  --color-muted-raw: 163 158 148;
+  --color-border-raw: 50 48 44;
+  --color-accent-raw: 204 160 102;
+  --color-silver-raw: 184 179 169;
+
+  --color-on-accent: #141210;
+
+  --status-available-bg: rgba(95, 179, 120, 0.16);
+  --status-available-fg: #96dfb0;
+  --status-dev-bg: rgba(204, 160, 102, 0.18);
+  --status-dev-fg: #eccb9c;
+  --status-planned-bg: rgba(122, 166, 224, 0.16);
+  --status-planned-fg: #b2d0f5;
+  --status-consider-bg: rgba(163, 158, 148, 0.15);
+  --status-consider-fg: #ccc6ba;
+
+  --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.42);
+  --shadow-frame: 0 32px 84px rgba(0, 0, 0, 0.65);
+}

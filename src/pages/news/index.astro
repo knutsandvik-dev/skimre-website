@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { withBase } from '../../config/site';
+import { formatDate } from '../../lib/releases';
+
+const posts = (await getCollection('news', ({ data }) => !data.draft && data.lang === 'en'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout lang="en" title="News — SKIMRE" description="Product announcements, development updates, and analog photography notes.">
+  <section class="editorial-section">
+    <div class="editorial-container max-w-4xl">
+      <p class="eyebrow">News & Updates</p>
+      <h1 class="mt-3 text-5xl text-ink">Dispatches</h1>
+      <div class="mt-10 divide-y divide-hairline border-y border-hairline">
+        {posts.map((post) => (
+          <article class="py-8">
+            <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.12em] text-muted">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate.toISOString(), 'en')}</time>
+              <span>·</span>
+              <span>{post.data.category}</span>
+            </div>
+            <h2 class="mt-2.5 text-3xl text-ink">
+              <a href={withBase(`/news/${post.slug.replace(/^en\//, '')}/`)} class="hover:text-amber transition-colors">
+                {post.data.title}
+              </a>
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{post.data.description}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 text-xs text-muted"><a href={withBase('/rss.xml')} class="text-amber underline underline-offset-4">RSS Feed</a></p>
+    </div>
+  </section>
+</BaseLayout>

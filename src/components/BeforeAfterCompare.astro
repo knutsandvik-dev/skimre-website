@@ -1,0 +1,158 @@
+---
+import { withBase } from '../config/site';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  beforeSrc?: string;
+  afterSrc?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  id?: string;
+}
+
+const {
+  lang,
+  beforeSrc = '/images/demo-coastal-negative.jpg',
+  afterSrc = '/images/demo-coastal-positive.jpg',
+  beforeAlt = lang === 'no'
+    ? 'Simulert oransjemasket fargenegativ av et nordisk naust ved sjøen'
+    : 'Simulated orange-masked color negative of a Nordic coastal boathouse',
+  afterAlt = lang === 'no'
+    ? 'Konvertert positivt fotografi av et værbitt nordisk naust ved stille sjø'
+    : 'Converted positive photograph of a weathered wooden Nordic boathouse by calm sea',
+  beforeLabel = UI[lang].compare.beforeLabel,
+  afterLabel = UI[lang].compare.afterLabel,
+  id = 'cmp-' + Math.random().toString(36).slice(2, 8),
+} = Astro.props;
+const c = UI[lang].compare;
+---
+<figure class="skimre-compare-wrap" data-compare-id={id}>
+  <div class="skimre-compare relative aspect-[3/2] w-full overflow-hidden rounded-md border border-hairline bg-charcoal select-none" data-compare>
+    <img
+      src={withBase(afterSrc)}
+      alt={afterAlt}
+      class="block h-full w-full object-cover pointer-events-none"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="pointer-events-none absolute right-2.5 top-2.5 max-w-[44%] truncate rounded-sm bg-black/70 px-2 py-1 text-[0.65rem] font-medium tracking-wide text-[#f2eee6] sm:right-3 sm:top-3 sm:max-w-none sm:px-2.5 sm:text-[0.7rem]" data-after-badge>
+      {afterLabel}
+    </span>
+
+    <div class="absolute inset-0 overflow-hidden" data-before-layer style="clip-path: inset(0 50% 0 0);">
+      <img
+        src={withBase(beforeSrc)}
+        alt={beforeAlt}
+        class="block h-full w-full object-cover pointer-events-none"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="pointer-events-none absolute left-2.5 top-2.5 max-w-[44%] truncate rounded-sm bg-black/70 px-2 py-1 text-[0.65rem] font-medium tracking-wide text-[#f2eee6] sm:left-3 sm:top-3 sm:max-w-none sm:px-2.5 sm:text-[0.7rem]">
+        {beforeLabel}
+      </span>
+    </div>
+
+    <div
+      class="absolute inset-y-0 z-10 w-0.5 bg-[#f2eee6]/90 shadow-[0_0_12px_rgba(0,0,0,0.65)]"
+      style="left: 50%;"
+      data-divider
+    >
+      <button
+        type="button"
+        role="slider"
+        aria-label={c.ariaLabel}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+        data-handle
+        class="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-[#f2eee6]/85 bg-[#141311]/90 text-[#f2eee6] shadow-lg transition-transform hover:scale-105 sm:h-10 sm:w-10"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m9 7-5 5 5 5M15 7l5 5-5 5"></path>
+        </svg>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      data-fullscreen
+      class="absolute bottom-2.5 right-2.5 z-20 rounded-sm border border-white/25 bg-black/65 px-2.5 py-1 text-[0.68rem] font-medium text-[#f2eee6] hover:bg-black/85 transition-colors sm:bottom-3 sm:right-3 sm:text-[0.7rem]"
+      data-label-enter={c.fullscreen}
+      data-label-exit={c.exitFullscreen}
+    >
+      {c.fullscreen}
+    </button>
+  </div>
+  <figcaption class="mt-3 text-xs leading-relaxed text-muted">{c.disclaimer}</figcaption>
+</figure>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-compare]').forEach((root) => {
+      if (root.dataset.initialized === '1') return;
+      root.dataset.initialized = '1';
+      const before = root.querySelector('[data-before-layer]');
+      const divider = root.querySelector('[data-divider]');
+      const handle = root.querySelector('[data-handle]');
+      const afterBadge = root.querySelector('[data-after-badge]');
+      const fsBtn = root.querySelector('[data-fullscreen]');
+      let pct = 50;
+      let dragging = false;
+
+      const apply = (next) => {
+        pct = Math.max(0, Math.min(100, next));
+        if (before) before.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        if (divider) divider.style.left = `clamp(18px, ${pct}%, calc(100% - 18px))`;
+        if (afterBadge) afterBadge.style.opacity = pct > 88 ? '0' : '1';
+        if (handle) handle.setAttribute('aria-valuenow', String(Math.round(pct)));
+      };
+
+      const setFromClientX = (clientX) => {
+        const rect = root.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        apply(((clientX - rect.left) / rect.width) * 100);
+      };
+
+      root.addEventListener('pointerdown', (e) => {
+        if (e.target === fsBtn) return;
+        dragging = true;
+        root.setPointerCapture?.(e.pointerId);
+        setFromClientX(e.clientX);
+      });
+      root.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        setFromClientX(e.clientX);
+      });
+      root.addEventListener('pointerup', () => { dragging = false; });
+      root.addEventListener('pointercancel', () => { dragging = false; });
+
+      handle?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); apply(pct - (e.shiftKey ? 10 : 2)); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); apply(pct + (e.shiftKey ? 10 : 2)); }
+        else if (e.key === 'Home') { e.preventDefault(); apply(0); }
+        else if (e.key === 'End') { e.preventDefault(); apply(100); }
+      });
+
+      fsBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!document.fullscreenElement) {
+          root.requestFullscreen?.().then(() => {
+            fsBtn.textContent = fsBtn.dataset.labelExit || 'Close fullscreen';
+          }).catch(() => {});
+        } else {
+          document.exitFullscreen?.().then(() => {
+            fsBtn.textContent = fsBtn.dataset.labelEnter || 'Fullscreen';
+          }).catch(() => {});
+        }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && fsBtn) {
+          fsBtn.textContent = fsBtn.dataset.labelEnter || 'Fullscreen';
+        }
+      });
+    });
+  })();
+</script>

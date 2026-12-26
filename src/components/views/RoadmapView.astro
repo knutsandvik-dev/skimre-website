@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../StatusBadge.astro';
+import { SITE } from '../../config/site';
+import { ROADMAP_ITEMS } from '../../data/roadmap';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isNo = lang === 'no';
+const buckets = [
+  { id: 'in-development', badge: 'in-development' as const, title: isNo ? 'Under utvikling' : 'In Development' },
+  { id: 'planned', badge: 'planned' as const, title: isNo ? 'Planlagt' : 'Planned' },
+  { id: 'under-consideration', badge: 'under-consideration' as const, title: isNo ? 'Til vurdering' : 'Under Consideration' },
+  { id: 'completed', badge: 'available' as const, title: isNo ? 'Fullført' : 'Completed' },
+] as const;
+---
+<BaseLayout
+  lang={lang}
+  title={isNo ? 'Utviklingsveikart — SKIMRE' : 'Roadmap — SKIMRE'}
+  description={isNo ? 'Offentlig veikart over pågående, planlagte og fullførte milepæler for SKIMRE.' : 'Public roadmap of in-development, planned, under-consideration, and completed milestones for SKIMRE.'}
+>
+  <section class="editorial-section border-b border-hairline">
+    <div class="editorial-container">
+      <p class="eyebrow">{isNo ? 'Åpent veikart' : 'Development Roadmap'}</p>
+      <h1 class="mt-3 text-5xl sm:text-6xl text-ink">{isNo ? 'Veien videre for SKIMRE' : 'Where SKIMRE is headed'}</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+        {isNo
+          ? 'Strukturert etter offentlige mål og prioriteringer. Ingen datoer loves på forskudd — kvalitet og pålitelighet prioriteres.'
+          : 'Organized from public development priorities. No rigid release dates are promised — craft and reliability come first.'}
+      </p>
+      <a href={SITE.projectsUrl} class="btn-secondary mt-6 !text-xs" target="_blank" rel="noopener noreferrer">
+        {isNo ? 'GitHub Projects →' : 'GitHub Projects →'}
+      </a>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="editorial-container space-y-14">
+      {buckets.map((bucket) => {
+        const items = ROADMAP_ITEMS.filter((i) => i.bucket === bucket.id);
+        return (
+          <div>
+            <div class="flex items-center justify-between gap-4 border-b border-hairline pb-3">
+              <h2 class="text-3xl text-ink">{bucket.title}</h2>
+              <StatusBadge status={bucket.badge} lang={lang} />
+            </div>
+            <div class="mt-6 grid gap-5 md:grid-cols-2">
+              {items.map((item) => (
+                <article class="rounded-md border border-hairline bg-charcoal/40 p-6">
+                  <p class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-amber">{item.area[lang]}</p>
+                  <h3 class="mt-2 text-xl text-ink">{item.title[lang]}</h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-muted">{item.description[lang]}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

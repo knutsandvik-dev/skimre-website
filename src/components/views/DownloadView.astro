@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import { RELEASES, formatBytes, formatDate } from '../../lib/releases';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isNo = lang === 'no';
+const stable = RELEASES.latestStable;
+const beta = RELEASES.latestBeta;
+const older = RELEASES.releases.slice(1, 8);
+---
+<BaseLayout
+  lang={lang}
+  title={isNo ? 'Last ned — SKIMRE' : 'Download — SKIMRE'}
+  description={isNo
+    ? 'Offisielle GitHub Releases-pakker for SKIMRE på Linux, Windows og macOS.'
+    : 'Public GitHub Releases installers for SKIMRE on Linux, Windows, and macOS.'}
+>
+  <section class="editorial-section border-b border-hairline">
+    <div class="editorial-container">
+      <p class="eyebrow">{isNo ? 'Nedlastingssenter' : 'Download Center'}</p>
+      <h1 class="mt-3 text-5xl sm:text-6xl text-ink">{isNo ? 'Hent SKIMRE' : 'Download SKIMRE'}</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+        {isNo
+          ? 'Utgivelsesmetadata hentes ved bygging direkte fra offentlige GitHub Releases (ingen sporing eller tokens i nettleseren). Windows- og macOS-bygg er foreløpig usignerte betapakker.'
+          : 'Release metadata is retrieved at build time from public GitHub Releases (zero browser API tokens or tracking). Windows and macOS installers are currently unsigned beta packages.'}
+      </p>
+      <p class="mt-3 text-xs text-muted">
+        {isNo ? 'Kilde:' : 'Source:'} <a class="underline underline-offset-4 hover:text-ink" href={`${SITE.githubRepo}/releases`} target="_blank" rel="noopener noreferrer">{RELEASES.repo}</a>
+        · {isNo ? 'Oppdatert' : 'Fetched'} {formatDate(RELEASES.fetchedAt, lang)} ({RELEASES.source})
+      </p>
+    </div>
+  </section>
+
+  <section class="editorial-section border-b border-hairline">
+    <div class="editorial-container grid gap-8 lg:grid-cols-2">
+      <!-- Stable -->
+      <div class="rounded-md border border-hairline bg-charcoal/40 p-8">
+        <span class="status-badge status-badge--planned">{isNo ? 'Stabil utgivelse' : 'Latest Stable'}</span>
+        {stable ? (
+          <>
+            <h2 class="mt-4 text-3xl text-ink">{stable.tag}</h2>
+            <p class="mt-2 text-xs text-muted">{formatDate(stable.publishedAt, lang)}</p>
+            <a href={stable.htmlUrl} class="btn-primary mt-5" target="_blank" rel="noopener noreferrer">{isNo ? 'Åpne utgivelse' : 'Open release'}</a>
+          </>
+        ) : (
+          <>
+            <h2 class="mt-4 text-2xl text-ink">{isNo ? 'Ingen stabil utgivelse ennå' : 'No stable release yet'}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              {isNo
+                ? 'SKIMRE er fortsatt i aktiv offentlig beta. Den første stabile v1.0-utgivelsen publiseres her når Windows- og macOS-bygg er signert og testet over tid.'
+                : 'SKIMRE is currently in active public beta. The first stable v1.0 release will appear here once installers are signed and validated.'}
+            </p>
+          </>
+        )}
+      </div>
+
+      <!-- Beta -->
+      <div class="rounded-md border border-amber/50 bg-charcoal/60 p-8">
+        <span class="status-badge status-badge--in-development">{isNo ? 'Siste beta' : 'Latest Beta'}</span>
+        {beta ? (
+          <>
+            <h2 class="mt-4 text-3xl text-ink">{beta.tag}</h2>
+            <p class="mt-2 text-xs text-muted">{formatDate(beta.publishedAt, lang)}</p>
+            <div class="mt-6 space-y-2.5">
+              {beta.assets.length > 0 ? beta.assets.map((asset) => (
+                <a
+                  href={asset.downloadUrl}
+                  class="flex items-center justify-between gap-4 rounded-sm border border-hairline bg-obsidian px-4 py-3 text-sm hover:border-amber transition-colors"
+                  rel="noopener noreferrer"
+                >
+                  <div class="min-w-0">
+                    <div class="truncate font-medium text-ink">{asset.name}</div>
+                    <div class="text-xs uppercase tracking-wider text-muted">{asset.platform}</div>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs text-muted">{formatBytes(asset.size)}</span>
+                </a>
+              )) : (
+                <p class="text-sm text-muted">{isNo ? 'Ingen filer lastet opp for denne utgivelsen ennå.' : 'No downloadable assets attached to this release yet.'}</p>
+              )}
+            </div>
+            <a href={beta.htmlUrl} class="btn-secondary mt-6 !text-xs" target="_blank" rel="noopener noreferrer">
+              {isNo ? 'Se utgivelsesnotater på GitHub →' : 'View release notes on GitHub →'}
+            </a>
+          </>
+        ) : (
+          <p class="mt-4 text-sm text-muted">{isNo ? 'Ingen betautgivelse tilgjengelig.' : 'No beta release available right now.'}</p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Previous versions -->
+  {older.length > 0 && (
+    <section class="editorial-section">
+      <div class="editorial-container">
+        <h2 class="text-3xl text-ink">{isNo ? 'Tidligere versjoner' : 'Previous Versions'}</h2>
+        <div class="mt-6 overflow-x-auto rounded-md border border-hairline">
+          <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+            <thead class="border-b border-hairline bg-charcoal text-xs uppercase tracking-[0.1em] text-muted">
+              <tr>
+                <th class="px-4 py-3 font-medium">{isNo ? 'Versjon' : 'Version'}</th>
+                <th class="px-4 py-3 font-medium">{isNo ? 'Publisert' : 'Published'}</th>
+                <th class="px-4 py-3 font-medium">{isNo ? 'Type' : 'Channel'}</th>
+                <th class="px-4 py-3 font-medium">{isNo ? 'Filer' : 'Assets'}</th>
+                <th class="px-4 py-3 font-medium"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline bg-obsidian">
+              {older.map((rel) => (
+                <tr>
+                  <td class="px-4 py-3 font-mono text-xs font-medium text-ink">{rel.tag}</td>
+                  <td class="px-4 py-3 text-muted">{formatDate(rel.publishedAt, lang)}</td>
+                  <td class="px-4 py-3 text-xs text-muted">{rel.prerelease ? 'Beta' : 'Stable'}</td>
+                  <td class="px-4 py-3 text-muted">{rel.assets.length}</td>
+                  <td class="px-4 py-3 text-right">
+                    <a class="text-xs text-amber hover:underline underline-offset-4" href={rel.htmlUrl} target="_blank" rel="noopener noreferrer">
+                      GitHub →
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../../config/site';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isNo = lang === 'no';
+const prefix = lang === 'no' ? '/no' : '';
+const configured = Boolean(SITE.integrations.betaFormEndpoint);
+---
+<BaseLayout
+  lang={lang}
+  title={isNo ? 'Betaprogram — SKIMRE' : 'Beta Program — SKIMRE'}
+  description={isNo ? 'Meld interesse for SKIMREs betaprogram på Linux, Windows og macOS.' : 'Register your interest for the SKIMRE beta testing program.'}
+>
+  <section class="editorial-section">
+    <div class="editorial-container max-w-3xl">
+      <p class="eyebrow">{isNo ? 'Betaprogram' : 'Beta Program'}</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl text-ink">
+        {isNo ? 'Meld interesse for betatesting' : 'Register for beta testing'}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-muted">
+        {isNo
+          ? 'Vi inviterer testere fortløpende ut fra plattform og arbeidsflyt. Det garanteres ikke umiddelbar tilgang til alle søkere. Personopplysninger lagres aldri i det offentlige GitHub-repoet.'
+          : 'Testers are invited gradually across platforms and workflows. Access is not guaranteed for every applicant. Personal information is never stored in the public repository.'}
+      </p>
+
+      {!configured && (
+        <div class="mt-8 rounded-md border border-amber/50 bg-amber/10 p-5 text-sm leading-relaxed text-ink" role="status">
+          <strong>{isNo ? 'Integrasjon ikke koblet ennå:' : 'Provider not connected yet:'}</strong>{' '}
+          {isNo
+            ? 'Betaregistrering er ikke aktivert ennå. Skjemaet validerer alle feltene lokalt, men sender ingen personopplysninger før tjenesten er koblet til.'
+            : 'Beta registration is not yet connected to a live service. All fields validate locally and no personal data is transmitted.'}
+        </div>
+      )}
+
+      <form
+        id="beta-form"
+        class="mt-8 space-y-6 rounded-md border border-hairline bg-charcoal/40 p-7 sm:p-8"
+        action={SITE.integrations.betaFormEndpoint || undefined}
+        method="POST"
+        data-configured={configured ? '1' : '0'}
+        novalidate
+      >
+        <div class="hidden" aria-hidden="true">
+          <label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="beta-name" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'Fornavn *' : 'First name *'}
+            </label>
+            <input id="beta-name" name="firstName" type="text" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
+          </div>
+          <div>
+            <label for="beta-email" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'E-postadresse *' : 'Email address *'}
+            </label>
+            <input id="beta-email" name="email" type="email" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="beta-os" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'Operativsystem *' : 'Operating system *'}
+            </label>
+            <select id="beta-os" name="os" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink">
+              <option value="windows">Windows</option>
+              <option value="linux">Linux</option>
+              <option value="macos">macOS</option>
+              <option value="multiple">{isNo ? 'Flere' : 'Multiple'}</option>
+            </select>
+          </div>
+          <div>
+            <label for="beta-photo" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'Fotointeresser *' : 'Photography interests *'}
+            </label>
+            <select id="beta-photo" name="photography" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink">
+              <option value="digital">{isNo ? 'Digitalt' : 'Digital'}</option>
+              <option value="analog">{isNo ? 'Analogt' : 'Analog'}</option>
+              <option value="both">{isNo ? 'Begge' : 'Both'}</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="grid gap-2.5 sm:grid-cols-2">
+          <legend class="mb-2 text-xs font-semibold uppercase tracking-wider text-ink">
+            {isNo ? 'Funksjoner du er mest interessert i *' : 'Feature interests *'}
+          </legend>
+          {(isNo
+            ? ['RAW-redigering', 'Fotobibliotek', 'Negativkonvertering', 'Filmskanning', 'Fargestyring']
+            : ['RAW editing', 'Photo library', 'Negative conversion', 'Film scanning', 'Color management']
+          ).map((feat) => (
+            <label class="flex items-center gap-2.5 text-sm text-muted">
+              <input type="checkbox" name="features" value={feat} class="h-4 w-4 accent-[#cca066]" />
+              <span>{feat}</span>
+            </label>
+          ))}
+        </fieldset>
+
+        <div class="grid gap-5 sm:grid-cols-3">
+          <div>
+            <label for="beta-exp" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'Erfaringsnivå (valgfritt)' : 'Experience (optional)'}
+            </label>
+            <select id="beta-exp" name="experience" class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink">
+              <option value="">—</option>
+              <option value="hobby">{isNo ? 'Hobbyfotograf' : 'Hobbyist'}</option>
+              <option value="enthusiast">{isNo ? 'Entusiast' : 'Enthusiast'}</option>
+              <option value="pro">{isNo ? 'Profesjonell' : 'Professional'}</option>
+            </select>
+          </div>
+          <div>
+            <label for="beta-camera" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'Kamerasystem (valgfritt)' : 'Camera system (optional)'}
+            </label>
+            <input id="beta-camera" name="camera" type="text" class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
+          </div>
+          <div>
+            <label for="beta-scanner" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+              {isNo ? 'Skannermodell (valgfritt)' : 'Scanner model (optional)'}
+            </label>
+            <input id="beta-scanner" name="scanner" type="text" class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
+          </div>
+        </div>
+
+        <div>
+          <label for="beta-comments" class="block text-xs font-semibold uppercase tracking-wider text-ink">
+            {isNo ? 'Kommentarer (valgfritt)' : 'Comments (optional)'}
+          </label>
+          <textarea id="beta-comments" name="comments" rows="3" class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink"></textarea>
+        </div>
+
+        <div class="space-y-3 border-t border-hairline pt-5">
+          <label class="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
+            <input id="beta-consent" type="checkbox" name="betaConsent" required class="mt-1 h-4 w-4 accent-[#cca066]" />
+            <span>
+              {isNo
+                ? 'Jeg samtykker til å bli kontaktet om SKIMREs betaprogram (påkrevd). '
+                : 'I consent to being contacted regarding the SKIMRE beta program (required). '}
+              <a href={withBase(`${prefix}/privacy/`)} class="underline underline-offset-4 text-ink hover:text-amber">
+                {isNo ? 'Personvern' : 'Privacy Policy'}
+              </a>
+            </span>
+          </label>
+          <label class="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
+            <input id="beta-nl-consent" type="checkbox" name="newsletterOptIn" class="mt-1 h-4 w-4 accent-[#cca066]" />
+            <span>
+              {isNo
+                ? 'Valgfritt: Jeg ønsker også å abonnere på SKIMREs nyhetsbrev (separat samtykke, AV som standard).'
+                : 'Optional: I also want to subscribe to the SKIMRE newsletter (separate consent, OFF by default).'}
+            </span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary w-full sm:w-auto">
+          {isNo ? 'Send betaregistrering' : 'Submit beta registration'}
+        </button>
+
+        <p id="beta-feedback" class="hidden text-sm" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ isNo }}>
+    const form = document.getElementById('beta-form');
+    const feedback = document.getElementById('beta-feedback');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!feedback) return;
+      feedback.classList.remove('hidden', 'text-amber', 'text-red-400');
+      const name = document.getElementById('beta-name')?.value?.trim();
+      const email = document.getElementById('beta-email')?.value?.trim();
+      const consent = document.getElementById('beta-consent')?.checked;
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        feedback.classList.add('text-red-400');
+        feedback.textContent = isNo ? 'Fyll ut gyldig fornavn og e-postadresse.' : 'Please enter a valid first name and email address.';
+        return;
+      }
+      if (!consent) {
+        feedback.classList.add('text-red-400');
+        feedback.textContent = isNo ? 'Bekreft samtykke for betakommunikasjon.' : 'Please confirm beta communication consent.';
+        return;
+      }
+      if (form.dataset.configured !== '1') {
+        feedback.classList.add('text-amber');
+        feedback.textContent = isNo
+          ? 'Valideringen bestod, men betaregistrerings-endepunktet er ikke koblet til ennå. Ingen data ble sendt.'
+          : 'Validation passed, but the beta registration endpoint is not connected yet. No data was submitted.';
+        return;
+      }
+      form.submit();
+    });
+  </script>
+</BaseLayout>

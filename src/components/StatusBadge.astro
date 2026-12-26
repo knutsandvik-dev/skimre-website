@@ -1,0 +1,16 @@
+---
+import { STATUS_LABELS, type FeatureStatus } from '../data/features';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  status: FeatureStatus;
+  lang: Lang;
+}
+
+const { status, lang } = Astro.props;
+const label = STATUS_LABELS[status][lang];
+---
+<span class={`status-badge status-badge--${status}`}>
+  <span class="inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
+  {label}
+</span>

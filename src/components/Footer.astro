@@ -1,0 +1,62 @@
+---
+import { SITE, withBase } from '../config/site';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const f = UI[lang].footer;
+const n = UI[lang].nav;
+const prefix = lang === 'no' ? '/no' : '';
+---
+<footer class="border-t border-hairline bg-charcoal/50">
+  <div class="editorial-container py-14">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href={withBase(`${prefix}/`)} class="inline-flex items-center gap-2.5">
+          <img src={withBase('/brand/skimre-icon.png')} alt="" width="24" height="24" class="h-6 w-6 rounded-sm object-cover" />
+          <span class="font-serif text-lg tracking-[0.14em] uppercase text-ink">SKIMRE</span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">{f.tagline}</p>
+        <p class="mt-5 text-xs text-muted">{f.copyright}</p>
+      </div>
+
+      <div class="md:col-span-2">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink">{f.colProduct}</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-muted">
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/features/`)}>{n.features}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/analog/`)}>{n.analog}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/download/`)}>{n.download}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/development/`)}>{n.development}</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink">{f.colResources}</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-muted">
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/docs/getting-started/`)}>{n.docs}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/news/`)}>{f.news}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/community/`)}>{n.community}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/faq/`)}>{f.faq}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/newsletter/`)}>{f.newsletter}</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink">{f.colLegal}</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-muted">
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/beta/`)}>{f.beta}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/contact/`)}>{f.contact}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/press/`)}>{f.press}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/privacy/`)}>{f.privacy}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={withBase(`${prefix}/terms/`)}>{f.terms}</a></li>
+          <li><a class="hover:text-ink transition-colors" href={SITE.githubRepo} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-10 border-t border-hairline pt-6 text-xs text-muted">{f.legalDraftNote}</p>
+  </div>
+</footer>

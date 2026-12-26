@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../StatusBadge.astro';
+import { FEATURES } from '../../data/features';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isNo = lang === 'no';
+const groups = [
+  { id: 'digital', label: isNo ? 'Digital RAW & redigering' : 'Digital RAW & Editing' },
+  { id: 'analog', label: isNo ? 'Analogt fotografi & negativ-lab' : 'Analog Photography & Negative Lab' },
+  { id: 'library', label: isNo ? 'Bibliotek & organisering' : 'Library & Organization' },
+  { id: 'print', label: isNo ? 'Layout & trykk' : 'Layout & Print' },
+] as const;
+---
+<BaseLayout
+  lang={lang}
+  title={isNo ? 'Funksjoner — SKIMRE' : 'Features — SKIMRE'}
+  description={isNo
+    ? 'Oversikt over tilgjengelige, pågående og planlagte funksjoner i SKIMRE.'
+    : 'Overview of available, in-development, planned, and under-consideration features in SKIMRE.'}
+>
+  <section class="editorial-section border-b border-hairline">
+    <div class="editorial-container">
+      <p class="eyebrow">{isNo ? 'Funksjonsoversikt' : 'Capabilities'}</p>
+      <h1 class="mt-3 max-w-3xl text-5xl sm:text-6xl text-ink">
+        {isNo ? 'Ærlig oversikt over hva som finnes i dag.' : 'An honest map of what works today.'}
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+        {isNo
+          ? 'SKIMRE er i aktiv betautvikling. Vi skiller tydelig mellom funksjoner som faktisk er tilgjengelige nå, og det som er under arbeid eller planlagt.'
+          : 'SKIMRE is in active beta development. We clearly separate functionality available today from work in progress, planned milestones, and ideas under consideration.'}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-2.5">
+        <StatusBadge status="available" lang={lang} />
+        <StatusBadge status="in-development" lang={lang} />
+        <StatusBadge status="planned" lang={lang} />
+        <StatusBadge status="under-consideration" lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section">
+    <div class="editorial-container space-y-16">
+      {groups.map((g) => {
+        const items = FEATURES.filter((f) => f.category === g.id);
+        return (
+          <div>
+            <h2 class="border-b border-hairline pb-3 text-3xl text-ink">{g.label}</h2>
+            <div class="mt-8 grid gap-6 md:grid-cols-2">
+              {items.map((item) => (
+                <article class="rounded-md border border-hairline bg-charcoal/40 p-7">
+                  <StatusBadge status={item.status} lang={lang} />
+                  <h3 class="mt-4 text-2xl text-ink">{item.title[lang]}</h3>
+                  <p class="mt-3 text-sm leading-relaxed text-ink/90">{item.summary[lang]}</p>
+                  <p class="mt-3 text-xs leading-relaxed text-muted">{item.details[lang]}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
