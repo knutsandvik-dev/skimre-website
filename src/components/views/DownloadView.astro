@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../config/site';
-import { RELEASES, formatBytes, formatDate } from '../../lib/releases';
+import { RELEASES, describeAsset, formatBytes, formatDate } from '../../lib/releases';
 import type { Lang } from '../../i18n/ui';
 
 interface Props {
@@ -12,7 +12,8 @@ const { lang } = Astro.props;
 const isNo = lang === 'no';
 const stable = RELEASES.latestStable;
 const beta = RELEASES.latestBeta;
-const older = RELEASES.releases.slice(1, 8);
+const pending = RELEASES.pendingBeta ?? null;
+const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
 ---
 <BaseLayout
   lang={lang}
@@ -75,8 +76,8 @@ const older = RELEASES.releases.slice(1, 8);
                   rel="noopener noreferrer"
                 >
                   <div class="min-w-0">
-                    <div class="truncate font-medium text-ink">{asset.name}</div>
-                    <div class="text-xs uppercase tracking-wider text-muted">{asset.platform}</div>
+                    <div class="truncate font-medium text-ink">{describeAsset(asset.name, lang)}</div>
+                    <div class="truncate font-mono text-[0.7rem] text-muted">{asset.name}</div>
                   </div>
                   <span class="shrink-0 font-mono text-xs text-muted">{formatBytes(asset.size)}</span>
                 </a>
@@ -84,6 +85,16 @@ const older = RELEASES.releases.slice(1, 8);
                 <p class="text-sm text-muted">{isNo ? 'Ingen filer lastet opp for denne utgivelsen ennå.' : 'No downloadable assets attached to this release yet.'}</p>
               )}
             </div>
+            {pending && (
+              <p class="mt-4 rounded-sm border border-hairline bg-obsidian/60 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+                {isNo
+                  ? `Nyere betaversjon ${pending.tag} bygges fortsatt for alle plattformer (${pending.assets.length} filer klare). `
+                  : `Newer beta ${pending.tag} is still uploading across all platforms (${pending.assets.length} assets ready). `}
+                <a class="text-amber underline underline-offset-4" href={pending.htmlUrl} target="_blank" rel="noopener noreferrer">
+                  {isNo ? 'Se på GitHub →' : 'View on GitHub →'}
+                </a>
+              </p>
+            )}
             <a href={beta.htmlUrl} class="btn-secondary mt-6 !text-xs" target="_blank" rel="noopener noreferrer">
               {isNo ? 'Se utgivelsesnotater på GitHub →' : 'View release notes on GitHub →'}
             </a>

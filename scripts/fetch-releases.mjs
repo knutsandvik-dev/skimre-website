@@ -22,6 +22,7 @@ function parseAssetPlatform(name) {
 }
 
 function normalize(rawReleases, source) {
+  const platformOrder = { linux: 0, windows: 1, macos: 2, checksum: 3, other: 4 };
   const releases = (Array.isArray(rawReleases) ? rawReleases : [])
     .filter((r) => !r.draft)
     .map((r) => ({
@@ -31,22 +32,41 @@ function normalize(rawReleases, source) {
       publishedAt: r.published_at || r.created_at || '',
       htmlUrl: r.html_url,
       body: typeof r.body === 'string' ? r.body.slice(0, 6000) : '',
-      assets: (Array.isArray(r.assets) ? r.assets : []).map((a) => ({
-        name: a.name,
-        size: Number(a.size || 0),
-        downloadUrl: a.browser_download_url,
-        platform: parseAssetPlatform(a.name),
-      })),
+      assets: (Array.isArray(r.assets) ? r.assets : [])
+        .map((a) => ({
+          name: a.name,
+          size: Number(a.size || 0),
+          downloadUrl: a.browser_download_url,
+          platform: parseAssetPlatform(a.name),
+        }))
+        .sort((a, b) => (platformOrder[a.platform] - platformOrder[b.platform]) || a.name.localeCompare(b.name)),
     }));
 
-  const latestStable = releases.find((r) => !r.prerelease) || null;
-  const latestBeta = releases.find((r) => r.prerelease) || null;
+  const hasCompletePlatforms = (r) => {
+    const p = new Set(r.assets.map((a) => a.platform));
+    return p.has('linux') && p.has('windows') && p.has('macos') && p.has('checksum');
+  };
+  const hasMultiPlatforms = (r) => {
+    const p = new Set(r.assets.map((a) => a.platform));
+    return p.has('linux') && p.has('windows');
+  };
+
+  const latestStable = releases.find((r) => !r.prerelease && r.assets.length > 0) || releases.find((r) => !r.prerelease) || null;
+  const betas = releases.filter((r) => r.prerelease);
+  const latestBeta =
+    betas.find(hasCompletePlatforms) ||
+    betas.find(hasMultiPlatforms) ||
+    betas.find((r) => r.assets.length > 0) ||
+    betas[0] ||
+    null;
+  const newestBeta = betas[0] || null;
   return {
     repo: REPO,
     source,
     fetchedAt: new Date().toISOString(),
     latestStable,
     latestBeta,
+    pendingBeta: newestBeta && latestBeta && newestBeta.tag !== latestBeta.tag ? newestBeta : null,
     releases,
   };
 }
