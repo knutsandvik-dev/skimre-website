@@ -13,4 +13,4 @@ SKIMRE behandler skannede filmruller som en fullverdig arbeidsflyt på linje med
 - **Rullbasert redigering:** Bruk samme look på hele rullen samtidig som hvert bilde beholder egen filmbasemåling, utsnitt, oppretting og støvfjerning.
 - **Kontaktark og bøker:** Send ferdige ruller rett til **Layout / Trykk** for kontaktark, ziner og fotobøker.
 
-Gå videre til **[Negativkonvertering](/skimre-website/no/docs/negative-conversion/)** for hele 6-stegs guiden.
+Gå videre til **[Negativkonvertering](/no/docs/negative-conversion/)** for hele 6-stegs guiden.

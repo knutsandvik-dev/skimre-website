@@ -3,7 +3,7 @@ title: Installation
 description: Download, verify, and install SKIMRE beta builds on Linux, Windows, and macOS.
 ---
 
-Beta installers are built automatically in GitHub Actions and published on the [Download Center](/skimre-website/download/) and [GitHub Releases](https://github.com/knutsandvik-dev/kornrom/releases).
+Beta installers are built automatically in GitHub Actions and published on the [Download Center](/download/) and [GitHub Releases](https://github.com/knutsandvik-dev/kornrom/releases).
 
 ## Linux
 

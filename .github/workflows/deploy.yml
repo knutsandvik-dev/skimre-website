@@ -45,8 +45,8 @@ jobs:
 
       - name: Build site
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://knutsandvik-dev.github.io' }}
-          BASE_PATH: ${{ vars.BASE_PATH || '/skimre-website' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://skimre.app' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/' }}
         run: npm run build:offline
 
       - name: Upload Pages artifact

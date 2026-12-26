@@ -13,4 +13,4 @@ SKIMRE treats scanned film rolls as a first-class workflow alongside digital RAW
 - **Roll-wide Editing:** Apply a tuned look across an entire roll while preserving each frame's individual film-base measurement, crop, geometry, and dust heal spots.
 - **Contact Sheets & Books:** Send converted rolls straight into the **Layout / Print** module for contact sheets, zines, and photo books.
 
-Continue to **[Negative Conversion](/skimre-website/docs/negative-conversion/)** for the full 6-step guide.
+Continue to **[Negative Conversion](/docs/negative-conversion/)** for the full 6-step guide.

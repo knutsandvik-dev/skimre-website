@@ -3,7 +3,7 @@ title: Installasjon
 description: Last ned, verifiser og installer SKIMRE beta på Linux, Windows og macOS.
 ---
 
-Betainstallasjonspakker bygges automatisk i GitHub Actions og publiseres på [nedlastingssiden](/skimre-website/no/download/) og [GitHub Releases](https://github.com/knutsandvik-dev/kornrom/releases).
+Betainstallasjonspakker bygges automatisk i GitHub Actions og publiseres på [nedlastingssiden](/no/download/) og [GitHub Releases](https://github.com/knutsandvik-dev/kornrom/releases).
 
 ## Linux
 

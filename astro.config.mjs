@@ -3,8 +3,8 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 
-const siteUrl = process.env.SITE_URL || 'https://knutsandvik-dev.github.io';
-const basePath = process.env.BASE_PATH || '/skimre-website';
+const siteUrl = process.env.SITE_URL || 'https://skimre.app';
+const basePath = process.env.BASE_PATH || '/';
 
 export default defineConfig({
   site: siteUrl,
