@@ -45,7 +45,7 @@ jobs:
 
       - name: Build site
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://skimre.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://skimre.photo' }}
           BASE_PATH: ${{ vars.BASE_PATH || '/' }}
         run: npm run build:offline
 

@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 
-const siteUrl = process.env.SITE_URL || 'https://skimre.app';
+const siteUrl = process.env.SITE_URL || 'https://skimre.photo';
 const basePath = process.env.BASE_PATH || '/';
 
 export default defineConfig({
