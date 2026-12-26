@@ -4,9 +4,10 @@ import { UI, alternatePath, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  noAlt?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, noAlt = false } = Astro.props;
 const t = UI[lang].nav;
 const prefix = lang === 'no' ? '/no' : '';
 
@@ -20,13 +21,13 @@ const links = [
   { href: withBase(`${prefix}/docs/getting-started/`), label: t.docs },
 ];
 
-const altHref = alternatePath(Astro.url);
+const altHref = noAlt ? withBase(lang === 'no' ? '/' : '/no/') : alternatePath(Astro.url);
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header class="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/90 backdrop-blur-md">
   <div class="editorial-container flex h-16 items-center justify-between gap-4">
     <a href={withBase(`${prefix}/`)} class="flex items-center gap-2.5 shrink-0" aria-label={lang === 'no' ? 'SKIMRE Hjem' : 'SKIMRE Home'}>
-      <img src={withBase('/brand/skimre-icon.png')} alt="" width="28" height="28" class="h-7 w-7 rounded-sm object-cover" />
+      <img src={withBase('/brand/skimre-icon-sm.png')} alt="" width="28" height="28" class="h-7 w-7 rounded-sm object-cover" />
       <span class="font-serif text-lg tracking-[0.14em] uppercase text-ink">SKIMRE</span>
     </a>
 
@@ -138,6 +139,14 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         menu?.setAttribute('hidden', '');
         menuBtn.setAttribute('aria-expanded', 'false');
         menuBtn.setAttribute('aria-label', menuBtn.dataset.labelOpen || 'Open menu');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu && !menu.hasAttribute('hidden')) {
+        menu.setAttribute('hidden', '');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+        menuBtn?.setAttribute('aria-label', menuBtn?.dataset.labelOpen || 'Open menu');
+        menuBtn?.focus();
       }
     });
   })();

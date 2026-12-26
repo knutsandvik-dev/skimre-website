@@ -22,9 +22,10 @@ export default defineConfig({
         no: { label: 'Norsk bokmål', lang: 'nb-NO' },
       },
       logo: {
-        src: './public/brand/skimre-icon.png',
+        src: './public/brand/skimre-icon-sm.png',
         alt: 'SKIMRE',
       },
+      favicon: '/brand/skimre-icon-sm.png',
       customCss: ['./src/styles/starlight.css'],
       social: {
         github: 'https://github.com/knutsandvik-dev/kornrom',

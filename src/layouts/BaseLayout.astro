@@ -11,6 +11,7 @@ interface Props {
   lang: Lang;
   ogImage?: string;
   structuredData?: Record<string, unknown>;
+  noAlt?: boolean;
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   description = UI[lang].siteDesc,
   ogImage = '/images/hero-fjord.jpg',
   structuredData,
+  noAlt = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -49,11 +51,16 @@ const jsonLd = structuredData || defaultJsonLd;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang={lang === 'no' ? 'nb' : 'en'} href={canonicalUrl} />
-    <link rel="alternate" hreflang={lang === 'no' ? 'en' : 'nb'} href={altUrl} />
-    <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonicalUrl : altUrl} />
-    <link rel="icon" type="image/png" href={withBase('/brand/skimre-icon.png')} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {!noAlt && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang={lang === 'no' ? 'nb' : 'en'} href={canonicalUrl} />
+        <link rel="alternate" hreflang={lang === 'no' ? 'en' : 'nb'} href={altUrl} />
+        <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonicalUrl : altUrl} />
+      </>
+    )}
+    <link rel="icon" type="image/png" href={withBase('/brand/skimre-icon-sm.png')} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} News`} href={baseRss} />
 
     <!-- Open Graph -->
@@ -90,13 +97,13 @@ const jsonLd = structuredData || defaultJsonLd;
       <script defer data-website-id={SITE.integrations.analyticsDomain} src={SITE.integrations.analyticsSrc}></script>
     )}
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body class="flex flex-col min-h-screen">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary">
       {UI[lang].nav.skipToContent}
     </a>
-    <Header lang={lang} />
+    <Header lang={lang} noAlt={noAlt} />
     <main id="main-content" class="flex-1">
       <slot />
     </main>
