@@ -17,3 +17,6 @@ Characteristic curve data is derived from **Film Scan Calibration by OwlMightyCh
 
 ### Can I import my Lightroom catalog?
 Yes — read-only import of `.lrcat` catalogs and `.xmp` sidecars is supported without altering original files.
+
+### Is there an iPad or iPhone app?
+Not yet. SKIMRE currently targets Linux, Windows, and macOS desktops. Because it is built on Tauri 2, Rust, and WebGL2, a future **iPadOS companion app** is technically feasible and listed under consideration on the roadmap — native iOS builds require macOS/Xcode, Apple signing, and replacing system `curl` calls with pure Rust HTTPS.

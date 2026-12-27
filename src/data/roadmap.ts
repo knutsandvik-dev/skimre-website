@@ -13,8 +13,8 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     area: { en: 'Analog Lab', no: 'Negativ-lab' },
     title: { en: 'Refining D-logE film profiles for LED scans', no: 'Finjustering av D-logE-profiler for LED-skann' },
     description: {
-      en: 'Improving highlight balance, shadow density, and cross-talk handling across white-LED camera scans.',
-      no: 'Bedre høylysbalanse, skyggetetthet og krysstale-håndtering for kameraskann med hvit LED-lysplate.',
+      en: 'Improving highlight balance, shadow density, and cross-talk handling across white-LED camera scans, paired with the new Self-calibration tab.',
+      no: 'Bedre høylysbalanse, skyggetetthet og mellomtonebalanse for kameraskann med hvit LED-lysplate, kombinert med den nye Egenkalib.-fanen.',
     },
   },
   {
@@ -85,6 +85,16 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     description: {
       en: 'Community-reviewed JSON film profiles loadable without updating the core application.',
       no: 'Åpne JSON-filmprofiler som kan lastes uten å oppdatere selve programmet.',
+    },
+  },
+  {
+    id: 'ipad-companion',
+    bucket: 'under-consideration',
+    area: { en: 'Platforms', no: 'Plattformer' },
+    title: { en: 'SKIMRE for iPad (Tauri 2)', no: 'SKIMRE for iPad (Tauri 2)' },
+    description: {
+      en: 'Touch-friendly culling, RAW editing, and Negative Lab companion app for iPadOS (requires pure Rust HTTPS and Apple signing).',
+      no: 'Berøringstilpasset iPad-app for utvelgelse, RAW-redigering og Negativ-lab (krever ren Rust-HTTPS og Apple-signering).',
     },
   },
   {

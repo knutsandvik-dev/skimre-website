@@ -17,3 +17,6 @@ Kurvedataene er hentet fra **Film Scan Calibration av OwlMightyCh** (`CC BY 4.0`
 
 ### Kan jeg importere fra Lightroom?
 Ja — SKIMRE støtter skrivebeskyttet import fra `.lrcat`-kataloger og `.xmp`-sidecars uten å røre originalene.
+
+### Finnes SKIMRE for iPad eller iPhone?
+Ikke ennå. SKIMRE er foreløpig laget for Linux, Windows og macOS. Fordi appen er bygget på Tauri 2, Rust og WebGL2 er en fremtidig **iPadOS-app** teknisk mulig og ført opp under vurdering i veikartet — native iOS-bygg krever macOS/Xcode, Apple-signering og ren Rust-HTTPS i stedet for systemets `curl`.

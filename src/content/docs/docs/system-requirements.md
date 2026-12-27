@@ -10,6 +10,7 @@ SKIMRE is designed to stay lightweight (`~16 MB` `.deb` installer) while leverag
 - **Linux:** 64-bit (`x86_64`) with WebKitGTK (modern Ubuntu, Debian, Fedora, Arch, etc.).
 - **Windows:** Windows 10 / 11 (64-bit `x64`) with WebView2 runtime.
 - **macOS:** macOS 13+ on Apple Silicon (`aarch64`) or Intel (`x64`).
+- **iPadOS / iOS:** Not currently available (under consideration as a future Tauri 2 companion app).
 
 ## Hardware Recommendations
 
