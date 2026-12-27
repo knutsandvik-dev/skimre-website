@@ -9,13 +9,14 @@ description: Komplett 6-stegs guide for fargenegativer, sorthvittfilm og E-6-dia
 
 1. **Mål filmbase:** Trykk **Mål filmbase** og klikk på et ueksponert område av den oransje filmkanten. For RAW-filer måles basen i **float32 lineært lys**.
 2. **Rotasjon og utsnitt:** Rett opp, roter, speilvend og tegn/bekreft utsnittsrammen rundt selve motivet — uten sort filmkant eller perforering. Bruk **Låst forhold / Fri** når du endrer størrelse manuelt for å beholde f.eks. `3:2`.
-3. **Velg filmtype og modus:** Velg mellom fire tydelige faner:
+3. **Velg filmtype og modus:** Velg mellom fem tydelige faner:
    - **Auto:** Ren lineær RAW-invertering fra målt filmbase og markert filmrute.
-   - **Filmprofil (`D-logE`):** Eksperimentell, nøytral konvertering med åpne **CC BY 4.0**-kurver fra `OwlMightyCh/film-scan-calibration` (*UltraMax 400, Portra 160/400/800, Gold 200, Ektar 100, Superia 400, Vision3 250D*). Kreativ filmlook legges separat i **Rediger**.
+   - **Filmprofil (`D-logE`):** Nøytral konvertering med åpne **CC BY 4.0**-kurver fra `OwlMightyCh/film-scan-calibration` (*UltraMax 400, Portra 160/400/800, Gold 200, Ektar 100, Superia 400, Vision3 250D*). Kreativ filmlook legges separat i **Rediger**.
    - **Kalibrert:** Bruker rullkalibrert kurve (per i dag best tilpasset Kodak UltraMax 400-skann) ut fra markert filmrute.
    - **Egenkalib.:** Samle dine egne godkjente referansebilder for felles standardinnstillinger. Klikk **`+ Bruk som referanse`** direkte fra **Auto**, **Filmprofil** eller **Kalibrert** (bruker nøyaktig aktivt utsnitt), eller legg til ferdig eksporterte PNG/JPEG-bilder med **`+ Legg til filer…`**. Alt analyseres og lagres lokalt i katalogen.
-   - *Valgfritt:* **Les filmkant (eksperimentell)** sjekker ytre kantstriper lokalt hvis `tesseract-ocr` er installert på maskinen.
-4. **Finjuster lys og farge:** Juster eksponering, gamma eller gråpipette rett i panelet. Ekstra valg (**Auto-balanse**, **RGB-mellomtoner**, **Fargepipette**) ligger samlet i en nedtrekksboks for å holde visningen ryddig.
+   - **Fysikk v2 (`float32`):** Hybrid fysisk tetthetsmotor med filmspesifikke spektrale `3×3`-avblandingsmatriser (Schema v2, CC BY 4.0), midttone-ankret kontrastkurve, ekte additiv log-H EV, lineær gamma før sRGB OETF, valgfritt **flattbilde** mot vignettering/LED-gradient og **2-punkts nøytralpipette** (mørk + lys grå). Samme matematikk kjøres i Rust `f32` for ICC-merket 16-bit batch-TIFF.
+   - *Valgfritt:* **Les filmkant** sjekker ytre kantstriper lokalt hvis `tesseract-ocr` er installert på maskinen.
+4. **Finjuster lys og farge:** Juster eksponering, gamma eller gråpipette rett i panelet (dobbeltklikk på enhver glider/etikett for å nullstille). Ekstra valg (**Auto-balanse**, **RGB-mellomtoner**, **Fargepipette**) ligger samlet i en nedtrekksboks for å holde visningen ryddig.
 5. **Avanserte fargevalg:** Styr **Naturlig tonekurve (%)** (`0 %` = av), **Kanalbalanse i tetthet (%)**, markert filmrute (anbefalt PÅ som standard), referansepositiv eller motorvalg (`classic`, `natural`, `density`, `bw`, `slide`).
 6. **Støv og flekkfjerning:** Klikk på støvkorn for ikke-destruktiv fjerning (`[` og `]` endrer penselstørrelsen).
 

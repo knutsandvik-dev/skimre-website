@@ -15,7 +15,7 @@ const isNo = lang === 'no';
 const topics = isNo
   ? [
       { id: 'conversion', title: 'Negativkonvertering', body: 'Veiledet 6-stegs flyt: mål filmbase, rett opp og beskjær, velg filmtype, finjuster lys og farge, avanserte valg og støvfjerning.' },
-      { id: 'c41', title: 'Fargenegativfilm (C-41)', body: 'Lineær RAW-filmbasemåling, markert filmrute for stabil fargebalanse, rullbasert redigering og valg mellom Auto, Filmprofil og Kalibrert.' },
+      { id: 'c41', title: 'Fargenegativfilm (C-41)', body: 'Lineær RAW-filmbasemåling, markert filmrute, rullbasert redigering og valg mellom Auto, Filmprofil (D-logE + spektral 3×3), Kalibrert, Egenkalib. og Fysikk v2.' },
       { id: 'bw', title: 'Sorthvittfilm', body: 'Ren luminansinvertering uten uønsket fargestikk, med eksponering, gamma og finjusterbar kontrast.' },
       { id: 'slides', title: 'Positivfilm og dias (E-6)', body: 'Egen dias-modus uten invertering for rask fargebalansering og katalogisering av skannede lysbilder.' },
       { id: 'scanning', title: 'Filmskanning med kamera', body: 'Optimalisert for RAW-filer (.CR2, .NEF, .ARW, .RAF m.fl.) fra kamera-oppsett med lysbord og makroobjektiv.' },
@@ -23,7 +23,7 @@ const topics = isNo
     ]
   : [
       { id: 'conversion', title: 'Film Negative Conversion', body: 'Guided 6-step workflow: measure film base, straighten & crop, choose film stock, refine tone & color, advanced options, and dust healing.' },
-      { id: 'c41', title: 'Color Negative Film (C-41)', body: 'Linear RAW film-base sampling, frame-only ROI analysis, roll-wide look application, and Auto / Film Profile / Calibrated modes.' },
+      { id: 'c41', title: 'Color Negative Film (C-41)', body: 'Linear RAW film-base sampling, frame-only ROI analysis, roll-wide look application, and 5 modes: Auto, Film Profile (D-logE + spectral 3×3), Calibrated, Self-cal., and Physics v2.' },
       { id: 'bw', title: 'Black and White Film', body: 'Clean luminance-only inversion with zero color cast, dedicated exposure and gamma control.' },
       { id: 'slides', title: 'Positive Film & Slides (E-6)', body: 'Non-inverting slide mode for fast tonal balancing and cataloging of scanned reversals.' },
       { id: 'scanning', title: 'Camera Film Scanning', body: 'Built for linear RAW files (.CR2, .NEF, .ARW, .RAF, and more) captured on macro camera-scanning rigs.' },
@@ -34,8 +34,8 @@ const topics = isNo
   lang={lang}
   title={isNo ? 'Analogt fotografi — SKIMRE' : 'Analog Photography — SKIMRE'}
   description={isNo
-    ? 'Konvertering av fargenegativer, sorthvittfilm, E-6-dias og eksperimentell filmprofilkatalog i SKIMRE.'
-    : 'Color negative conversion, black-and-white film, E-6 slides, and open CC BY 4.0 film profile catalog in SKIMRE.'}
+    ? 'Konvertering av fargenegativer, sorthvittfilm, E-6-dias og åpen CC BY 4.0 filmprofilkatalog med spektrale 3×3-matriser i SKIMRE.'
+    : 'Color negative conversion, black-and-white film, E-6 slides, and open CC BY 4.0 spectral film profile catalog in SKIMRE.'}
 >
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -96,8 +96,8 @@ const topics = isNo
           </h2>
           <p class="mt-4 text-sm leading-relaxed text-muted">
             {isNo
-              ? 'Alle oppføringer under bruker verifiserte karakteristiske D-logE-kurver fra OwlMightyCh/film-scan-calibration (CC BY 4.0). De er eksperimentelle utgangspunkt — ikke lab-sertifiserte ICC-profiler.'
-              : 'Entries below derive from verified D-logE characteristic curves by OwlMightyCh/film-scan-calibration (CC BY 4.0). They serve as experimental starting points — not lab-certified ICC profiles.'}
+              ? 'Alle oppføringer under kombinerer CC BY 4.0 D-logE-kurver og modellbaserte spektrale 3×3-avblandingsmatriser fra OwlMightyCh/film-scan-calibration (Schema v2). De er fysisk motiverte utgangspunkt — ikke kameraspesifikke lab-sertifiserte ICC-profiler.'
+              : 'Entries below combine CC BY 4.0 D-logE curves with model-based spectral 3×3 unmixing matrices from OwlMightyCh/film-scan-calibration (Schema v2). They serve as physically grounded starting points — not camera-specific lab-certified ICC profiles.'}
           </p>
         </div>
         <StatusBadge status="in-development" lang={lang} />

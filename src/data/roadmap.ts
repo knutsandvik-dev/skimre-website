@@ -11,10 +11,10 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
     id: 'dloge-tuning',
     bucket: 'in-development',
     area: { en: 'Analog Lab', no: 'Negativ-lab' },
-    title: { en: 'Refining D-logE film profiles for LED scans', no: 'Finjustering av D-logE-profiler for LED-skann' },
+    title: { en: 'Wide-gamut preview parity & ColorChecker validation', no: 'Bredgammut-forhåndsvisning og ColorChecker-validering' },
     description: {
-      en: 'Improving highlight balance, shadow density, and cross-talk handling across white-LED camera scans, paired with the new Self-calibration tab.',
-      no: 'Bedre høylysbalanse, skyggetetthet og mellomtonebalanse for kameraskann med hvit LED-lysplate, kombinert med den nye Egenkalib.-fanen.',
+      en: 'Wiring the implemented LibRaw Rec.2020/ProPhoto/Neutral-WB decode path to full preview parity and validating ΔE2000 on target scans.',
+      no: 'Koble den ferdige LibRaw Rec.2020/ProPhoto/Nøytral-WB-dekodingen til full likhet mellom forhåndsvisning og eksport, og måle ekte ΔE2000.',
     },
   },
   {
@@ -59,12 +59,32 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 'pure-rust-http',
-    bucket: 'planned',
+    bucket: 'completed',
     area: { en: 'Reliability', no: 'Stabilitet' },
-    title: { en: 'Replace external curl calls with pure Rust HTTPS', no: 'Ren Rust-HTTPS i stedet for ekstern curl' },
+    title: { en: 'Pure Rust HTTPS (rustls) replacing external curl', no: 'Ren Rust-HTTPS (rustls) i stedet for ekstern curl' },
     description: {
-      en: 'Consistent networking behavior across Linux, Windows, and macOS with zero PATH dependency.',
-      no: 'Mer forutsigbar oppførsel på Linux, Windows og macOS uten avhengighet til systemets curl.',
+      en: 'Completed in v0.3.0-beta.103: consistent TLS networking across Linux, Windows, and macOS with zero PATH dependency.',
+      no: 'Fullført i v0.3.0-beta.103: enhetlig TLS-nettverk på Linux, Windows og macOS uten avhengighet til systemets curl.',
+    },
+  },
+  {
+    id: 'physics-v2-engine',
+    bucket: 'completed',
+    area: { en: 'Analog Lab', no: 'Negativ-lab' },
+    title: { en: 'Physics v2 float32 engine, spectral 3×3 matrices & ICC 16-bit TIFF', no: 'Fysikk v2 float32-motor, spektral 3×3 og ICC-merket 16-bit TIFF' },
+    description: {
+      en: 'Shipped in v0.3.0-beta.104–106 with CC BY 4.0 dye unmixing matrices, midtone anchor, optional flat-field, 2-point neutral, and unified Rust f32 batch TIFF.',
+      no: 'Levert i v0.3.0-beta.104–106 med CC BY 4.0-matriser, midttone-anker, valgfritt flattbilde, 2-punkts nøytral og enhetlig Rust f32 batch-TIFF.',
+    },
+  },
+  {
+    id: 'ux-polish',
+    bucket: 'completed',
+    area: { en: 'Interface', no: 'Grensesnitt' },
+    title: { en: 'Design token consolidation, ARIA & dialog polish', no: 'Samlet designsystem, ARIA og dialogforbedringer' },
+    description: {
+      en: 'Shipped in v0.3.0-beta.107–108: native <dialog> modals with focus restore, WCAG contrast fixes, reduced-motion safety, dblclick resets, and progress bars.',
+      no: 'Levert i v0.3.0-beta.107–108: ekte <dialog>-modaler med fokusgjenoppretting, WCAG-kontrast, reduced-motion, dblclick-nullstilling og fremdriftslinjer.',
     },
   },
   {

@@ -16,12 +16,12 @@ export const FEATURES: FeatureItem[] = [
     category: 'digital',
     title: { en: 'Non-destructive RAW Editing', no: 'Ikke-destruktiv RAW-redigering' },
     summary: {
-      en: 'Edit RAW files locally with WebGL2 acceleration and LibRaw decoding while leaving original files untouched.',
-      no: 'Rediger RAW-filer lokalt med WebGL2-akselerasjon og LibRaw-dekoding uten å røre originalfilene.',
+      en: 'Edit RAW files locally with WebGL2 RGBA16F GPU acceleration and LibRaw decoding while leaving original files untouched.',
+      no: 'Rediger RAW-filer lokalt med WebGL2 RGBA16F GPU-akselerasjon og LibRaw-dekoding uten å røre originalfilene.',
     },
     details: {
-      en: 'Includes exposure, white balance, tone curves, color grading, LUTs, lens correction (Lensfun), sharpening, noise reduction, and local adjustment masks.',
-      no: 'Omfatter eksponering, hvitbalanse, tonekurver, fargegradering, LUT-er, objektivkorrigering (Lensfun), oppskarping, støyfjerning og lokale masker.',
+      en: '19-pass GPU pipeline covering exposure, white balance, tone curves, HSL, split tone, Lensfun lens correction, sharpening, noise reduction, halation, grain, LUTs, spot healing, and local masks.',
+      no: '19-trinns GPU-pipeline med eksponering, hvitbalanse, tonekurver, HSL, split tone, objektivkorrigering (Lensfun), oppskarping, støyfjerning, halasjon, filmkorn, LUT-er, flekkfjerning og lokale masker.',
     },
   },
   {
@@ -44,26 +44,26 @@ export const FEATURES: FeatureItem[] = [
     category: 'analog',
     title: { en: 'Analog Film Negative Lab', no: 'Analogt negativ-lab' },
     summary: {
-      en: 'Guided 6-step conversion for camera-scanned color negatives, black-and-white film, and E-6 slides.',
-      no: 'Veiledet 6-stegs konvertering for kameraskannede fargenegativer, sorthvittfilm og E-6-dias.',
+      en: 'Guided 6-step conversion with 5 modes for camera-scanned color negatives, black-and-white film, and E-6 slides.',
+      no: 'Veiledet 6-stegs konvertering med 5 moduser for kameraskannede fargenegativer, sorthvittfilm og E-6-dias.',
     },
     details: {
-      en: 'Features linear RAW film-base sampling, frame-only ROI analysis, roll-wide look application, dust/spot healing, and non-destructive batch export as 16-bit TIFF copies.',
-      no: 'Med lineær RAW-filmbasemåling, analyse av markert filmrute, rullbasert redigering, støvfjerning og batch-eksport som 16-bit TIFF-kopier.',
+      en: 'Auto, Film Profile (D-logE + spectral 3×3 unmixing), Calibrated (roll profile), Self-cal., and Physics v2 (float32 density engine with optional flat-field & 2-point neutral). Unified Rust f32 batch export writes ICC-tagged 16-bit TIFF copies.',
+      no: 'Auto, Filmprofil (D-logE + spektral 3×3-avblanding), Kalibrert (rullprofil), Egenkalib. og Fysikk v2 (float32 tetthetsmotor med valgfritt flattbilde og 2-punkts nøytral). Enhetlig Rust f32 batch-eksport lager ICC-merkede 16-bit TIFF-kopier.',
     },
   },
   {
     id: 'film-profiles',
     status: 'in-development',
     category: 'analog',
-    title: { en: 'Datasheet D-logE Film Profiles', no: 'D-logE filmprofiler fra datablader' },
+    title: { en: 'Spectral D-logE Film Profiles (Schema v2)', no: 'Spektrale D-logE-filmprofiler (Schema v2)' },
     summary: {
-      en: 'Neutral film conversion using open CC BY 4.0 characteristic curves, paired with optional creative film looks.',
-      no: 'Nøytral konvertering med åpne CC BY 4.0-kurver, kombinert med valgfri kreativ filmlook.',
+      en: 'Neutral film conversion using open CC BY 4.0 characteristic curves and per-stock 3×3 dye unmixing matrices.',
+      no: 'Nøytral konvertering med åpne CC BY 4.0-kurver og filmspesifikke spektrale 3×3-avblandingsmatriser.',
     },
     details: {
-      en: 'Currently being validated on real camera scans across Kodak Portra, Gold, UltraMax, Ektar, Fujifilm Superia, and Vision3 stocks. Results vary with backlight spectrum and camera sensor.',
-      no: 'Valideres fortløpende på ekte kameraskann for Kodak Portra, Gold, UltraMax, Ektar, Fujifilm Superia og Vision3. Resultatene avhenger av lyskilde og kamera.',
+      en: 'Covers Kodak UltraMax 400, Portra 160/400/800, Gold 200, Ektar 100, Fujifilm Superia 400, and Vision3 250D. Model-based spectral approximation — not camera-specific IT8/ColorChecker ICC profiles.',
+      no: 'Omfatter Kodak UltraMax 400, Portra 160/400/800, Gold 200, Ektar 100, Fujifilm Superia 400 og Vision3 250D. Modellbasert spektral tilnærming — ikke kameraspesifikke IT8/ColorChecker-profiler.',
     },
   },
   {
