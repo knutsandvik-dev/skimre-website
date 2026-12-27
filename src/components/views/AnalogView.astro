@@ -11,49 +11,63 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const isNo = lang === 'no';
-const topics = isNo
-  ? [
-      { id: 'conversion', title: 'Negativkonvertering', body: 'Veiledet 6-stegs flyt: mål filmbase, rett opp og beskjær, velg filmtype, finjuster lys og farge, avanserte valg og støvfjerning.' },
-      { id: 'c41', title: 'Fargenegativfilm (C-41)', body: 'Lineær RAW-filmbasemåling, markert filmrute, rullbasert redigering og valg mellom Auto, Filmprofil (D-logE + spektral 3×3), Kalibrert, Egenkalib. og Fysikk v2.' },
-      { id: 'bw', title: 'Sorthvittfilm', body: 'Ren luminansinvertering uten uønsket fargestikk, med eksponering, gamma og finjusterbar kontrast.' },
-      { id: 'slides', title: 'Positivfilm og dias (E-6)', body: 'Egen dias-modus uten invertering for rask fargebalansering og katalogisering av skannede lysbilder.' },
-      { id: 'scanning', title: 'Filmskanning med kamera', body: 'Optimalisert for RAW-filer (.CR2, .NEF, .ARW, .RAF m.fl.) fra kamera-oppsett med lysbord og makroobjektiv.' },
-      { id: 'workflow', title: 'Analog arbeidsflyt', body: 'Organiser bilder i filmruller med metadata, tagg produsent og filmtype ved import, og eksporter hele rullen som 16-bit TIFF-kopier.' },
-    ]
-  : [
-      { id: 'conversion', title: 'Film Negative Conversion', body: 'Guided 6-step workflow: measure film base, straighten & crop, choose film stock, refine tone & color, advanced options, and dust healing.' },
-      { id: 'c41', title: 'Color Negative Film (C-41)', body: 'Linear RAW film-base sampling, frame-only ROI analysis, roll-wide look application, and 5 modes: Auto, Film Profile (D-logE + spectral 3×3), Calibrated, Self-cal., and Physics v2.' },
-      { id: 'bw', title: 'Black and White Film', body: 'Clean luminance-only inversion with zero color cast, dedicated exposure and gamma control.' },
-      { id: 'slides', title: 'Positive Film & Slides (E-6)', body: 'Non-inverting slide mode for fast tonal balancing and cataloging of scanned reversals.' },
-      { id: 'scanning', title: 'Camera Film Scanning', body: 'Built for linear RAW files (.CR2, .NEF, .ARW, .RAF, and more) captured on macro camera-scanning rigs.' },
-      { id: 'workflow', title: 'Analog Workflow', body: 'Group frames into film rolls with stock metadata, tag films at import, and batch-export rolls as 16-bit TIFF copies.' },
-    ];
+const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
+const topics =
+  lang === 'no'
+    ? [
+        { id: 'conversion', title: 'Negativkonvertering', body: 'Veiledet 6-stegs flyt: mål filmbase, rett opp og beskjær, velg filmtype, finjuster lys og farge, avanserte valg og støvfjerning.' },
+        { id: 'c41', title: 'Fargenegativfilm (C-41)', body: 'Lineær RAW-filmbasemåling, markert filmrute, rullbasert redigering og valg mellom Auto, Filmprofil (D-logE + spektral 3×3), Kalibrert, Egenkalib. og Fysikk v2.' },
+        { id: 'bw', title: 'Sorthvittfilm', body: 'Ren luminansinvertering uten uønsket fargestikk, med eksponering, gamma og finjusterbar kontrast.' },
+        { id: 'slides', title: 'Positivfilm og dias (E-6)', body: 'Egen dias-modus uten invertering for rask fargebalansering og katalogisering av skannede lysbilder.' },
+        { id: 'scanning', title: 'Filmskanning med kamera', body: 'Optimalisert for RAW-filer (.CR2, .NEF, .ARW, .RAF m.fl.) fra kamera-oppsett med lysbord og makroobjektiv.' },
+        { id: 'workflow', title: 'Analog arbeidsflyt', body: 'Organiser bilder i filmruller med metadata, tagg produsent og filmtype ved import, og eksporter hele rullen som 16-bit TIFF-kopier.' },
+      ]
+    : lang === 'se'
+      ? [
+          { id: 'conversion', title: 'Negatiivakonverteren', body: 'Rávvejuvvon 6-lávkkát bargovuohki: mihtit filbmavuođu, njulge ja čuohpa, vállje filbmašlája, čuovgga ja ivnni fiinnálaš heiveheapmi, ovdánan válljejumit ja gavjja jávkadeapmi.' },
+          { id: 'c41', title: 'Ivdnenegatiivafilbma (C-41)', body: 'Lineára RAW-filbmavuođumihtten, merkejuvvon filbmaruvtto analyysa, rulla-vuođul rievdadeapmi ja 5 vuogi: Auto, Filbmaprofiila (D-logE + spektrála 3×3), Kalibrerejuvvon, Ieškalib. ja Fysihkka v2.' },
+          { id: 'bw', title: 'Čáhppes-vilges filbma', body: 'Buhtes čuovggafámolaš inverteren almmá ivdneboastuvuođaid haga, sierra eksponeren-, gamma- ja kontrasta-stivremiin.' },
+          { id: 'slides', title: 'Positiivafilbma ja diat (E-6)', body: 'Sierra dia-vuohki almmá inverterema haga jođánis ivdnedássedeapmái ja skánnejuvvon čuovgagovaid katalogiseremii.' },
+          { id: 'scanning', title: 'Filbmaskánnen kamerain', body: 'Optimiserejuvvon RAW-fiillaide (.CR2, .NEF, .ARW, .RAF ja earát) kameraplus čuovgabeavde ja makro-objektiivva bokte.' },
+          { id: 'workflow', title: 'Analoga bargovuohki', body: 'Čohkke govaid filbmarullaide metadieđuidguin, merke buvttadeaddji ja filbmašlája viežžama oktavuođas, ja eksportte olles rulla 16-bit TIFF-kopiijan.' },
+        ]
+      : [
+          { id: 'conversion', title: 'Film Negative Conversion', body: 'Guided 6-step workflow: measure film base, straighten & crop, choose film stock, refine tone & color, advanced options, and dust healing.' },
+          { id: 'c41', title: 'Color Negative Film (C-41)', body: 'Linear RAW film-base sampling, frame-only ROI analysis, roll-wide look application, and 5 modes: Auto, Film Profile (D-logE + spectral 3×3), Calibrated, Self-cal., and Physics v2.' },
+          { id: 'bw', title: 'Black and White Film', body: 'Clean luminance-only inversion with zero color cast, dedicated exposure and gamma control.' },
+          { id: 'slides', title: 'Positive Film & Slides (E-6)', body: 'Non-inverting slide mode for fast tonal balancing and cataloging of scanned reversals.' },
+          { id: 'scanning', title: 'Camera Film Scanning', body: 'Built for linear RAW files (.CR2, .NEF, .ARW, .RAF, and more) captured on macro camera-scanning rigs.' },
+          { id: 'workflow', title: 'Analog Workflow', body: 'Group frames into film rolls with stock metadata, tag films at import, and batch-export rolls as 16-bit TIFF copies.' },
+        ];
 ---
 <BaseLayout
   lang={lang}
-  title={isNo ? 'Analogt fotografi — SKIMRE' : 'Analog Photography — SKIMRE'}
-  description={isNo
-    ? 'Konvertering av fargenegativer, sorthvittfilm, E-6-dias og åpen CC BY 4.0 filmprofilkatalog med spektrale 3×3-matriser i SKIMRE.'
-    : 'Color negative conversion, black-and-white film, E-6 slides, and open CC BY 4.0 spectral film profile catalog in SKIMRE.'}
+  title={tr('Analog Photography — SKIMRE', 'Analogt fotografi — SKIMRE', 'Analoga govven — SKIMRE')}
+  description={tr(
+    'Color negative conversion, black-and-white film, E-6 slides, and open CC BY 4.0 spectral film profile catalog in SKIMRE.',
+    'Konvertering av fargenegativer, sorthvittfilm, E-6-dias og åpen CC BY 4.0 filmprofilkatalog med spektrale 3×3-matriser i SKIMRE.',
+    'Ivdnenegatiivaid konverteren, čáhppes-vilges filbma, E-6-diat ja rahpas CC BY 4.0 spektrála filbmaprofiilakataloga SKIMREs.'
+  )}
 >
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container grid gap-12 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-6">
-        <p class="eyebrow">{isNo ? 'Analogt mørkerom' : 'Analog Photography'}</p>
+        <p class="eyebrow">{tr('Analog Photography', 'Analogt mørkerom', 'Analoga seavdnjeslatnja')}</p>
         <h1 class="mt-3 text-5xl sm:text-6xl text-ink">
-          {isNo ? 'Bygget med respekt for ekte film.' : 'Built with respect for real film.'}
+          {tr('Built with respect for real film.', 'Bygget med respekt for ekte film.', 'Huksejuvvon árvvusatniin albma filbmái.')}
         </h1>
         <p class="mt-5 text-base leading-relaxed text-muted">
-          {isNo
-            ? 'Digitaliser ruller uten å låse originalene i tunge skyverktøy. Behold fulle RAW-negativer, og lag ikke-destruktive positiver i én sammenhengende arbeidsflyt.'
-            : 'Digitize entire rolls without locking originals in cloud tools. Keep raw negatives untouched and generate balanced positive copies inside one cohesive workflow.'}
+          {tr(
+            'Digitize entire rolls without locking originals in cloud tools. Keep raw negatives untouched and generate balanced positive copies inside one cohesive workflow.',
+            'Digitaliser ruller uten å låse originalene i tunge skyverktøy. Behold fulle RAW-negativer, og lag ikke-destruktive positiver i én sammenhengende arbeidsflyt.',
+            'Digitalisere olles rullaid almmá originálaid lohkkema haga balvabálvalusaide. Doalat olles RAW-negatiivaid guoskkatkeahttá, ja ráhkat eahpe-hávkkodivva positiivakopiijaid ovtta oktasaš bargovugiin.'
+          )}
         </p>
       </div>
       <div class="lg:col-span-6">
         <img
           src={withBase('/images/analog-lighttable.jpg')}
-          alt={isNo ? '35 mm negativer på svart lysbord' : '35mm negatives illuminated on a black light table'}
+          alt={tr('35mm negatives illuminated on a black light table', '35 mm negativer på svart lysbord', '35 mm negatiivat čáhppes čuovgabeavde alde')}
           class="aspect-[16/10] w-full rounded-md border border-hairline object-cover shadow-[var(--shadow-frame)]"
           fetchpriority="high"
         />
@@ -65,7 +79,7 @@ const topics = isNo
   <section class="editorial-section border-b border-hairline bg-charcoal/35">
     <div class="editorial-container">
       <h2 class="text-3xl sm:text-4xl text-ink">
-        {isNo ? 'Interaktiv før- og etter-visning' : 'Interactive Before & After Comparison'}
+        {tr('Interactive Before & After Comparison', 'Interaktiv før- og etter-visning', 'Interaktiiva ovdal- ja maŋŋel-buohtastahttin')}
       </h2>
       <div class="mx-auto mt-8 max-w-5xl">
         <BeforeAfterCompare lang={lang} />
@@ -90,14 +104,16 @@ const topics = isNo
     <div class="editorial-container">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-2xl">
-          <p class="eyebrow">{isNo ? 'Filmprofiler' : 'Film Profiles'}</p>
+          <p class="eyebrow">{tr('Film Profiles', 'Filmprofiler', 'Filbmaprofiillat')}</p>
           <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
-            {isNo ? 'Åpen profilkatalog (CC BY 4.0)' : 'Open Film Profile Catalog (CC BY 4.0)'}
+            {tr('Open Film Profile Catalog (CC BY 4.0)', 'Åpen profilkatalog (CC BY 4.0)', 'Rahpas profiilakataloga (CC BY 4.0)')}
           </h2>
           <p class="mt-4 text-sm leading-relaxed text-muted">
-            {isNo
-              ? 'Alle oppføringer under kombinerer CC BY 4.0 D-logE-kurver og modellbaserte spektrale 3×3-avblandingsmatriser fra OwlMightyCh/film-scan-calibration (Schema v2). De er fysisk motiverte utgangspunkt — ikke kameraspesifikke lab-sertifiserte ICC-profiler.'
-              : 'Entries below combine CC BY 4.0 D-logE curves with model-based spectral 3×3 unmixing matrices from OwlMightyCh/film-scan-calibration (Schema v2). They serve as physically grounded starting points — not camera-specific lab-certified ICC profiles.'}
+            {tr(
+              'Entries below combine CC BY 4.0 D-logE curves with model-based spectral 3×3 unmixing matrices from OwlMightyCh/film-scan-calibration (Schema v2). They serve as physically grounded starting points — not camera-specific lab-certified ICC profiles.',
+              'Alle oppføringer under kombinerer CC BY 4.0 D-logE-kurver og modellbaserte spektrale 3×3-avblandingsmatriser fra OwlMightyCh/film-scan-calibration (Schema v2). De er fysisk motiverte utgangspunkt — ikke kameraspesifikke lab-sertifiserte ICC-profiler.',
+              'Buot merkejumit vuolábealde ovttastahttet CC BY 4.0 D-logE-gáđđasiid ja modealla-vuođul spektrála 3×3-earuhanmatriissaid OwlMightyCh/film-scan-calibration (Schema v2) gáldus. Dat leat fysalaš vuođus álggahančoggát — eai kamera-spesihka lab-nannenjuvvon ICC-profiillat.'
+            )}
           </p>
         </div>
         <StatusBadge status="in-development" lang={lang} />
@@ -107,13 +123,13 @@ const topics = isNo
         <table class="w-full min-w-[780px] border-collapse text-left text-sm">
           <thead class="border-b border-hairline bg-charcoal text-xs uppercase tracking-[0.1em] text-muted">
             <tr>
-              <th class="px-4 py-3 font-medium">{isNo ? 'Produsent' : 'Manufacturer'}</th>
-              <th class="px-4 py-3 font-medium">{isNo ? 'Film' : 'Stock'}</th>
-              <th class="px-4 py-3 font-medium">{isNo ? 'Type' : 'Type'}</th>
+              <th class="px-4 py-3 font-medium">{tr('Manufacturer', 'Produsent', 'Buvttadeaddji')}</th>
+              <th class="px-4 py-3 font-medium">{tr('Stock', 'Film', 'Filbma')}</th>
+              <th class="px-4 py-3 font-medium">{tr('Type', 'Type', 'Šládja')}</th>
               <th class="px-4 py-3 font-medium">ISO</th>
-              <th class="px-4 py-3 font-medium">{isNo ? 'Versjon' : 'Version'}</th>
-              <th class="px-4 py-3 font-medium">{isNo ? 'Lisens / kilde' : 'License / Source'}</th>
-              <th class="px-4 py-3 font-medium">{isNo ? 'Nedlasting' : 'Download'}</th>
+              <th class="px-4 py-3 font-medium">{tr('Version', 'Versjon', 'Veršuvdna')}</th>
+              <th class="px-4 py-3 font-medium">{tr('License / Source', 'Lisens / kilde', 'Liseansa / gáldu')}</th>
+              <th class="px-4 py-3 font-medium">{tr('Download', 'Nedlasting', 'Viežžan')}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-hairline bg-obsidian">
@@ -125,7 +141,11 @@ const topics = isNo
                 <td class="px-4 py-3.5 font-mono text-xs text-muted">{p.iso}</td>
                 <td class="px-4 py-3.5 text-muted">{p.profileVersion}</td>
                 <td class="px-4 py-3.5 text-xs text-muted">{p.license} · {p.source}</td>
-                <td class="px-4 py-3.5 text-xs text-muted">{p.downloadAvailable ? (isNo ? 'Tilgjengelig' : 'Available') : (isNo ? 'Inkludert i beta' : 'Bundled in beta')}</td>
+                <td class="px-4 py-3.5 text-xs text-muted">
+                  {p.downloadAvailable
+                    ? tr('Available', 'Tilgjengelig', 'Ožžomis')
+                    : tr('Bundled in beta', 'Inkludert i beta', 'Fárus betas')}
+                </td>
               </tr>
             ))}
           </tbody>

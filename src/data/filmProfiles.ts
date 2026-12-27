@@ -9,7 +9,7 @@ export interface FilmProfileCatalogEntry {
   license: string;
   compatibility: string;
   downloadAvailable: boolean;
-  notes: { en: string; no: string };
+  notes: { en: string; no: string; se?: string };
 }
 
 // Catalog reflects only real data sources and future-ready placeholders — no fabricated accuracy claims.
@@ -28,6 +28,7 @@ export const FILM_PROFILE_CATALOG: FilmProfileCatalogEntry[] = [
     notes: {
       en: 'Bundled inside SKIMRE beta for testing. Camera/LED backlight results still depend on calibration.',
       no: 'Inkludert i SKIMRE beta for testing. Resultater på kameraskann avhenger av lyskilde og kalibrering.',
+      se: 'Fárus SKIMRE betas geahččaleapmái. Kameraskánnema bohtosat čuvvot čuovgagáldu ja kalibrerema.',
     },
   },
   {
@@ -44,6 +45,7 @@ export const FILM_PROFILE_CATALOG: FilmProfileCatalogEntry[] = [
     notes: {
       en: 'Characteristic D-logE curve bundled in beta. Not a lab-certified ICC profile.',
       no: 'Karakteristisk D-logE-kurve inkludert i beta. Ikke en lab-sertifisert ICC-profil.',
+      se: 'Karakteristalaš D-logE-gáđđas fárus betas. Ii leat lab-nannenjuvvon ICC-profiila.',
     },
   },
   {
@@ -60,6 +62,7 @@ export const FILM_PROFILE_CATALOG: FilmProfileCatalogEntry[] = [
     notes: {
       en: 'Characteristic D-logE curve bundled in beta. Under ongoing validation.',
       no: 'Karakteristisk D-logE-kurve inkludert i beta. Under løpende validering.',
+      se: 'Karakteristalaš D-logE-gáđđas fárus betas. Joatkka dárkkistumis.',
     },
   },
   {
@@ -76,6 +79,7 @@ export const FILM_PROFILE_CATALOG: FilmProfileCatalogEntry[] = [
     notes: {
       en: 'Characteristic D-logE curve bundled in beta. Under ongoing validation.',
       no: 'Karakteristisk D-logE-kurve inkludert i beta. Under løpende validering.',
+      se: 'Karakteristalaš D-logE-gáđđas fárus betas. Joatkka dárkkistumis.',
     },
   },
   {
@@ -92,6 +96,7 @@ export const FILM_PROFILE_CATALOG: FilmProfileCatalogEntry[] = [
     notes: {
       en: 'Characteristic D-logE curve bundled in beta. Under ongoing validation.',
       no: 'Karakteristisk D-logE-kurve inkludert i beta. Under løpende validering.',
+      se: 'Karakteristalaš D-logE-gáđđas fárus betas. Joatkka dárkkistumis.',
     },
   },
   {
@@ -108,6 +113,7 @@ export const FILM_PROFILE_CATALOG: FilmProfileCatalogEntry[] = [
     notes: {
       en: 'Characteristic D-logE curve bundled in beta. Under ongoing validation.',
       no: 'Karakteristisk D-logE-kurve inkludert i beta. Under løpende validering.',
+      se: 'Karakteristalaš D-logE-gáđđas fárus betas. Joatkka dárkkistumis.',
     },
   },
   {
@@ -124,6 +130,7 @@ export const FILM_PROFILE_CATALOG: FilmProfileCatalogEntry[] = [
     notes: {
       en: 'Characteristic D-logE curve bundled in beta. Standalone profile downloads are planned.',
       no: 'Karakteristisk D-logE-kurve inkludert i beta. Separate profilnedlastinger er planlagt.',
+      se: 'Karakteristalaš D-logE-gáđđas fárus betas. Sierra profiilaviežžamat leat plánejuvvon.',
     },
   },
   {
@@ -140,6 +147,7 @@ export const FILM_PROFILE_CATALOG: FilmProfileCatalogEntry[] = [
     notes: {
       en: 'ECN-2 characteristic curve for reference testing. Results depend on processing and backlight.',
       no: 'ECN-2 karakteristisk kurve for referansetesting. Resultater avhenger av fremkalling og lyskilde.',
+      se: 'ECN-2 karakteristalaš gáđđas referánsageahččaleapmái. Bohtosat čuvvot ovddideami ja čuovgagáldu.',
     },
   },
 ];

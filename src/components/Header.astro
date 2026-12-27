@@ -1,6 +1,6 @@
 ---
 import { withBase } from '../config/site';
-import { UI, alternatePath, type Lang } from '../i18n/ui';
+import { UI, langPrefix, localizedUrls, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -9,7 +9,7 @@ interface Props {
 
 const { lang, noAlt = false } = Astro.props;
 const t = UI[lang].nav;
-const prefix = lang === 'no' ? '/no' : '';
+const prefix = langPrefix(lang);
 
 const links = [
   { href: withBase(`${prefix}/`), label: t.home },
@@ -21,12 +21,19 @@ const links = [
   { href: withBase(`${prefix}/docs/getting-started/`), label: t.docs },
 ];
 
-const altHref = noAlt ? withBase(lang === 'no' ? '/' : '/no/') : alternatePath(Astro.url);
+const langUrls = noAlt
+  ? { en: withBase('/'), no: withBase('/no/'), se: withBase('/se/') }
+  : localizedUrls(Astro.url);
+const langOpts: Array<{ id: Lang; label: string; name: string }> = [
+  { id: 'en', label: 'EN', name: 'English' },
+  { id: 'no', label: 'NO', name: 'Norsk bokmål' },
+  { id: 'se', label: 'SE', name: 'Davvisámegiella' },
+];
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <header class="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/90 backdrop-blur-md">
   <div class="editorial-container flex h-16 items-center justify-between gap-4">
-    <a href={withBase(`${prefix}/`)} class="flex items-center gap-2.5 shrink-0" aria-label={lang === 'no' ? 'SKIMRE Hjem' : 'SKIMRE Home'}>
+    <a href={withBase(`${prefix}/`)} class="flex items-center gap-2.5 shrink-0" aria-label={lang === 'no' ? 'SKIMRE Hjem' : lang === 'se' ? 'SKIMRE Váldosiidu' : 'SKIMRE Home'}>
       <img src={withBase('/brand/skimre-icon-sm.png')} alt="" width="28" height="28" class="h-7 w-7 rounded-sm object-cover" />
       <span class="font-serif text-lg tracking-[0.14em] uppercase text-ink">SKIMRE</span>
     </a>
@@ -48,13 +55,18 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </nav>
 
     <div class="flex items-center gap-2.5">
-      <a
-        href={altHref}
-        class="hidden sm:inline-flex items-center rounded-sm border border-hairline px-2.5 py-1.5 text-[0.75rem] font-medium text-muted hover:border-amber hover:text-ink transition-colors"
-        data-lang-switch
-      >
-        {t.langSwitch}
-      </a>
+      <div class="hidden sm:inline-flex items-center rounded-sm border border-hairline p-0.5 text-[0.72rem] font-medium" role="group" aria-label="Language" data-lang-switch>
+        {langOpts.map((opt) => (
+          <a
+            href={langUrls[opt.id]}
+            title={opt.name}
+            aria-current={opt.id === lang ? 'true' : undefined}
+            class={`px-1.5 py-1 rounded-[2px] transition-colors ${opt.id === lang ? 'bg-amber/15 text-amber' : 'text-muted hover:text-ink'}`}
+          >
+            {opt.label}
+          </a>
+        ))}
+      </div>
 
       <button
         type="button"
@@ -102,7 +114,16 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         </a>
       ))}
       <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-hairline pt-3">
-        <a href={altHref} class="text-sm text-muted hover:text-ink underline underline-offset-4">{t.langSwitch}</a>
+        <div class="flex items-center gap-2">
+          {langOpts.map((opt) => (
+            <a
+              href={langUrls[opt.id]}
+              class={`text-sm ${opt.id === lang ? 'text-amber font-medium' : 'text-muted hover:text-ink underline underline-offset-4'}`}
+            >
+              {opt.name}
+            </a>
+          ))}
+        </div>
         <a href={withBase(`${prefix}/beta/`)} class="sm:hidden btn-primary !py-2 !px-4 !text-xs ml-auto">{t.betaCta}</a>
       </div>
     </nav>

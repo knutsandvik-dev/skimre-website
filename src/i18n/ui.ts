@@ -1,4 +1,4 @@
-export type Lang = 'en' | 'no';
+export type Lang = 'en' | 'no' | 'se';
 
 export const UI = {
   en: {
@@ -121,21 +121,102 @@ export const UI = {
       backHome: 'Tilbake til forsiden',
     },
   },
+  se: {
+    siteTitle: 'SKIMRE — Ođđa oaidnu govvemii.',
+    siteDesc: 'Báikkálaš govvačáppahusprográmma mii ovttastahttá RAW-rievdadeami, analoga filbmanegatiivvaid jorgaleami, govvakataloga ja prentenláhkasa.',
+    nav: {
+      home: 'Váldosiidu',
+      features: 'Doaimmat',
+      analog: 'Analoga',
+      download: 'Viežža',
+      development: 'Plána',
+      community: 'Servodat',
+      docs: 'Veahkki',
+      betaCta: 'Searvva betai',
+      langSwitch: 'English',
+      themeLight: 'Čuvges fárdda',
+      themeDark: 'Sevdnjes fárdda',
+      menuOpen: 'Raba fálu',
+      menuClose: 'Gidde fálu',
+      skipToContent: 'Njuike váldosisdollui',
+    },
+    hero: {
+      eyebrow: 'Rabaskáldda beta · Báikkálaš vuosttažettiin · MPL-2.0',
+      title: 'SKIMRE',
+      tagline: 'Ođđa oaidnu govvemii.',
+      intro: 'Jaskes ja báikkálaš sevdnjeslatnja mii ovttastahttá ođđaáigásaš RAW-rievdadeami, govvakataloga, kamerain skánnejuvvon negatiivvaid jorgaleami ja prentenláhkasa — huksejuvvon Tauri, Rust ja TypeScript vehkiin.',
+      primaryCta: 'Dieđit beroštumi betai',
+      secondaryCta: 'Geahča maŋemus beta',
+      statusNote: 'Vuolláičállakeahtes almmolaš beta-prográmmat Linux, Windows ja macOS várás GitHub Releases bokte.',
+      imgAlt: 'Mierkká Norgga vuotna iđđedis jaskes sevdnjes čáziin ja liegga čuovggain',
+    },
+    footer: {
+      tagline: 'Digitála dárkilvuohta ja analoga sevdnjeslatnjaovttasbargu. Báikkálaččat huksejuvvon, almmá diŋgoma dahje balvabátti haga.',
+      colProduct: 'Prográmma',
+      colResources: 'Resurssat',
+      colLegal: 'Priváhtavuohta ja oktavuohta',
+      news: 'Ođđasat',
+      newsletter: 'Ođasreive',
+      beta: 'Betaprográmma',
+      faq: 'Dávjá jearahuvvon',
+      contact: 'Oktavuohta',
+      press: 'Preassapáhkka',
+      privacy: 'Priváhtavuohta',
+      terms: 'Eavttut',
+      copyright: '© 2026 Knut Sandvik · MPL-2.0-liseansa',
+      legalDraftNote: 'Lágalaš teavsttat leat rievdadahtti čálusárvalusat mat gáibidit dárkkisteami.',
+    },
+    compare: {
+      beforeLabel: 'Ivdnenegatiiva (ovdamearka)',
+      afterLabel: 'Jorgaluvvon positiiva (ovdamearka)',
+      ariaLabel: 'Ovdal ja maŋŋil buohtastahttin analoga filmma jorgaleamis',
+      fullscreen: 'Ollesšearbma',
+      exitFullscreen: 'Gidde ollesšearpma',
+      disclaimer: 'Govva čájeha oránšamaskájuvvon C-41-negatiivva ja positiivva ovdamearkan — ii leat šearbmagovva prográmmas.',
+    },
+    common: {
+      learnMore: 'Loga eambbo',
+      viewAll: 'Čájet buot',
+      statusLegend: 'Stáhtusčilgehus',
+      backHome: 'Ruoktot váldosiidui',
+    },
+  },
 } as const;
+
+export function langPrefix(lang: Lang): string {
+  return lang === 'no' ? '/no' : lang === 'se' ? '/se' : '';
+}
 
 export function getLangFromUrl(url: URL): Lang {
   const path = url.pathname.replace(import.meta.env.BASE_URL, '/');
-  return path === '/no' || path.startsWith('/no/') ? 'no' : 'en';
+  if (path === '/no' || path.startsWith('/no/')) return 'no';
+  if (path === '/se' || path.startsWith('/se/')) return 'se';
+  return 'en';
+}
+
+export function stripLangPrefix(pathname: string): string {
+  const rawBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const stripped = rawBase && pathname.startsWith(rawBase)
+    ? pathname.slice(rawBase.length) || '/'
+    : pathname;
+  if (stripped === '/no' || stripped.startsWith('/no/')) return stripped.slice(3) || '/';
+  if (stripped === '/se' || stripped.startsWith('/se/')) return stripped.slice(3) || '/';
+  return stripped;
+}
+
+export function localizedUrls(url: URL): Record<Lang, string> {
+  const rawBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const rest = stripLangPrefix(url.pathname);
+  const norm = rest === '/' ? '/' : rest;
+  return {
+    en: `${rawBase}${norm}`,
+    no: `${rawBase}/no${norm}`,
+    se: `${rawBase}/se${norm}`,
+  };
 }
 
 export function alternatePath(url: URL): string {
-  const rawBase = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const stripped = rawBase && url.pathname.startsWith(rawBase)
-    ? url.pathname.slice(rawBase.length) || '/'
-    : url.pathname;
-  if (stripped === '/no' || stripped.startsWith('/no/')) {
-    const rest = stripped.slice(3) || '/';
-    return `${rawBase}${rest}`;
-  }
-  return `${rawBase}/no${stripped === '/' ? '/' : stripped}`;
+  const urls = localizedUrls(url);
+  const lang = getLangFromUrl(url);
+  return lang === 'no' ? urls.en : lang === 'se' ? urls.en : urls.no;
 }

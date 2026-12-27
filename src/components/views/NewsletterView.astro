@@ -1,40 +1,63 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, withBase } from '../../config/site';
-import type { Lang } from '../../i18n/ui';
+import { langPrefix, type Lang } from '../../i18n/ui';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const isNo = lang === 'no';
-const prefix = lang === 'no' ? '/no' : '';
+const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
+const prefix = langPrefix(lang);
 const configured = Boolean(SITE.integrations.brevoFormAction);
+const msgInvalid = tr(
+  'Please enter a valid first name and email address.',
+  'Fyll ut gyldig fornavn og e-postadresse.',
+  'Čále dohkkálaš ovdanama ja e-poastačujuhusa.'
+);
+const msgConsent = tr(
+  'Please confirm your subscription consent.',
+  'Du må bekrefte samtykke før påmelding.',
+  'Don fertet nannet miehtama ovdal diŋgoma.'
+);
+const msgUnconfigured = tr(
+  'Validation passed, but Brevo is not configured yet. No personal data was submitted.',
+  'Valideringen bestod, men Brevo-integrasjonen er ikke konfigurert ennå. Ingen data ble sendt.',
+  'Dárkkisteapmi manai čađa, muhto Brevo-bálvalus ii leat vel konfigurerejuvvon. Eai makkárge dieđut sáddejuvvon.'
+);
 ---
 <BaseLayout
   lang={lang}
-  title={isNo ? 'Nyhetsbrev — SKIMRE' : 'Newsletter — SKIMRE'}
-  description={isNo ? 'Meld deg på sporadiske oppdateringer om SKIMRE via Brevo (dobbel bekreftelse).' : 'Subscribe to occasional SKIMRE development and release updates via Brevo (double opt-in).'}
+  title={tr('Newsletter — SKIMRE', 'Nyhetsbrev — SKIMRE', 'Ođasreive — SKIMRE')}
+  description={tr(
+    'Subscribe to occasional SKIMRE development and release updates via Brevo (double opt-in).',
+    'Meld deg på sporadiske oppdateringer om SKIMRE via Brevo (dobbel bekreftelse).',
+    'Diŋgo SKIMRE ovdánahttin- ja almmuhan-ođđasiid Brevo bokte (guovttegeardásaš nannen).'
+  )}
 >
   <section class="editorial-section">
     <div class="editorial-container max-w-2xl">
-      <p class="eyebrow">{isNo ? 'Nyhetsbrev · Brevo' : 'Newsletter · Brevo'}</p>
+      <p class="eyebrow">{tr('Newsletter · Brevo', 'Nyhetsbrev · Brevo', 'Ođasreive · Brevo')}</p>
       <h1 class="mt-3 text-4xl sm:text-5xl text-ink">
-        {isNo ? 'Stille oppdateringer fra utviklingen.' : 'Quiet dispatches from development.'}
+        {tr('Quiet dispatches from development.', 'Stille oppdateringer fra utviklingen.', 'Jaskes dieđut ovdánahttimis.')}
       </h1>
       <p class="mt-4 text-base leading-relaxed text-muted">
-        {isNo
-          ? 'Ingen sporing, ingen ukentlig støy. Dobbel bekreftelse (double opt-in) og én-klikks avmelding.'
-          : 'Zero tracking, no weekly clutter. Double opt-in confirmation and one-click unsubscribe.'}
+        {tr(
+          'Zero tracking, no weekly clutter. Double opt-in confirmation and one-click unsubscribe.',
+          'Ingen sporing, ingen ukentlig støy. Dobbel bekreftelse (double opt-in) og én-klikks avmelding.',
+          'Ii makkárge čuovvun, ii vahkkosaš rávki. Guovttegeardásaš nannen (double opt-in) ja ovtta coahkkaleami heaitin.'
+        )}
       </p>
 
       {!configured && (
         <div class="mt-8 rounded-md border border-amber/50 bg-amber/10 p-5 text-sm leading-relaxed text-ink" role="status">
-          <strong>{isNo ? 'Integrasjon ikke koblet ennå:' : 'Provider not connected yet:'}</strong>{' '}
-          {isNo
-            ? 'Nyhetsbrev-tjenesten (Brevo) er ikke aktivert ennå. Skjemaet validerer feltene lokalt, men sender ingen personopplysninger før tjenesten er koblet til.'
-            : 'The newsletter provider (Brevo) is not connected yet. Fields validate locally and no personal data is submitted.'}
+          <strong>{tr('Provider not connected yet:', 'Integrasjon ikke koblet ennå:', 'Bálvalus ii leat vel čatnojuvvon:')}</strong>{' '}
+          {tr(
+            'The newsletter provider (Brevo) is not connected yet. Fields validate locally and no personal data is submitted.',
+            'Nyhetsbrev-tjenesten (Brevo) er ikke aktivert ennå. Skjemaet validerer feltene lokalt, men sender ingen personopplysninger før tjenesten er koblet til.',
+            'Ođasreivebálvalus (Brevo) ii leat vel aktiverejuvvon. Skovvi dárkkista gittiid báikkálaččat, muhto ii sádde makkárge persondieđuid ovdal go bálvalus čatnojuvvo.'
+          )}
         </div>
       )}
 
@@ -53,13 +76,13 @@ const configured = Boolean(SITE.integrations.brevoFormAction);
         <div class="grid gap-5 sm:grid-cols-2">
           <div>
             <label for="nl-name" class="block text-xs font-semibold uppercase tracking-wider text-ink">
-              {isNo ? 'Fornavn *' : 'First name *'}
+              {tr('First name *', 'Fornavn *', 'Ovdanamma *')}
             </label>
             <input id="nl-name" name="FIRSTNAME" type="text" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
           </div>
           <div>
             <label for="nl-email" class="block text-xs font-semibold uppercase tracking-wider text-ink">
-              {isNo ? 'E-postadresse *' : 'Email address *'}
+              {tr('Email address *', 'E-postadresse *', 'E-poastačujuhus *')}
             </label>
             <input id="nl-email" name="EMAIL" type="email" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
           </div>
@@ -67,21 +90,24 @@ const configured = Boolean(SITE.integrations.brevoFormAction);
 
         <div>
           <label for="nl-lang" class="block text-xs font-semibold uppercase tracking-wider text-ink">
-            {isNo ? 'Foretrukket språk (valgfritt)' : 'Preferred language (optional)'}
+            {tr('Preferred language (optional)', 'Foretrukket språk (valgfritt)', 'Válljejuvvon giella (eaktodáhtolaš)')}
           </label>
           <select id="nl-lang" name="LANGUAGE" class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink">
-            <option value="en" selected={!isNo}>English</option>
-            <option value="nb" selected={isNo}>Norsk bokmål</option>
+            <option value="en" selected={lang === 'en'}>English</option>
+            <option value="nb" selected={lang === 'no'}>Norsk bokmål</option>
+            <option value="se" selected={lang === 'se'}>Davvisámegiella</option>
           </select>
         </div>
 
         <fieldset class="space-y-2.5">
           <legend class="text-xs font-semibold uppercase tracking-wider text-ink">
-            {isNo ? 'Emner (valgfritt)' : 'Topics (optional)'}
+            {tr('Topics (optional)', 'Emner (valgfritt)', 'Fáddát (eaktodáhtolaš)')}
           </legend>
-          {(isNo
+          {(lang === 'no'
             ? ['Produktnyheter', 'Utgivelsesvarsler', 'Utviklingsoppdateringer', 'Veiledninger']
-            : ['Product News', 'Release Announcements', 'Development Updates', 'Tutorials']
+            : lang === 'se'
+              ? ['Bukta-ođđasat', 'Almmuhandieđut', 'Ovdánahttinođđasat', 'Rávvagat']
+              : ['Product News', 'Release Announcements', 'Development Updates', 'Tutorials']
           ).map((topic, i) => (
             <label class="flex items-center gap-2.5 text-sm text-muted">
               <input type="checkbox" name="TOPICS" value={`list-${i + 1}`} class="h-4 w-4 accent-[#cca066]" />
@@ -93,17 +119,19 @@ const configured = Boolean(SITE.integrations.brevoFormAction);
         <label class="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
           <input id="nl-consent" type="checkbox" name="CONSENT" required class="mt-1 h-4 w-4 accent-[#cca066]" />
           <span>
-            {isNo
-              ? 'Jeg samtykker til å motta e-post fra SKIMRE om valgte emner (dobbel bekreftelse). Jeg kan melde meg av når som helst. '
-              : 'I consent to receiving occasional emails from SKIMRE about the selected topics (double opt-in). I can unsubscribe at any time. '}
+            {tr(
+              'I consent to receiving occasional emails from SKIMRE about the selected topics (double opt-in). I can unsubscribe at any time. ',
+              'Jeg samtykker til å motta e-post fra SKIMRE om valgte emner (dobbel bekreftelse). Jeg kan melde meg av når som helst. ',
+              'Mun mieđan vuostáiváldit e-poasttaid SKIMREs válljejuvvon fáddáid birra (guovttegeardásaš nannen). Mun sáhtán heaitit diŋgoma goas beare. '
+            )}
             <a href={withBase(`${prefix}/privacy/`)} class="underline underline-offset-4 text-ink hover:text-amber">
-              {isNo ? 'Personvernerklæring' : 'Privacy Policy'}
+              {tr('Privacy Policy', 'Personvernerklæring', 'Personsuodjalusjulggaštus')}
             </a>
           </span>
         </label>
 
         <button type="submit" class="btn-primary w-full sm:w-auto">
-          {isNo ? 'Meld meg på' : 'Subscribe'}
+          {tr('Subscribe', 'Meld meg på', 'Diŋgo')}
         </button>
 
         <p id="nl-feedback" class="hidden text-sm" role="alert"></p>
@@ -111,7 +139,7 @@ const configured = Boolean(SITE.integrations.brevoFormAction);
     </div>
   </section>
 
-  <script is:inline define:vars={{ isNo }}>
+  <script is:inline define:vars={{ msgInvalid, msgConsent, msgUnconfigured }}>
     const form = document.getElementById('newsletter-form');
     const feedback = document.getElementById('nl-feedback');
     form?.addEventListener('submit', (e) => {
@@ -124,19 +152,17 @@ const configured = Boolean(SITE.integrations.brevoFormAction);
       const consent = document.getElementById('nl-consent')?.checked;
       if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         feedback.classList.add('text-red-400');
-        feedback.textContent = isNo ? 'Fyll ut gyldig fornavn og e-postadresse.' : 'Please enter a valid first name and email address.';
+        feedback.textContent = msgInvalid;
         return;
       }
       if (!consent) {
         feedback.classList.add('text-red-400');
-        feedback.textContent = isNo ? 'Du må bekrefte samtykke før påmelding.' : 'Please confirm your subscription consent.';
+        feedback.textContent = msgConsent;
         return;
       }
       if (form.dataset.configured !== '1') {
         feedback.classList.add('text-amber');
-        feedback.textContent = isNo
-          ? 'Valideringen bestod, men Brevo-integrasjonen er ikke konfigurert ennå. Ingen data ble sendt.'
-          : 'Validation passed, but Brevo is not configured yet. No personal data was submitted.';
+        feedback.textContent = msgUnconfigured;
         return;
       }
       form.submit();

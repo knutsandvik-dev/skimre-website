@@ -19,10 +19,14 @@ const {
   afterSrc = '/images/demo-coastal-positive.jpg',
   beforeAlt = lang === 'no'
     ? 'Simulert oransjemasket fargenegativ av et nordisk naust ved sjøen'
-    : 'Simulated orange-masked color negative of a Nordic coastal boathouse',
+    : lang === 'se'
+      ? 'Simulerejuvvon oranša-másket ivdnenegatiiva davvi fanasviesus meara gáttis'
+      : 'Simulated orange-masked color negative of a Nordic coastal boathouse',
   afterAlt = lang === 'no'
     ? 'Konvertert positivt fotografi av et værbitt nordisk naust ved stille sjø'
-    : 'Converted positive photograph of a weathered wooden Nordic boathouse by calm sea',
+    : lang === 'se'
+      ? 'Konverterejuvvon positiiva govva davvi fanasviesus jaskes meara gáttis'
+      : 'Converted positive photograph of a weathered wooden Nordic boathouse by calm sea',
   beforeLabel = UI[lang].compare.beforeLabel,
   afterLabel = UI[lang].compare.afterLabel,
   id = 'cmp-' + Math.random().toString(36).slice(2, 8),

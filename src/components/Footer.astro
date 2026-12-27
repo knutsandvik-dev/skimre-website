@@ -1,6 +1,6 @@
 ---
 import { SITE, withBase } from '../config/site';
-import { UI, type Lang } from '../i18n/ui';
+import { UI, langPrefix, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const f = UI[lang].footer;
 const n = UI[lang].nav;
-const prefix = lang === 'no' ? '/no' : '';
+const prefix = langPrefix(lang);
 ---
 <footer class="border-t border-hairline bg-charcoal/50">
   <div class="editorial-container py-14">

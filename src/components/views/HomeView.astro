@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../StatusBadge.astro';
 import BeforeAfterCompare from '../BeforeAfterCompare.astro';
 import { withBase } from '../../config/site';
-import { UI, type Lang } from '../../i18n/ui';
+import { UI, langPrefix, type Lang } from '../../i18n/ui';
 import { FEATURES, STATUS_LABELS } from '../../data/features';
 import { RELEASES, formatDate } from '../../lib/releases';
 import { getCollection } from 'astro:content';
@@ -14,8 +14,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const h = UI[lang].hero;
-const prefix = lang === 'no' ? '/no' : '';
-const isNo = lang === 'no';
+const prefix = langPrefix(lang);
+const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
 const latestBeta = RELEASES.latestBeta;
 const highlights = FEATURES.slice(0, 6);
 
@@ -53,9 +53,11 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
 
       <p class="mt-7 max-w-lg text-xs text-[#b8b1a4]">
         {latestBeta
-          ? (isNo
-              ? `Siste offentlige beta: ${latestBeta.tag} (${formatDate(latestBeta.publishedAt, 'no')}). Usignerte bygg via GitHub Releases.`
-              : `Latest public beta: ${latestBeta.tag} (${formatDate(latestBeta.publishedAt, 'en')}). Unsigned builds via GitHub Releases.`)
+          ? tr(
+              `Latest public beta: ${latestBeta.tag} (${formatDate(latestBeta.publishedAt, 'en')}). Unsigned builds via GitHub Releases.`,
+              `Siste offentlige beta: ${latestBeta.tag} (${formatDate(latestBeta.publishedAt, 'no')}). Usignerte bygg via GitHub Releases.`,
+              `Maŋemus almmolaš beta: ${latestBeta.tag} (${formatDate(latestBeta.publishedAt, 'se')}). Vuolláičállakeahtes páhkat GitHub Releases bokte.`,
+            )
           : h.statusNote}
       </p>
     </div>
@@ -65,23 +67,29 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container grid gap-12 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-6">
-        <p class="eyebrow">{isNo ? 'Filosofi' : 'Philosophy'}</p>
+        <p class="eyebrow">{tr('Philosophy', 'Filosofi', 'Filosofiija')}</p>
         <h2 class="mt-3 text-4xl sm:text-5xl text-ink">
-          {isNo
-            ? 'Én rolig arbeidsflate for digitalt og analogt.'
-            : 'One calm workspace for digital and analog craft.'}
+          {tr(
+            'One calm workspace for digital and analog craft.',
+            'Én rolig arbeidsflate for digitalt og analogt.',
+            'Okta jaskes bargosadji digitála ja analoga govvemii.',
+          )}
         </h2>
       </div>
       <div class="lg:col-span-6 space-y-4 text-base leading-relaxed text-muted">
         <p>
-          {isNo
-            ? 'Mange fotografer må hoppe mellom ulike verktøy for RAW-fremkalling, arkivering, negativkonvertering og trykk. SKIMRE er under aktiv utvikling for å samle disse arbeidsflytene i én lett, rask og lokal applikasjon.'
-            : 'Many photographers juggle separate tools for RAW developing, cataloging, film negative conversion, and print layout. SKIMRE is actively developed to unite these workflows in a single lightweight, local-first desktop application.'}
+          {tr(
+            'Many photographers juggle separate tools for RAW developing, cataloging, film negative conversion, and print layout. SKIMRE unites these workflows in a single lightweight, local-first desktop application.',
+            'Mange fotografer må hoppe mellom ulike verktøy for RAW-fremkalling, arkivering, negativkonvertering og trykk. SKIMRE samler disse arbeidsflytene i én lett, rask og lokal applikasjon.',
+            'Máŋga govvejeaddji šaddet molsut máŋgga prográmma gaskka RAW-rievdadeami, kataloga, negatiivajorgaleami ja prentema várás. SKIMRE čohkke daid buot ovtta jođánis ja báikkálaš prográmmii.',
+          )}
         </p>
         <p>
-          {isNo
-            ? 'Originalfilene dine endres aldri. Alt kjører lokalt på maskinen din — uten tvungen sky, konto eller abonnement.'
-            : 'Your original files are never modified. Everything runs locally on your computer — with no forced cloud storage, account, or subscription.'}
+          {tr(
+            'Your original files are never modified. Everything runs locally on your computer — with no forced cloud storage, account, or subscription.',
+            'Originalfilene dine endres aldri. Alt kjører lokalt på maskinen din — uten tvungen sky, konto eller abonnement.',
+            'Álgofiillat eai goassege rievdaduvvo. Buot doaibma dáhpáhuvvá báikkálaččat du dihtoris — almmá balvabátti, konto dahje diŋgoma haga.',
+          )}
         </p>
       </div>
     </div>
@@ -92,13 +100,13 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
     <div class="editorial-container">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p class="eyebrow">{isNo ? 'Kjerneområder' : 'Core Capabilities'}</p>
+          <p class="eyebrow">{tr('Core Capabilities', 'Kjerneområder', 'Váldodoaimmat')}</p>
           <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
-            {isNo ? 'Bygget for hele den fotografiske prosessen' : 'Built for the full photographic process'}
+            {tr('Built for the full photographic process', 'Bygget for hele den fotografiske prosessen', 'Huksejuvvon olles govvenbargojođu várás')}
           </h2>
         </div>
         <a href={withBase(`${prefix}/features/`)} class="btn-secondary !py-2 !px-4 !text-xs">
-          {isNo ? 'Se alle funksjoner →' : 'View all features →'}
+          {tr('View all features →', 'Se alle funksjoner →', 'Čájet buot doaimmaid →')}
         </a>
       </div>
 
@@ -132,38 +140,42 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
         <div class="overflow-hidden rounded-md border border-hairline bg-charcoal shadow-[var(--shadow-frame)]">
           <img
             src={withBase('/images/analog-lighttable.jpg')}
-            alt={isNo
-              ? '35 mm fargenegativer på matt svart lysbord ved siden av en lupe i messing'
-              : '35mm color negative film strips on a matte black light table beside a vintage brass loupe'}
+            alt={tr(
+              '35mm color negative film strips on a matte black light table beside a vintage brass loupe',
+              '35 mm fargenegativer på matt svart lysbord ved siden av en lupe i messing',
+              '35 mm ivdnenegatiivvat čáhppes čuovgabeavddi alde',
+            )}
             class="block aspect-[16/10] w-full object-cover"
             loading="lazy"
             decoding="async"
           />
         </div>
         <p class="mt-3 text-xs text-muted">
-          {isNo
-            ? 'Illustrativt fotografi av analog film på lysbord — ikke et skjermbilde fra applikasjonen.'
-            : 'Illustrative darkroom photography — not an application screenshot.'}
+          {tr(
+            'Illustrative darkroom photography — not an application screenshot.',
+            'Illustrativt fotografi av analog film på lysbord — ikke et skjermbilde fra applikasjonen.',
+            'Ovdamearkagovva analoga filmmain čuovgabeavddis — ii leat šearbmagovva prográmmas.',
+          )}
         </p>
       </div>
       <div class="lg:col-span-6">
-        <p class="eyebrow">{isNo ? 'Analogt fotografi' : 'Analog Photography'}</p>
+        <p class="eyebrow">{tr('Analog Photography', 'Analogt fotografi', 'Analoga govven')}</p>
         <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
-          {isNo
-            ? 'Dedikert mørkerom for kameraskannet film.'
-            : 'A dedicated lab for camera-scanned film.'}
+          {tr('A dedicated lab for camera-scanned film.', 'Dedikert mørkerom for kameraskannet film.', 'Sierra sevdnjeslatnja kamerain skánnejuvvon filmmaide.')}
         </h2>
         <p class="mt-5 text-base leading-relaxed text-muted">
-          {isNo
-            ? 'Konverter C-41 fargenegativer, sorthvittfilm og E-6-dias i en ryddig 6-stegs arbeidsflyt: mål filmbase, rett opp og beskjær, velg filmtype (Auto, Filmprofil eller Kalibrert), finjuster lys og farge, og eksporter hele rullen som 16-bit TIFF-kopier.'
-            : 'Convert C-41 color negatives, black-and-white film, and E-6 slides in a guided 6-step workflow: measure film base, straighten and crop, choose a film mode (Auto, Film Profile, or Calibrated), refine tones, and export rolls as 16-bit TIFF copies.'}
+          {tr(
+            'Convert C-41 color negatives, black-and-white film, and E-6 slides in a guided 6-step workflow with 5 modes: Auto, Film Profile (CC BY 4.0 D-logE + spectral 3×3), Calibrated, Self-cal., and Physics v2 (float32, flat-field & 2-point neutral).',
+            'Konverter C-41 fargenegativer, sorthvittfilm og E-6-dias i en ryddig 6-stegs arbeidsflyt med 5 moduser: Auto, Filmprofil (CC BY 4.0 D-logE + spektral 3×3), Kalibrert, Egenkalib. og Fysikk v2 (float32, flattbilde og 2-punkts nøytral).',
+            'Jorgal C-41 ivdnenegatiivvaid, čáhppes-vielgis filmma ja E-6-diassagovaid 6-lávkkát bargojođus 5 modusiin: Auto, Filbmaprofiila (CC BY 4.0 D-logE + spektrala 3×3), Kalibrerejuvvon, Ieškalib. ja Fysihkka v2.',
+          )}
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
           <a href={withBase(`${prefix}/analog/`)} class="btn-primary">
-            {isNo ? 'Utforsk analog arbeidsflyt' : 'Explore analog workflow'}
+            {tr('Explore analog workflow', 'Utforsk analog arbeidsflyt', 'Geahča analoga bargojođu')}
           </a>
           <a href={withBase(`${prefix}/analog/#profiles`)} class="btn-secondary">
-            {isNo ? 'Se filmprofilkatalog' : 'Film profile catalog'}
+            {tr('Film profile catalog', 'Se filmprofilkatalog', 'Filbmaprofiilakataloga')}
           </a>
         </div>
       </div>
@@ -174,14 +186,16 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
   <section class="editorial-section border-b border-hairline bg-charcoal/35">
     <div class="editorial-container">
       <div class="max-w-2xl mx-auto text-center">
-        <p class="eyebrow">{isNo ? 'Interaktiv sammenligning' : 'Interactive Comparison'}</p>
+        <p class="eyebrow">{tr('Interactive Comparison', 'Interaktiv sammenligning', 'Interaktiiva buohtastahttin')}</p>
         <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
-          {isNo ? 'Fra oransjemasket negativ til ferdig positiv.' : 'From orange-masked negative to balanced positive.'}
+          {tr('From orange-masked negative to balanced positive.', 'Fra oransjemasket negativ til ferdig positiv.', 'Oránšamaskájuvvon negatiivvas dássedis positiivii.')}
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
-          {isNo
-            ? 'Dra håndtaket med mus, berøring eller piltaster for å sammenligne før og etter invertering.'
-            : 'Drag the divider using mouse, touch, or arrow keys to inspect the conversion transition.'}
+          {tr(
+            'Drag the divider using mouse, touch, or arrow keys to inspect the conversion transition.',
+            'Dra håndtaket med mus, berøring eller piltaster for å sammenligne før og etter invertering.',
+            'Gease sárggá sáhpániin, guoskkahančáziin dahje njuollaboaluiguin buohtastahttit ovdal ja maŋŋil.',
+          )}
         </p>
       </div>
       <div class="mx-auto mt-10 max-w-5xl">
@@ -190,32 +204,34 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
     </div>
   </section>
 
-  <!-- Visual Gallery (Honest placeholder notice) -->
+  <!-- Visual Gallery -->
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container">
       <div class="max-w-2xl">
-        <p class="eyebrow">{isNo ? 'Visuell retning & galleri' : 'Product Gallery'}</p>
+        <p class="eyebrow">{tr('Product Gallery', 'Visuell retning & galleri', 'Govvagalleriija')}</p>
         <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
-          {isNo ? 'Designet for å la bildet stå i sentrum' : 'Designed to keep photography first'}
+          {tr('Designed to keep photography first', 'Designet for å la bildet stå i sentrum', 'Hábmejuvvon vai govva lea guovddážis')}
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
-          {isNo
-            ? 'Offisielle, redigerte produktskjermbilder publiseres her etter hvert som grensesnittet låses mot v1.0. Bildene under er midlertidige, lisensfrie illustrasjonsfotografier.'
-            : 'Approved product screenshots will be published here as the interface stabilizes toward v1.0. The frames below are temporary editorial mood photographs.'}
+          {tr(
+            'Approved product screenshots will be published here as the interface stabilizes toward v1.0. The frames below are temporary editorial mood photographs.',
+            'Offisielle, redigerte produktskjermbilder publiseres her etter hvert som grensesnittet låses mot v1.0. Bildene under er midlertidige illustrasjonsfotografier.',
+            'Virggálaš šearbmagovat prográmmas almmuhuvvojit dáppe go lávdi válbmana v1.0 guvlui. Govat vuolde leat ovdamearkagovat.',
+          )}
         </p>
       </div>
       <div class="mt-10 grid gap-5 md:grid-cols-3">
         <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
-          <img src={withBase('/images/hero-fjord.jpg')} alt={isNo ? 'Nordisk fjordmotiv (illustrasjonsfoto)' : 'Nordic fjord study (illustrative photograph)'} class="aspect-[4/3] w-full object-cover" loading="lazy" />
-          <figcaption class="p-4 text-xs text-muted">{isNo ? 'RAW-utvikling — midlertidig motivfoto' : 'RAW Developing — illustrative photograph'}</figcaption>
+          <img src={withBase('/images/hero-fjord.jpg')} alt={tr('Nordic fjord study', 'Nordisk fjordmotiv', 'Davvi vuotnagovva')} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <figcaption class="p-4 text-xs text-muted">{tr('RAW Developing — illustrative photograph', 'RAW-utvikling — motivfoto', 'RAW-rievdadeapmi — ovdamearkagovva')}</figcaption>
         </figure>
         <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
-          <img src={withBase('/images/analog-lighttable.jpg')} alt={isNo ? 'Lysbord med filmnegativer (illustrasjonsfoto)' : 'Light table film negatives (illustrative photograph)'} class="aspect-[4/3] w-full object-cover" loading="lazy" />
-          <figcaption class="p-4 text-xs text-muted">{isNo ? 'Negativ-lab — midlertidig motivfoto' : 'Negative Lab — illustrative photograph'}</figcaption>
+          <img src={withBase('/images/analog-lighttable.jpg')} alt={tr('Light table film negatives', 'Lysbord med filmnegativer', 'Čuovgabeavdi ja filbmanegatiivvat')} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <figcaption class="p-4 text-xs text-muted">{tr('Negative Lab — illustrative photograph', 'Negativ-lab — motivfoto', 'Negatiiva-lábba — ovdamearkagovva')}</figcaption>
         </figure>
         <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
-          <img src={withBase('/images/demo-coastal-positive.jpg')} alt={isNo ? 'Kystnaust i nordisk lys (illustrasjonsfoto)' : 'Nordic coastal boathouse (illustrative photograph)'} class="aspect-[4/3] w-full object-cover" loading="lazy" />
-          <figcaption class="p-4 text-xs text-muted">{isNo ? 'Trykk & layout — midlertidig motivfoto' : 'Print & Layout — illustrative photograph'}</figcaption>
+          <img src={withBase('/images/demo-coastal-positive.jpg')} alt={tr('Nordic coastal boathouse', 'Kystnaust i nordisk lys', 'Riddo-nausta davvi čuovggas')} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <figcaption class="p-4 text-xs text-muted">{tr('Print & Layout — illustrative photograph', 'Trykk & layout — motivfoto', 'Prenten ja láhkas — ovdamearkagovva')}</figcaption>
         </figure>
       </div>
     </div>
@@ -226,10 +242,10 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
     <div class="editorial-container">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="eyebrow">{isNo ? 'Nyheter og oppdateringer' : 'Development Updates'}</p>
-          <h2 class="mt-3 text-3xl sm:text-4xl text-ink">{isNo ? 'Siste fra arbeidet' : 'Latest dispatches'}</h2>
+          <p class="eyebrow">{tr('Development Updates', 'Nyheter og oppdateringer', 'Ođđasat ja ođasmahttimat')}</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl text-ink">{tr('Latest dispatches', 'Siste fra arbeidet', 'Maŋemus ođasmahttimat')}</h2>
         </div>
-        <a href={withBase(`${prefix}/news/`)} class="btn-secondary !py-2 !px-4 !text-xs">{isNo ? 'Alle artikler →' : 'All updates →'}</a>
+        <a href={withBase(`${prefix}/news/`)} class="btn-secondary !py-2 !px-4 !text-xs">{tr('All updates →', 'Alle artikler →', 'Buot artihkkalat →')}</a>
       </div>
 
       <div class="mt-10 grid gap-6 md:grid-cols-3">
@@ -239,12 +255,12 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
               {formatDate(post.data.pubDate.toISOString(), lang)}
             </time>
             <h3 class="mt-3 text-2xl text-ink">
-              <a href={withBase(`${prefix}/news/${post.slug.replace(/^(en|no)\//, '')}/`)} class="hover:text-amber transition-colors">
+              <a href={withBase(`${prefix}/news/${post.slug.replace(/^(en|no|se)\//, '')}/`)} class="hover:text-amber transition-colors">
                 {post.data.title}
               </a>
             </h3>
             <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{post.data.description}</p>
-            <a href={withBase(`${prefix}/news/${post.slug.replace(/^(en|no)\//, '')}/`)} class="mt-5 text-xs font-medium text-amber hover:underline underline-offset-4">
+            <a href={withBase(`${prefix}/news/${post.slug.replace(/^(en|no|se)\//, '')}/`)} class="mt-5 text-xs font-medium text-amber hover:underline underline-offset-4">
               {UI[lang].common.learnMore} →
             </a>
           </article>
@@ -257,28 +273,32 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container grid gap-8 md:grid-cols-2">
       <div class="rounded-md border border-hairline bg-charcoal/50 p-8 sm:p-10">
-        <p class="eyebrow">{isNo ? 'Betaprogram' : 'Beta Program'}</p>
-        <h2 class="mt-3 text-3xl text-ink">{isNo ? 'Hjelp til å forme SKIMRE' : 'Help shape SKIMRE'}</h2>
+        <p class="eyebrow">{tr('Beta Program', 'Betaprogram', 'Betaprográmma')}</p>
+        <h2 class="mt-3 text-3xl text-ink">{tr('Help shape SKIMRE', 'Hjelp til å forme SKIMRE', 'Veahket hábmet SKIMRE')}</h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
-          {isNo
-            ? 'Registrer interesse for kommende betatestere på Linux, Windows eller macOS. Tilgang deles fortløpende og loves ikke automatisk til alle.'
-            : 'Register your interest for upcoming beta testing rounds across Linux, Windows, and macOS. Access is rolled out gradually.'}
+          {tr(
+            'Register your interest for upcoming beta testing rounds across Linux, Windows, and macOS. Access is rolled out gradually.',
+            'Registrer interesse for kommende betatestere på Linux, Windows eller macOS. Tilgang deles fortløpende og loves ikke automatisk til alle.',
+            'Dieđit beroštumi beta-geahččaleapmái Linux, Windows dahje macOS várás.',
+          )}
         </p>
         <a href={withBase(`${prefix}/beta/`)} class="btn-primary mt-6">
-          {isNo ? 'Gå til betaregistrering' : 'Open beta registration'}
+          {tr('Open beta registration', 'Gå til betaregistrering', 'Mana beta-dieđiheapmái')}
         </a>
       </div>
 
       <div class="rounded-md border border-hairline bg-charcoal/50 p-8 sm:p-10">
-        <p class="eyebrow">{isNo ? 'Nyhetsbrev' : 'Newsletter'}</p>
-        <h2 class="mt-3 text-3xl text-ink">{isNo ? 'Hold deg oppdatert uten støy' : 'Quiet release dispatches'}</h2>
+        <p class="eyebrow">{tr('Newsletter', 'Nyhetsbrev', 'Ođasreive')}</p>
+        <h2 class="mt-3 text-3xl text-ink">{tr('Quiet release dispatches', 'Hold deg oppdatert uten støy', 'Ođđasat almmá rájá haga')}</h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
-          {isNo
-            ? 'Motta sporadiske oppdateringer om nye utgivelser, analoge filmprofiler og veiledninger. Dobbel bekreftelse og enkel avmelding (Brevo-integrasjon).'
-            : 'Receive occasional notes on new releases, film profile work, and tutorials. Double opt-in and instant unsubscribe (Brevo integration).'}
+          {tr(
+            'Receive occasional notes on new releases, film profile work, and tutorials. Double opt-in and instant unsubscribe.',
+            'Motta sporadiske oppdateringer om nye utgivelser, analoge filmprofiler og veiledninger. Dobbel bekreftelse og enkel avmelding.',
+            'Oaččut hárve ođasmahttimiid ođđa almmuhusaid, filbmaprofiillaid ja bagadusaid birra.',
+          )}
         </p>
         <a href={withBase(`${prefix}/newsletter/`)} class="btn-secondary mt-6">
-          {isNo ? 'Abonner på nyhetsbrev' : 'Newsletter preferences'}
+          {tr('Newsletter preferences', 'Abonner på nyhetsbrev', 'Diŋgo ođasreivve')}
         </a>
       </div>
     </div>
@@ -287,13 +307,13 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
   <!-- Final CTA -->
   <section class="editorial-section">
     <div class="editorial-container text-center">
-      <p class="eyebrow">{isNo ? 'Åpen utvikling' : 'Open Development'}</p>
+      <p class="eyebrow">{tr('Open Development', 'Åpen utvikling', 'Rabas ovdánahttin')}</p>
       <h2 class="mx-auto mt-3 max-w-2xl text-4xl sm:text-5xl text-ink">
-        {isNo ? 'Følg utviklingen av et roligere fotoverktøy.' : 'Follow the craft of a calmer photography tool.'}
+        {tr('Follow the craft of a calmer photography tool.', 'Følg utviklingen av et roligere fotoverktøy.', 'Čuovo jaskes govvenprográmma ovdáneami.')}
       </h2>
       <div class="mt-8 flex flex-wrap justify-center gap-3.5">
-        <a href={withBase(`${prefix}/development/`)} class="btn-primary">{isNo ? 'Se veikartet' : 'View roadmap'}</a>
-        <a href={withBase(`${prefix}/community/`)} class="btn-secondary">{isNo ? 'Besøk fellesskapet' : 'Visit community'}</a>
+        <a href={withBase(`${prefix}/development/`)} class="btn-primary">{tr('View roadmap', 'Se veikartet', 'Geahča plána')}</a>
+        <a href={withBase(`${prefix}/community/`)} class="btn-secondary">{tr('Visit community', 'Besøk fellesskapet', 'Mana servodahkii')}</a>
       </div>
     </div>
   </section>

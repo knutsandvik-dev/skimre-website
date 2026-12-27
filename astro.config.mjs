@@ -15,11 +15,13 @@ export default defineConfig({
       title: {
         en: 'SKIMRE Docs',
         no: 'SKIMRE Dokumentasjon',
+        se: 'SKIMRE Veahkki',
       },
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
         no: { label: 'Norsk bokmål', lang: 'nb-NO' },
+        se: { label: 'Davvisámegiella', lang: 'se' },
       },
       logo: {
         src: './public/brand/skimre-icon-sm.png',
@@ -33,7 +35,7 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Getting Started',
-          translations: { 'nb-NO': 'Kom i gang' },
+          translations: { 'nb-NO': 'Kom i gang', se: 'Álgit' },
           items: [
             { slug: 'docs/getting-started' },
             { slug: 'docs/installation' },
@@ -42,7 +44,7 @@ export default defineConfig({
         },
         {
           label: 'Workflows',
-          translations: { 'nb-NO': 'Arbeidsflyt' },
+          translations: { 'nb-NO': 'Arbeidsflyt', se: 'Bargojohtu' },
           items: [
             { slug: 'docs/photo-library' },
             { slug: 'docs/raw-editing' },
@@ -51,7 +53,7 @@ export default defineConfig({
         },
         {
           label: 'Analog Photography',
-          translations: { 'nb-NO': 'Analogt fotografi' },
+          translations: { 'nb-NO': 'Analogt fotografi', se: 'Analoga govven' },
           items: [
             { slug: 'docs/analog-photography' },
             { slug: 'docs/negative-conversion' },
@@ -60,7 +62,7 @@ export default defineConfig({
         },
         {
           label: 'Help',
-          translations: { 'nb-NO': 'Hjelp' },
+          translations: { 'nb-NO': 'Hjelp', se: 'Veahkki' },
           items: [
             { slug: 'docs/troubleshooting' },
             { slug: 'docs/faq' },

@@ -27,18 +27,19 @@ export interface ReleaseManifest {
   releases: ReleaseInfo[];
 }
 
-export function describeAsset(name: string, lang: 'en' | 'no'): string {
+export function describeAsset(name: string, lang: 'en' | 'no' | 'se'): string {
   const n = name.toLowerCase();
   const isNo = lang === 'no';
-  if (n.endsWith('.deb')) return isNo ? 'Linux · Debian / Ubuntu (.deb)' : 'Linux · Debian / Ubuntu (.deb)';
-  if (n.endsWith('.rpm')) return isNo ? 'Linux · Fedora / RHEL (.rpm)' : 'Linux · Fedora / RHEL (.rpm)';
-  if (n.endsWith('.appimage')) return isNo ? 'Linux · Portabel (.AppImage)' : 'Linux · Portable (.AppImage)';
-  if (n.endsWith('.exe')) return isNo ? 'Windows · 64-bit installasjon (.exe)' : 'Windows · 64-bit installer (.exe)';
-  if (n.includes('aarch64') && n.endsWith('.dmg')) return isNo ? 'macOS · Apple Silicon (.dmg)' : 'macOS · Apple Silicon (.dmg)';
-  if (n.includes('x64') && n.endsWith('.dmg')) return isNo ? 'macOS · Intel (.dmg)' : 'macOS · Intel (.dmg)';
-  if (n.includes('aarch64') && n.endsWith('.app.tar.gz')) return isNo ? 'macOS · Apple Silicon (arkivering)' : 'macOS · Apple Silicon (archive)';
-  if (n.includes('x64') && n.endsWith('.app.tar.gz')) return isNo ? 'macOS · Intel (arkivering)' : 'macOS · Intel (archive)';
-  if (n.includes('sha256sums')) return isNo ? 'Verifisering · SHA-256-sjekksummer' : 'Verification · SHA-256 checksums';
+  const isSe = lang === 'se';
+  if (n.endsWith('.deb')) return 'Linux · Debian / Ubuntu (.deb)';
+  if (n.endsWith('.rpm')) return 'Linux · Fedora / RHEL (.rpm)';
+  if (n.endsWith('.appimage')) return isNo ? 'Linux · Portabel (.AppImage)' : isSe ? 'Linux · Guoddehahtti (.AppImage)' : 'Linux · Portable (.AppImage)';
+  if (n.endsWith('.exe')) return isNo ? 'Windows · 64-bit installasjon (.exe)' : isSe ? 'Windows · 64-bit sajáiduhttin (.exe)' : 'Windows · 64-bit installer (.exe)';
+  if (n.includes('aarch64') && n.endsWith('.dmg')) return 'macOS · Apple Silicon (.dmg)';
+  if (n.includes('x64') && n.endsWith('.dmg')) return 'macOS · Intel (.dmg)';
+  if (n.includes('aarch64') && n.endsWith('.app.tar.gz')) return isNo ? 'macOS · Apple Silicon (arkivering)' : isSe ? 'macOS · Apple Silicon (arkiiva)' : 'macOS · Apple Silicon (archive)';
+  if (n.includes('x64') && n.endsWith('.app.tar.gz')) return isNo ? 'macOS · Intel (arkivering)' : isSe ? 'macOS · Intel (arkiiva)' : 'macOS · Intel (archive)';
+  if (n.includes('sha256sums')) return isNo ? 'Verifisering · SHA-256-sjekksummer' : isSe ? 'Dárkkisteapmi · SHA-256-sjekksummat' : 'Verification · SHA-256 checksums';
   return name;
 }
 
@@ -51,10 +52,11 @@ export function formatBytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
-export function formatDate(iso: string, lang: 'en' | 'no'): string {
+export function formatDate(iso: string, lang: 'en' | 'no' | 'se'): string {
   if (!iso) return '—';
   try {
-    return new Intl.DateTimeFormat(lang === 'no' ? 'nb-NO' : 'en-GB', {
+    const loc = lang === 'no' ? 'nb-NO' : lang === 'se' ? 'se-NO' : 'en-GB';
+    return new Intl.DateTimeFormat(loc, {
       year: 'numeric',
       month: 'long',
       day: 'numeric',

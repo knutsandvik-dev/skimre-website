@@ -8,24 +8,35 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const isNo = lang === 'no';
-const categories = isNo
-  ? ['Generelt', 'Spørsmål', 'Funksjonsforslag', 'Analogt fotografi', 'RAW-redigering', 'Betatesting']
-  : ['General', 'Questions', 'Feature Requests', 'Analog Photography', 'RAW Editing', 'Beta Testing'];
+const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
+const categories =
+  lang === 'no'
+    ? ['Generelt', 'Spørsmål', 'Funksjonsforslag', 'Analogt fotografi', 'RAW-redigering', 'Betatesting']
+    : lang === 'se'
+      ? ['Oppalaš', 'Gažaldagat', 'Doaimmaevttohusat', 'Analoga govven', 'RAW-rievdadeapmi', 'Betageahččaleapmi']
+      : ['General', 'Questions', 'Feature Requests', 'Analog Photography', 'RAW Editing', 'Beta Testing'];
 ---
 <BaseLayout
   lang={lang}
-  title={isNo ? 'Fellesskap — SKIMRE' : 'Community — SKIMRE'}
-  description={isNo ? 'Delta i diskusjoner, rapporter feil og foreslå funksjoner for SKIMRE.' : 'Join GitHub Discussions, submit structured bug reports, and suggest features for SKIMRE.'}
+  title={tr('Community — SKIMRE', 'Fellesskap — SKIMRE', 'Servoš — SKIMRE')}
+  description={tr(
+    'Join GitHub Discussions, submit structured bug reports, and suggest features for SKIMRE.',
+    'Delta i diskusjoner, rapporter feil og foreslå funksjoner for SKIMRE.',
+    'Searvva GitHub-ságastallamiidda, dieđit meattáhusaid ja evttoh ođđa doaimmaid SKIMREi.'
+  )}
 >
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container">
-      <p class="eyebrow">{isNo ? 'Fellesskap' : 'Community Hub'}</p>
-      <h1 class="mt-3 text-5xl sm:text-6xl text-ink">{isNo ? 'Bygget sammen med fotografer.' : 'Shaped alongside photographers.'}</h1>
+      <p class="eyebrow">{tr('Community Hub', 'Fellesskap', 'Servoš')}</p>
+      <h1 class="mt-3 text-5xl sm:text-6xl text-ink">
+        {tr('Shaped alongside photographers.', 'Bygget sammen med fotografer.', 'Huksejuvvon fárrolaga govvejeddjiiguin.')}
+      </h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-        {isNo
-          ? 'Alle offentlige diskusjoner, feilmeldinger og forslag skjer på GitHub. Vi lager aldri oppdiktede brukerkommentarer eller kunstig aktivitet.'
-          : 'All public conversations, bug reports, and feature proposals happen directly on GitHub. No fabricated discussions or simulated community activity.'}
+        {tr(
+          'All public conversations, bug reports, and feature proposals happen directly on GitHub. No fabricated discussions or simulated community activity.',
+          'Alle offentlige diskusjoner, feilmeldinger og forslag skjer på GitHub. Vi lager aldri oppdiktede brukerkommentarer eller kunstig aktivitet.',
+          'Buot almmolaš ságastallamat, meattáhusdieđáhusat ja evttohusat dáhpáhuvvet njuolga GitHubis. Mii eat ráhkat goassege boasttu kommentáraid dahje dahkkon doaimmaid.'
+        )}
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href={SITE.discussionsUrl} class="btn-primary" target="_blank" rel="noopener noreferrer">GitHub Discussions →</a>
@@ -37,7 +48,7 @@ const categories = isNo
 
   <section class="editorial-section border-b border-hairline bg-charcoal/35">
     <div class="editorial-container">
-      <h2 class="text-3xl text-ink">{isNo ? 'Diskusjonskategorier' : 'Discussion Categories'}</h2>
+      <h2 class="text-3xl text-ink">{tr('Discussion Categories', 'Diskusjonskategorier', 'Ságastallankategoriijat')}</h2>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((cat) => (
           <a
@@ -56,39 +67,45 @@ const categories = isNo
   <section class="editorial-section">
     <div class="editorial-container grid gap-8 lg:grid-cols-2">
       <div class="rounded-md border border-hairline bg-charcoal/40 p-8">
-        <h2 class="text-3xl text-ink">{isNo ? 'Slik melder du en feil' : 'Guided Bug Reporting'}</h2>
+        <h2 class="text-3xl text-ink">{tr('Guided Bug Reporting', 'Slik melder du en feil', 'Ná dieđát meattáhusa')}</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted">
-          {isNo
-            ? 'Ta med følgende i en GitHub Issue så problemet kan gjenskapes raskt:'
-            : 'Include these details in your GitHub Issue so we can reproduce and resolve it quickly:'}
+          {tr(
+            'Include these details in your GitHub Issue so we can reproduce and resolve it quickly:',
+            'Ta med følgende i en GitHub Issue så problemet kan gjenskapes raskt:',
+            'Váldde mielde čuovvovaš dieđuid GitHub Issuei vai sáhttit ođđasit ráhkadit ja čoavdit váttisvuođa jođánit:'
+          )}
         </p>
         <ul class="mt-5 list-disc space-y-2 pl-5 text-sm text-muted">
-          <li>{isNo ? 'SKIMRE-versjon (f.eks. v0.3.0-beta.83)' : 'Application version (e.g. v0.3.0-beta.83)'}</li>
-          <li>{isNo ? 'Operativsystem og versjon (Linux / Windows / macOS)' : 'Operating system and version (Linux / Windows / macOS)'}</li>
-          <li>{isNo ? 'Tydelig problembeskrivelse' : 'Clear problem description'}</li>
-          <li>{isNo ? 'Steg for å gjenskape feilen' : 'Step-by-step reproduction instructions'}</li>
-          <li>{isNo ? 'Forventet vs. faktisk resultat' : 'Expected vs. actual behavior'}</li>
-          <li>{isNo ? 'Valgfrie skjermbilder' : 'Optional screenshots'}</li>
+          <li>{tr('Application version (e.g. v0.3.0-beta.83)', 'SKIMRE-versjon (f.eks. v0.3.0-beta.83)', 'SKIMRE-veršuvdna (omd. v0.3.0-beta.99)')}</li>
+          <li>{tr('Operating system and version (Linux / Windows / macOS)', 'Operativsystem og versjon (Linux / Windows / macOS)', 'Operatiivavuogádat ja veršuvdna (Linux / Windows / macOS)')}</li>
+          <li>{tr('Clear problem description', 'Tydelig problembeskrivelse', 'Čielga váttisvuođačielggadeapmi')}</li>
+          <li>{tr('Step-by-step reproduction instructions', 'Steg for å gjenskape feilen', 'Lávkkit mo meattáhusa sáhttá ođđasit ráhkadit')}</li>
+          <li>{tr('Expected vs. actual behavior', 'Forventet vs. faktisk resultat', 'Vurdojuvvon vs. duohta boađus')}</li>
+          <li>{tr('Optional screenshots', 'Valgfrie skjermbilder', 'Eaktodáhtolaš šearbmagovat')}</li>
         </ul>
         <p class="mt-5 rounded-sm border border-amber/40 bg-amber/10 px-4 py-3 text-xs text-ink">
-          {isNo
-            ? 'Advarsel: Unngå å laste opp private familiebilder, persondata, eksakte GPS-koordinater eller sensitiv informasjon på offentlige GitHub-sider.'
-            : 'Privacy notice: Do not upload private photos, personal data, exact GPS coordinates, or sensitive files to public GitHub issues.'}
+          {tr(
+            'Privacy notice: Do not upload private photos, personal data, exact GPS coordinates, or sensitive files to public GitHub issues.',
+            'Advarsel: Unngå å laste opp private familiebilder, persondata, eksakte GPS-koordinater eller sensitiv informasjon på offentlige GitHub-sider.',
+            'Várrehus: Ale viečča iežat priváhta bearašgovaid, persondieđuid, dárkilis GPS-koordinahtaid dahje rašis dieđuid almmolaš GitHub-siidduide.'
+          )}
         </p>
         <a href={`${SITE.issuesUrl}/new`} class="btn-primary mt-6" target="_blank" rel="noopener noreferrer">
-          {isNo ? 'Opprett feilmelding →' : 'Open bug report →'}
+          {tr('Open bug report →', 'Opprett feilmelding →', 'Ráhkat meattáhusdieđáhusa →')}
         </a>
       </div>
 
       <div class="rounded-md border border-hairline bg-charcoal/40 p-8">
-        <h2 class="text-3xl text-ink">{isNo ? 'Funksjonsforslag' : 'Feature Requests'}</h2>
+        <h2 class="text-3xl text-ink">{tr('Feature Requests', 'Funksjonsforslag', 'Doaimmaevttohusat')}</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted">
-          {isNo
-            ? 'Beskriv arbeidsflyten eller behovet du ønsker å løse — helst med konkrete eksempler fra digital RAW- eller analog filmfotografering.'
-            : 'Describe the photography problem or workflow you want to improve — concrete digital RAW or analog film examples help most.'}
+          {tr(
+            'Describe the photography problem or workflow you want to improve — concrete digital RAW or analog film examples help most.',
+            'Beskriv arbeidsflyten eller behovet du ønsker å løse — helst med konkrete eksempler fra digital RAW- eller analog filmfotografering.',
+            'Čilge bargovuogi dahje dárbbu man háliidat čoavdit — buoremus jos leat konkrehta ovdamearkkat digitála RAW- dahje analoga filbmagovvemis.'
+          )}
         </p>
         <a href={SITE.discussionsUrl} class="btn-secondary mt-6" target="_blank" rel="noopener noreferrer">
-          {isNo ? 'Del et forslag på GitHub →' : 'Share a proposal on GitHub →'}
+          {tr('Share a proposal on GitHub →', 'Del et forslag på GitHub →', 'Juoge evttohusa GitHubis →')}
         </a>
       </div>
     </div>

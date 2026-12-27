@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const isNo = lang === 'no';
+const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
 const stable = RELEASES.latestStable;
 const beta = RELEASES.latestBeta;
 const pending = RELEASES.pendingBeta ?? null;
@@ -17,23 +17,27 @@ const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
 ---
 <BaseLayout
   lang={lang}
-  title={isNo ? 'Last ned — SKIMRE' : 'Download — SKIMRE'}
-  description={isNo
-    ? 'Offisielle GitHub Releases-pakker for SKIMRE på Linux, Windows og macOS.'
-    : 'Public GitHub Releases installers for SKIMRE on Linux, Windows, and macOS.'}
+  title={tr('Download — SKIMRE', 'Last ned — SKIMRE', 'Viežža — SKIMRE')}
+  description={tr(
+    'Public GitHub Releases installers for SKIMRE on Linux, Windows, and macOS.',
+    'Offisielle GitHub Releases-pakker for SKIMRE på Linux, Windows og macOS.',
+    'Almmolaš GitHub Releases-páhkat SKIMRE várás Linux, Windows ja macOS vuogádagain.',
+  )}
 >
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container">
-      <p class="eyebrow">{isNo ? 'Nedlastingssenter' : 'Download Center'}</p>
-      <h1 class="mt-3 text-5xl sm:text-6xl text-ink">{isNo ? 'Hent SKIMRE' : 'Download SKIMRE'}</h1>
+      <p class="eyebrow">{tr('Download Center', 'Nedlastingssenter', 'Viežžanguovddáš')}</p>
+      <h1 class="mt-3 text-5xl sm:text-6xl text-ink">{tr('Download SKIMRE', 'Hent SKIMRE', 'Viežža SKIMRE')}</h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-        {isNo
-          ? 'Utgivelsesmetadata hentes ved bygging direkte fra offentlige GitHub Releases (ingen sporing eller tokens i nettleseren). Windows- og macOS-bygg er foreløpig usignerte betapakker.'
-          : 'Release metadata is retrieved at build time from public GitHub Releases (zero browser API tokens or tracking). Windows and macOS installers are currently unsigned beta packages.'}
+        {tr(
+          'Release metadata is retrieved at build time from public GitHub Releases (zero browser API tokens or tracking). Windows and macOS installers are currently unsigned beta packages.',
+          'Utgivelsesmetadata hentes ved bygging direkte fra offentlige GitHub Releases (ingen sporing eller tokens i nettleseren). Windows- og macOS-bygg er foreløpig usignerte betapakker.',
+          'Almmuhusdieđut viežžojit njuolga almmolaš GitHub Releases bokte. Windows- ja macOS-páhkat leat dál vuolláičállakeahtes beta-páhkat.',
+        )}
       </p>
       <p class="mt-3 text-xs text-muted">
-        {isNo ? 'Kilde:' : 'Source:'} <a class="underline underline-offset-4 hover:text-ink" href={`${SITE.githubRepo}/releases`} target="_blank" rel="noopener noreferrer">{RELEASES.repo}</a>
-        · {isNo ? 'Oppdatert' : 'Fetched'} {formatDate(RELEASES.fetchedAt, lang)} ({RELEASES.source})
+        {tr('Source:', 'Kilde:', 'Gáldu:')} <a class="underline underline-offset-4 hover:text-ink" href={`${SITE.githubRepo}/releases`} target="_blank" rel="noopener noreferrer">{RELEASES.repo}</a>
+        · {tr('Fetched', 'Oppdatert', 'Viežžon')} {formatDate(RELEASES.fetchedAt, lang)} ({RELEASES.source})
       </p>
     </div>
   </section>
@@ -42,20 +46,22 @@ const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
     <div class="editorial-container grid gap-8 lg:grid-cols-2">
       <!-- Stable -->
       <div class="rounded-md border border-hairline bg-charcoal/40 p-8">
-        <span class="status-badge status-badge--planned">{isNo ? 'Stabil utgivelse' : 'Latest Stable'}</span>
+        <span class="status-badge status-badge--planned">{tr('Latest Stable', 'Stabil utgivelse', 'Stabiila almmuhus')}</span>
         {stable ? (
           <>
             <h2 class="mt-4 text-3xl text-ink">{stable.tag}</h2>
             <p class="mt-2 text-xs text-muted">{formatDate(stable.publishedAt, lang)}</p>
-            <a href={stable.htmlUrl} class="btn-primary mt-5" target="_blank" rel="noopener noreferrer">{isNo ? 'Åpne utgivelse' : 'Open release'}</a>
+            <a href={stable.htmlUrl} class="btn-primary mt-5" target="_blank" rel="noopener noreferrer">{tr('Open release', 'Åpne utgivelse', 'Raba almmuhusa')}</a>
           </>
         ) : (
           <>
-            <h2 class="mt-4 text-2xl text-ink">{isNo ? 'Ingen stabil utgivelse ennå' : 'No stable release yet'}</h2>
+            <h2 class="mt-4 text-2xl text-ink">{tr('No stable release yet', 'Ingen stabil utgivelse ennå', 'Ii leat vel stabiila almmuhus')}</h2>
             <p class="mt-3 text-sm leading-relaxed text-muted">
-              {isNo
-                ? 'SKIMRE er fortsatt i aktiv offentlig beta. Den første stabile v1.0-utgivelsen publiseres her når Windows- og macOS-bygg er signert og testet over tid.'
-                : 'SKIMRE is currently in active public beta. The first stable v1.0 release will appear here once installers are signed and validated.'}
+              {tr(
+                'SKIMRE is currently in active public beta. The first stable v1.0 release will appear here once installers are signed and validated.',
+                'SKIMRE er fortsatt i aktiv offentlig beta. Den første stabile v1.0-utgivelsen publiseres her når Windows- og macOS-bygg er signert og testet over tid.',
+                'SKIMRE lea ain almmolaš beta-veršuvdnan. Vuosttaš stabiila v1.0-almmuhus boahtá deike go páhkat leat vuolláičállon.',
+              )}
             </p>
           </>
         )}
@@ -63,7 +69,7 @@ const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
 
       <!-- Beta -->
       <div class="rounded-md border border-amber/50 bg-charcoal/60 p-8">
-        <span class="status-badge status-badge--in-development">{isNo ? 'Siste beta' : 'Latest Beta'}</span>
+        <span class="status-badge status-badge--in-development">{tr('Latest Beta', 'Siste beta', 'Maŋemus beta')}</span>
         {beta ? (
           <>
             <h2 class="mt-4 text-3xl text-ink">{beta.tag}</h2>
@@ -82,25 +88,27 @@ const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
                   <span class="shrink-0 font-mono text-xs text-muted">{formatBytes(asset.size)}</span>
                 </a>
               )) : (
-                <p class="text-sm text-muted">{isNo ? 'Ingen filer lastet opp for denne utgivelsen ennå.' : 'No downloadable assets attached to this release yet.'}</p>
+                <p class="text-sm text-muted">{tr('No downloadable assets attached to this release yet.', 'Ingen filer lastet opp for denne utgivelsen ennå.', 'Eai leat vel fiillat dán almmuhusas.')}</p>
               )}
             </div>
             {pending && (
               <p class="mt-4 rounded-sm border border-hairline bg-obsidian/60 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
-                {isNo
-                  ? `Nyere betaversjon ${pending.tag} bygges fortsatt for alle plattformer (${pending.assets.length} filer klare). `
-                  : `Newer beta ${pending.tag} is still uploading across all platforms (${pending.assets.length} assets ready). `}
+                {tr(
+                  `Newer beta ${pending.tag} is still uploading across all platforms (${pending.assets.length} assets ready). `,
+                  `Nyere betaversjon ${pending.tag} bygges fortsatt for alle plattformer (${pending.assets.length} filer klare). `,
+                  `Ođđaset beta ${pending.tag} huksejuvvo ain (${pending.assets.length} fiilla gárvvis). `,
+                )}
                 <a class="text-amber underline underline-offset-4" href={pending.htmlUrl} target="_blank" rel="noopener noreferrer">
-                  {isNo ? 'Se på GitHub →' : 'View on GitHub →'}
+                  {tr('View on GitHub →', 'Se på GitHub →', 'Geahča GitHub:s →')}
                 </a>
               </p>
             )}
             <a href={beta.htmlUrl} class="btn-secondary mt-6 !text-xs" target="_blank" rel="noopener noreferrer">
-              {isNo ? 'Se utgivelsesnotater på GitHub →' : 'View release notes on GitHub →'}
+              {tr('View release notes on GitHub →', 'Se utgivelsesnotater på GitHub →', 'Geahča almmuhusdieđuid GitHub:s →')}
             </a>
           </>
         ) : (
-          <p class="mt-4 text-sm text-muted">{isNo ? 'Ingen betautgivelse tilgjengelig.' : 'No beta release available right now.'}</p>
+          <p class="mt-4 text-sm text-muted">{tr('No beta release available right now.', 'Ingen betautgivelse tilgjengelig.', 'Ii leat beta-almmuhus oažžumis dál.')}</p>
         )}
       </div>
     </div>
@@ -110,15 +118,15 @@ const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
   {older.length > 0 && (
     <section class="editorial-section">
       <div class="editorial-container">
-        <h2 class="text-3xl text-ink">{isNo ? 'Tidligere versjoner' : 'Previous Versions'}</h2>
+        <h2 class="text-3xl text-ink">{tr('Previous Versions', 'Tidligere versjoner', 'Ovddeš veršuvnnat')}</h2>
         <div class="mt-6 overflow-x-auto rounded-md border border-hairline">
           <table class="w-full min-w-[600px] border-collapse text-left text-sm">
             <thead class="border-b border-hairline bg-charcoal text-xs uppercase tracking-[0.1em] text-muted">
               <tr>
-                <th class="px-4 py-3 font-medium">{isNo ? 'Versjon' : 'Version'}</th>
-                <th class="px-4 py-3 font-medium">{isNo ? 'Publisert' : 'Published'}</th>
-                <th class="px-4 py-3 font-medium">{isNo ? 'Type' : 'Channel'}</th>
-                <th class="px-4 py-3 font-medium">{isNo ? 'Filer' : 'Assets'}</th>
+                <th class="px-4 py-3 font-medium">{tr('Version', 'Versjon', 'Veršuvdna')}</th>
+                <th class="px-4 py-3 font-medium">{tr('Published', 'Publisert', 'Almmuhuvvon')}</th>
+                <th class="px-4 py-3 font-medium">{tr('Channel', 'Type', 'Šládja')}</th>
+                <th class="px-4 py-3 font-medium">{tr('Assets', 'Filer', 'Fiillat')}</th>
                 <th class="px-4 py-3 font-medium"></th>
               </tr>
             </thead>

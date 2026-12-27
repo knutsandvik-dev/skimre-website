@@ -13,7 +13,7 @@ const news = defineCollection({
     author: z.string().default('Knut Sandvik'),
     pubDate: z.coerce.date(),
     category: z.enum(['release', 'development', 'analog', 'tutorial', 'announcement']),
-    lang: z.enum(['en', 'no']),
+    lang: z.enum(['en', 'no', 'se']),
     coverImage: z.string().optional(),
     draft: z.boolean().default(false),
   }),

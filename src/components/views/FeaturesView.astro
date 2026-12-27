@@ -9,31 +9,35 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const isNo = lang === 'no';
+const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
 const groups = [
-  { id: 'digital', label: isNo ? 'Digital RAW & redigering' : 'Digital RAW & Editing' },
-  { id: 'analog', label: isNo ? 'Analogt fotografi & negativ-lab' : 'Analog Photography & Negative Lab' },
-  { id: 'library', label: isNo ? 'Bibliotek & organisering' : 'Library & Organization' },
-  { id: 'print', label: isNo ? 'Layout & trykk' : 'Layout & Print' },
+  { id: 'digital', label: tr('Digital RAW & Editing', 'Digital RAW & redigering', 'Digitála RAW ja rievdadeapmi') },
+  { id: 'analog', label: tr('Analog Photography & Negative Lab', 'Analogt fotografi & negativ-lab', 'Analoga govven ja negatiiva-lábba') },
+  { id: 'library', label: tr('Library & Organization', 'Bibliotek & organisering', 'Bibliotehka ja organiseren') },
+  { id: 'print', label: tr('Layout & Print', 'Layout & trykk', 'Láhkas ja prenten') },
 ] as const;
 ---
 <BaseLayout
   lang={lang}
-  title={isNo ? 'Funksjoner — SKIMRE' : 'Features — SKIMRE'}
-  description={isNo
-    ? 'Oversikt over tilgjengelige, pågående og planlagte funksjoner i SKIMRE.'
-    : 'Overview of available, in-development, planned, and under-consideration features in SKIMRE.'}
+  title={tr('Features — SKIMRE', 'Funksjoner — SKIMRE', 'Doaimmat — SKIMRE')}
+  description={tr(
+    'Overview of available, in-development, planned, and under-consideration features in SKIMRE.',
+    'Oversikt over tilgjengelige, pågående og planlagte funksjoner i SKIMRE.',
+    'Čielggadeapmi oažžumis, ovdánahttojuvvon ja plánejuvvon doaimmain SKIMRE:s.',
+  )}
 >
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container">
-      <p class="eyebrow">{isNo ? 'Funksjonsoversikt' : 'Capabilities'}</p>
+      <p class="eyebrow">{tr('Capabilities', 'Funksjonsoversikt', 'Doaimmat')}</p>
       <h1 class="mt-3 max-w-3xl text-5xl sm:text-6xl text-ink">
-        {isNo ? 'Ærlig oversikt over hva som finnes i dag.' : 'An honest map of what works today.'}
+        {tr('An honest map of what works today.', 'Ærlig oversikt over hva som finnes i dag.', 'Čielga kárta das mii doaibmá odne.')}
       </h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-        {isNo
-          ? 'SKIMRE er i aktiv betautvikling. Vi skiller tydelig mellom funksjoner som faktisk er tilgjengelige nå, og det som er under arbeid eller planlagt.'
-          : 'SKIMRE is in active beta development. We clearly separate functionality available today from work in progress, planned milestones, and ideas under consideration.'}
+        {tr(
+          'SKIMRE is in active beta development. We clearly separate functionality available today from work in progress, planned milestones, and ideas under consideration.',
+          'SKIMRE er i aktiv betautvikling. Vi skiller tydelig mellom funksjoner som faktisk er tilgjengelige nå, og det som er under arbeid eller planlagt.',
+          'SKIMRE lea aktiivvalaš beta-ovdánahttimis. Mii čielgasit čuohppat maid sáhttá geavahit odne, ja mii lea ain ovdánahttimis dahje plánejuvvon.',
+        )}
       </p>
       <div class="mt-8 flex flex-wrap gap-2.5">
         <StatusBadge status="available" lang={lang} />

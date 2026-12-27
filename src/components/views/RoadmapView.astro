@@ -10,30 +10,36 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const isNo = lang === 'no';
+const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
 const buckets = [
-  { id: 'in-development', badge: 'in-development' as const, title: isNo ? 'Under utvikling' : 'In Development' },
-  { id: 'planned', badge: 'planned' as const, title: isNo ? 'Planlagt' : 'Planned' },
-  { id: 'under-consideration', badge: 'under-consideration' as const, title: isNo ? 'Til vurdering' : 'Under Consideration' },
-  { id: 'completed', badge: 'available' as const, title: isNo ? 'Fullført' : 'Completed' },
+  { id: 'in-development', badge: 'in-development' as const, title: tr('In Development', 'Under utvikling', 'Ovdánahttojuvvo') },
+  { id: 'planned', badge: 'planned' as const, title: tr('Planned', 'Planlagt', 'Plánejuvvon') },
+  { id: 'under-consideration', badge: 'under-consideration' as const, title: tr('Under Consideration', 'Til vurdering', 'Árvvoštallamis') },
+  { id: 'completed', badge: 'available' as const, title: tr('Completed', 'Fullført', 'Čađahuvvon') },
 ] as const;
 ---
 <BaseLayout
   lang={lang}
-  title={isNo ? 'Utviklingsveikart — SKIMRE' : 'Roadmap — SKIMRE'}
-  description={isNo ? 'Offentlig veikart over pågående, planlagte og fullførte milepæler for SKIMRE.' : 'Public roadmap of in-development, planned, under-consideration, and completed milestones for SKIMRE.'}
+  title={tr('Roadmap — SKIMRE', 'Utviklingsveikart — SKIMRE', 'Ovdánahttinplána — SKIMRE')}
+  description={tr(
+    'Public roadmap of in-development, planned, under-consideration, and completed milestones for SKIMRE.',
+    'Offentlig veikart over pågående, planlagte og fullførte milepæler for SKIMRE.',
+    'Almmolaš ovdánahttinplána SKIMRE várás.',
+  )}
 >
   <section class="editorial-section border-b border-hairline">
     <div class="editorial-container">
-      <p class="eyebrow">{isNo ? 'Åpent veikart' : 'Development Roadmap'}</p>
-      <h1 class="mt-3 text-5xl sm:text-6xl text-ink">{isNo ? 'Veien videre for SKIMRE' : 'Where SKIMRE is headed'}</h1>
+      <p class="eyebrow">{tr('Development Roadmap', 'Åpent veikart', 'Rabas plána')}</p>
+      <h1 class="mt-3 text-5xl sm:text-6xl text-ink">{tr('Where SKIMRE is headed', 'Veien videre for SKIMRE', 'Gosa SKIMRE lea mannamin')}</h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-        {isNo
-          ? 'Strukturert etter offentlige mål og prioriteringer. Ingen datoer loves på forskudd — kvalitet og pålitelighet prioriteres.'
-          : 'Organized from public development priorities. No rigid release dates are promised — craft and reliability come first.'}
+        {tr(
+          'Organized from public development priorities. No rigid release dates are promised — craft and reliability come first.',
+          'Strukturert etter offentlige mål og prioriteringer. Ingen datoer loves på forskudd — kvalitet og pålitelighet prioriteres.',
+          'Ordnejuvvon almmolaš ulbmiliid mielde. Eai lohpiduvvo gáržžes beaivemearit — kvalitehta ja luohtehahttivuohta leat vuosttažis.',
+        )}
       </p>
       <a href={SITE.projectsUrl} class="btn-secondary mt-6 !text-xs" target="_blank" rel="noopener noreferrer">
-        {isNo ? 'GitHub Projects →' : 'GitHub Projects →'}
+        GitHub Projects →
       </a>
     </div>
   </section>

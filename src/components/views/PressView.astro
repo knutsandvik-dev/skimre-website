@@ -8,22 +8,28 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const isNo = lang === 'no';
+const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
 ---
 <BaseLayout
   lang={lang}
-  title={isNo ? 'Pressepakke — SKIMRE' : 'Press Kit — SKIMRE'}
-  description={isNo ? 'Merkevarefiler, produktfakta og pressekontakt for SKIMRE.' : 'Brand assets, product facts, and press contact for SKIMRE.'}
+  title={tr('Press Kit — SKIMRE', 'Pressepakke — SKIMRE', 'Preassapáhkka — SKIMRE')}
+  description={tr(
+    'Brand assets, product facts, and press contact for SKIMRE.',
+    'Merkevarefiler, produktfakta og pressekontakt for SKIMRE.',
+    'Mearkafiillat, buktaga fávttat ja preassaoktavuohta SKIMRE várás.'
+  )}
 >
   <section class="editorial-section">
     <div class="editorial-container max-w-4xl space-y-12">
       <div>
-        <p class="eyebrow">{isNo ? 'Pressepakke' : 'Press Kit'}</p>
-        <h1 class="mt-3 text-5xl text-ink">{isNo ? 'SKIMRE merkevare og fakta' : 'SKIMRE brand & facts'}</h1>
+        <p class="eyebrow">{tr('Press Kit', 'Pressepakke', 'Preassapáhkka')}</p>
+        <h1 class="mt-3 text-5xl text-ink">{tr('SKIMRE brand & facts', 'SKIMRE merkevare og fakta', 'SKIMRE mearka ja fávttat')}</h1>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-          {isNo
-            ? 'SKIMRE er en åpen kildekode-fotoplattform (MPL-2.0) under aktiv utvikling for digital RAW-redigering, bildeorganisering, analog negativkonvertering og trykkeklar PDF-layout.'
-            : 'SKIMRE is an open-source photography platform (MPL-2.0) under active development uniting digital RAW editing, library cataloging, analog film negative conversion, and print-ready PDF layout.'}
+          {tr(
+            'SKIMRE is an open-source photography platform (MPL-2.0) under active development uniting digital RAW editing, library cataloging, analog film negative conversion, and print-ready PDF layout.',
+            'SKIMRE er en åpen kildekode-fotoplattform (MPL-2.0) under aktiv utvikling for digital RAW-redigering, bildeorganisering, analog negativkonvertering og trykkeklar PDF-layout.',
+            'SKIMRE lea rahpas gáldokoda govvenplattforma (MPL-2.0) aktiivvalaš ovdánahttimis, mii ovttastahttá digitála RAW-rievdadeami, bibliotehka ordnema, analoga negatiivakonverterema ja prentema várás gárvvis PDF-layouta.'
+          )}
         </p>
       </div>
 
@@ -31,7 +37,7 @@ const isNo = lang === 'no';
         <div class="rounded-md border border-hairline bg-charcoal/40 p-6">
           <img src={withBase('/brand/skimre-logo.jpg')} alt="SKIMRE wordmark logo" class="aspect-[16/9] w-full rounded-sm object-cover bg-black" />
           <a href={withBase('/brand/skimre-logo.jpg')} download class="btn-secondary mt-4 !text-xs">
-            {isNo ? 'Last ned logo (JPG)' : 'Download logo (JPG)'}
+            {tr('Download logo (JPG)', 'Last ned logo (JPG)', 'Viečča logo (JPG)')}
           </a>
         </div>
         <div class="rounded-md border border-hairline bg-charcoal/40 p-6">
@@ -39,18 +45,18 @@ const isNo = lang === 'no';
             <img src={withBase('/brand/skimre-icon.png')} alt="SKIMRE app icon" class="h-24 w-24 rounded-md object-cover" />
           </div>
           <a href={withBase('/brand/skimre-icon.png')} download class="btn-secondary mt-4 !text-xs">
-            {isNo ? 'Last ned ikon (PNG)' : 'Download app icon (PNG)'}
+            {tr('Download app icon (PNG)', 'Last ned ikon (PNG)', 'Viečča ikona (PNG)')}
           </a>
         </div>
       </div>
 
       <div class="rounded-md border border-hairline bg-charcoal/40 p-7">
-        <h2 class="text-2xl text-ink">{isNo ? 'Produktfakta' : 'Product Facts'}</h2>
+        <h2 class="text-2xl text-ink">{tr('Product Facts', 'Produktfakta', 'Buktaga fávttat')}</h2>
         <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
-          <div><dt class="text-xs uppercase tracking-wider text-muted">{isNo ? 'Utvikler' : 'Creator'}</dt><dd class="mt-1 text-ink">{SITE.author}</dd></div>
-          <div><dt class="text-xs uppercase tracking-wider text-muted">{isNo ? 'Lisens' : 'License'}</dt><dd class="mt-1 text-ink">{SITE.license}</dd></div>
-          <div><dt class="text-xs uppercase tracking-wider text-muted">{isNo ? 'Teknologi' : 'Stack'}</dt><dd class="mt-1 text-ink">Tauri, Rust, TypeScript, Vite, WebGL2</dd></div>
-          <div><dt class="text-xs uppercase tracking-wider text-muted">{isNo ? 'Pressekontakt' : 'Press contact'}</dt><dd class="mt-1"><a class="text-amber underline underline-offset-4" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></dd></div>
+          <div><dt class="text-xs uppercase tracking-wider text-muted">{tr('Creator', 'Utvikler', 'Ovdánahtti')}</dt><dd class="mt-1 text-ink">{SITE.author}</dd></div>
+          <div><dt class="text-xs uppercase tracking-wider text-muted">{tr('License', 'Lisens', 'Liseansa')}</dt><dd class="mt-1 text-ink">{SITE.license}</dd></div>
+          <div><dt class="text-xs uppercase tracking-wider text-muted">{tr('Stack', 'Teknologi', 'Teknologiija')}</dt><dd class="mt-1 text-ink">Tauri, Rust, TypeScript, Vite, WebGL2</dd></div>
+          <div><dt class="text-xs uppercase tracking-wider text-muted">{tr('Press contact', 'Pressekontakt', 'Preassaoktavuohta')}</dt><dd class="mt-1"><a class="text-amber underline underline-offset-4" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></dd></div>
         </dl>
       </div>
     </div>
