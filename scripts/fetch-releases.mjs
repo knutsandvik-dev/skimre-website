@@ -71,8 +71,10 @@ function normalize(rawReleases, source) {
     return p.has('linux') && p.has('windows');
   };
 
-  const latestStable = releases.find((r) => !r.prerelease && r.assets.length > 0) || releases.find((r) => !r.prerelease) || null;
-  const betas = releases.filter((r) => r.prerelease);
+  const isPre = (r) => r.prerelease || /-(alpha|beta|rc)\b/i.test(String(r.tag || ''));
+  const stables = releases.filter((r) => !isPre(r));
+  const latestStable = stables.find((r) => r.assets.length > 0) || stables[0] || null;
+  const betas = releases.filter(isPre);
   const latestBeta =
     betas.find(hasCompletePlatforms) ||
     betas.find(hasMultiPlatforms) ||
