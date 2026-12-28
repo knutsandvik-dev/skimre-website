@@ -214,9 +214,9 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
           {tr(
-            'Live product screenshots from SKIMRE v0.3.0-beta.108 below (Library & Develop). Screenshots of Negative Lab and Layout will replace the remaining illustrative photographs as the interface stabilizes toward v1.0.',
-            'Ekte skjermbilder fra SKIMRE v0.3.0-beta.108 vises under (Bibliotek og Rediger). Skjermbilder fra Negativ og Layout erstatter de to siste motivfotoene etter hvert som grensesnittet låses mot v1.0.',
-            'Duohta šearbmagovat SKIMRE v0.3.0-beta.108:s oidnojit vuolde (Bibliotehka ja Rievdadeapmi). Šearbmagovat Negatiiva-lábbas ja Láhkas bohtet maŋemus ovdamearkagovaid sadjái go lávdi válbmana v1.0 guvlui.',
+            'Real product screenshots captured directly from SKIMRE v0.3.0-beta.108 on Linux — Library, Develop, Negative Lab (Physics v2), and Welcome overview.',
+            'Ekte skjermbilder tatt rett fra SKIMRE v0.3.0-beta.108 på Linux — Bibliotek, Rediger, Negativ (Fysikk v2) og velkomstskjerm.',
+            'Duohta šearbmagovat váldojuvvon njuolga SKIMRE v0.3.0-beta.108:s Linuxas — Bibliotehka, Rievdadeapmi, Negatiiva-lábba (Fysihkka v2) ja buresboahtinsiidu.',
           )}
         </p>
       </div>
@@ -235,9 +235,9 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
           />
           <figcaption class="border-t border-hairline px-5 py-3.5 text-xs text-muted">
             {tr(
-              'Library — actual screenshot from SKIMRE v0.3.0-beta.108 (Linux) showing scanned .CR2 film negatives',
-              'Bibliotek — ekte skjermbilde fra SKIMRE v0.3.0-beta.108 (Linux) med skannede .CR2-filmnegativer',
-              'Bibliotehka — duohta šearbmagovva SKIMRE v0.3.0-beta.108:s (Linux) skánnejuvvon .CR2-filbmanegatiivaiguin',
+              'Library — SKIMRE v0.3.0-beta.108 (Linux) showing scanned .CR2 film negatives',
+              'Bibliotek — SKIMRE v0.3.0-beta.108 (Linux) med skannede .CR2-filmnegativer',
+              'Bibliotehka — SKIMRE v0.3.0-beta.108 (Linux) skánnejuvvon .CR2-filbmanegatiivaiguin',
             )}
           </figcaption>
         </figure>
@@ -255,23 +255,73 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
           />
           <figcaption class="border-t border-hairline px-5 py-3.5 text-xs text-muted">
             {tr(
-              'Develop — actual screenshot from SKIMRE v0.3.0-beta.108 (Linux) editing a Fujifilm .RAF with CineStill 800T LUT, halation & grain',
-              'Rediger — ekte skjermbilde fra SKIMRE v0.3.0-beta.108 (Linux) med Fujifilm .RAF, CineStill 800T-LUT, halation og korn',
-              'Rievdadeapmi — duohta šearbmagovva SKIMRE v0.3.0-beta.108:s (Linux) Fujifilm .RAF-fiillain, CineStill 800T-LUT:in ja kornain',
+              'Develop — SKIMRE v0.3.0-beta.108 (Linux) editing a Fujifilm .RAF with CineStill 800T LUT, halation & grain',
+              'Rediger — SKIMRE v0.3.0-beta.108 (Linux) med Fujifilm .RAF, CineStill 800T-LUT, halation og korn',
+              'Rievdadeapmi — SKIMRE v0.3.0-beta.108 (Linux) Fujifilm .RAF-fiillain, CineStill 800T-LUT:in ja kornain',
+            )}
+          </figcaption>
+        </figure>
+        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal shadow-[var(--shadow-frame)]">
+          <img
+            src={withBase('/images/screenshot-negative-raw.jpg')}
+            alt={tr(
+              'SKIMRE v0.3.0-beta.108 Negative Lab showing raw scanned 35mm CR2 negative with film sprockets and 36-frame strip',
+              'SKIMRE v0.3.0-beta.108 Negativ med ubehandlet 35 mm CR2-negativ, perforering og filmstripe på 36 bilder',
+              'SKIMRE v0.3.0-beta.108 Negatiiva-lábba gos oidno 35 mm CR2-negatiiva ja 36 gova filbmastrijppa',
+            )}
+            class="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="border-t border-hairline px-5 py-3.5 text-xs text-muted">
+            {tr(
+              'Negative Lab (Input) — raw scanned 35mm .CR2 frame with film-base sampling & 36-frame strip',
+              'Negativ (før) — rå 35 mm .CR2-skann med filmbasemåling og filmstripe på 36 bilder',
+              'Negatiiva-lábba (ovdal) — 35 mm .CR2-skánnen filbmavuođumihttemiin ja 36 gova strijppain',
+            )}
+          </figcaption>
+        </figure>
+        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal shadow-[var(--shadow-frame)]">
+          <img
+            src={withBase('/images/screenshot-negative-lab.jpg')}
+            alt={tr(
+              'SKIMRE v0.3.0-beta.108 Negative Lab showing the same 35mm CR2 frame converted to a positive landscape using Physics v2',
+              'SKIMRE v0.3.0-beta.108 Negativ med samme 35 mm CR2-bilde konvertert til positivt landskap med Fysikk v2',
+              'SKIMRE v0.3.0-beta.108 Negatiiva-lábba mas seamma 35 mm CR2-govva lea konverterejuvvon positiivan Fysihkka v2:in',
+            )}
+            class="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="border-t border-hairline px-5 py-3.5 text-xs text-muted">
+            {tr(
+              'Negative Lab (Physics v2) — CC BY 4.0 spectral 3×3 unmixing, midtone anchor & 36-frame strip',
+              'Negativ (Fysikk v2) — CC BY 4.0 spektral 3×3-avblanding, midttone-anker og filmstripe',
+              'Negatiiva-lábba (Fysihkka v2) — CC BY 4.0 spektrála 3×3-earuhanmatriissa ja filbmastrijppa',
             )}
           </figcaption>
         </figure>
       </div>
-      <div class="mt-6 grid gap-5 md:grid-cols-2">
-        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
-          <img src={withBase('/images/analog-lighttable.jpg')} alt={tr('Light table film negatives', 'Lysbord med filmnegativer', 'Čuovgabeavdi ja filbmanegatiivvat')} class="aspect-[16/10] w-full object-cover" loading="lazy" />
-          <figcaption class="p-4 text-xs text-muted">{tr('Negative Lab — illustrative photograph', 'Negativ-lab — motivfoto', 'Negatiiva-lábba — ovdamearkagovva')}</figcaption>
-        </figure>
-        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
-          <img src={withBase('/images/demo-coastal-positive.jpg')} alt={tr('Nordic coastal boathouse', 'Kystnaust i nordisk lys', 'Riddo-nausta davvi čuovggas')} class="aspect-[16/10] w-full object-cover" loading="lazy" />
-          <figcaption class="p-4 text-xs text-muted">{tr('Print & Layout — illustrative photograph', 'Trykk & layout — motivfoto', 'Prenten ja láhkas — ovdamearkagovva')}</figcaption>
-        </figure>
-      </div>
+      <figure class="mt-6 overflow-hidden rounded-md border border-hairline bg-charcoal shadow-[var(--shadow-frame)]">
+        <img
+          src={withBase('/images/screenshot-welcome.jpg')}
+          alt={tr(
+            'SKIMRE v0.3.0-beta.108 welcome onboarding screen introducing the local darkroom workflow',
+            'SKIMRE v0.3.0-beta.108 velkomstskjerm som introduserer det lokale mørkerommet',
+            'SKIMRE v0.3.0-beta.108 buresboahtinsiidu mii ovdanbuktá báikkálaš seavdnjeslanja',
+          )}
+          class="block h-auto w-full"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="border-t border-hairline px-5 py-3.5 text-xs text-muted">
+          {tr(
+            'Welcome & Overview — SKIMRE v0.3.0-beta.108 local-first workflow tour',
+            'Velkomst & omvisning — SKIMRE v0.3.0-beta.108, helt lokalt uten abonnement',
+            'Buresboahtin & čájáhus — SKIMRE v0.3.0-beta.108, ollásit báikkálaččat',
+          )}
+        </figcaption>
+      </figure>
     </div>
   </section>
 
