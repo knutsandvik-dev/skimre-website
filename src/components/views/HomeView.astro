@@ -214,13 +214,33 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
           {tr(
-            'Approved product screenshots will be published here as the interface stabilizes toward v1.0. The frames below are temporary editorial mood photographs.',
-            'Offisielle, redigerte produktskjermbilder publiseres her etter hvert som grensesnittet låses mot v1.0. Bildene under er midlertidige illustrasjonsfotografier.',
-            'Virggálaš šearbmagovat prográmmas almmuhuvvojit dáppe go lávdi válbmana v1.0 guvlui. Govat vuolde leat ovdamearkagovat.',
+            'First live product screenshot from SKIMRE v0.3.0-beta.108 below. Additional screenshots of Develop, Negative Lab, and Layout will replace the remaining illustrative photographs as the interface stabilizes toward v1.0.',
+            'Første ekte skjermbilde fra SKIMRE v0.3.0-beta.108 vises under. Flere skjermbilder fra Rediger, Negativ og Layout erstatter de gjenværende motivfotoene etter hvert som grensesnittet låses mot v1.0.',
+            'Vuosttaš duohta šearbmagovva SKIMRE v0.3.0-beta.108:s oidno vuolde. Eanet šearbmagovat Rievdadeamis, Negatiiva-lábbas ja Láhkas bohtet ovdamearkagovaid sadjái go lávdi válbmana v1.0 guvlui.',
           )}
         </p>
       </div>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <figure class="mt-10 overflow-hidden rounded-md border border-hairline bg-charcoal shadow-[var(--shadow-frame)]">
+        <img
+          src={withBase('/images/screenshot-library.jpg')}
+          alt={tr(
+            'SKIMRE v0.3.0-beta.108 Library view showing scanned 35mm CR2 color negatives in a dark grid',
+            'SKIMRE v0.3.0-beta.108 Bibliotek med skannede 35 mm CR2-fargenegativer i mørkt rutenett',
+            'SKIMRE v0.3.0-beta.108 Bibliotehka gos oidnojit skánnejuvvon 35 mm CR2-ivdnenegatiivat seavdnjes ruvttodagas',
+          )}
+          class="block h-auto w-full"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="border-t border-hairline px-5 py-3.5 text-xs text-muted">
+          {tr(
+            'Library — actual screenshot from SKIMRE v0.3.0-beta.108 (Linux) showing scanned .CR2 film negatives',
+            'Bibliotek — ekte skjermbilde fra SKIMRE v0.3.0-beta.108 (Linux) med skannede .CR2-filmnegativer',
+            'Bibliotehka — duohta šearbmagovva SKIMRE v0.3.0-beta.108:s (Linux) skánnejuvvon .CR2-filbmanegatiivaiguin',
+          )}
+        </figcaption>
+      </figure>
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
         <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal">
           <img src={withBase('/images/hero-fjord.jpg')} alt={tr('Nordic fjord study', 'Nordisk fjordmotiv', 'Davvi vuotnagovva')} class="aspect-[4/3] w-full object-cover" loading="lazy" />
           <figcaption class="p-4 text-xs text-muted">{tr('RAW Developing — illustrative photograph', 'RAW-utvikling — motivfoto', 'RAW-rievdadeapmi — ovdamearkagovva')}</figcaption>
