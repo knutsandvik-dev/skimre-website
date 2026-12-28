@@ -15,9 +15,9 @@ export const SITE = {
     brevoFormAction: '', // e.g. https://xxxxx.sibforms.com/serve/...
     betaFormEndpoint: '', // e.g. Cloudflare Worker / Formspree / Brevo endpoint
     contactFormEndpoint: '', // e.g. secure form backend endpoint
-    analyticsProvider: 'none' as 'none' | 'plausible' | 'umami',
-    analyticsDomain: '',
-    analyticsSrc: '',
+    analyticsProvider: 'umami' as 'none' | 'plausible' | 'umami',
+    analyticsDomain: '249b084c-2c69-4e8e-aaa9-19e8d2f13108',
+    analyticsSrc: 'https://cloud.umami.is/script.js',
   },
 } as const;
 

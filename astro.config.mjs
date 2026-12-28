@@ -28,6 +28,16 @@ export default defineConfig({
         alt: 'SKIMRE',
       },
       favicon: '/brand/skimre-icon-sm.png',
+      head: [
+        {
+          tag: 'script',
+          attrs: {
+            defer: true,
+            src: 'https://cloud.umami.is/script.js',
+            'data-website-id': '249b084c-2c69-4e8e-aaa9-19e8d2f13108',
+          },
+        },
+      ],
       customCss: ['./src/styles/starlight.css'],
       social: {
         github: 'https://github.com/knutsandvik-dev/kornrom',
