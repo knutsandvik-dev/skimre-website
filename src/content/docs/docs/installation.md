@@ -35,8 +35,38 @@ chmod +x Skimre_*_amd64.AppImage
 ## macOS (Apple Silicon & Intel)
 
 1. Download `aarch64.dmg` (Apple Silicon M-series) or `x64.dmg` (Intel).
-2. Drag **SKIMRE** into **Applications**.
-3. Because beta builds are not yet notarized, macOS Gatekeeper may block the first launch. After verifying `SHA256SUMS.txt`, right-click the app in Finder and choose **Open** (or allow it under **System Settings → Privacy & Security**).
+2. Drag **Skimre** into **Applications**.
+3. Because beta builds are not yet notarized by Apple, macOS Gatekeeper will warn on the first launch — follow the steps below after verifying `SHA256SUMS.txt`.
+
+## macOS Gatekeeper
+
+Current SKIMRE beta builds are ad-hoc signed and **not notarized by Apple** yet. Depending on your macOS version, use one of the methods below after verifying the `.dmg` checksum against `SHA256SUMS.txt`.
+
+### macOS 15 (Sequoia) and newer
+
+macOS Sequoia no longer lets you bypass Gatekeeper with right-click → **Open**. Instead:
+
+1. Try to open **Skimre** once from **Applications** and click **Done** on the warning dialog.
+2. Open **System Settings → Privacy & Security**.
+3. Scroll down to the **Security** section and click **Open Anyway** next to the message about **Skimre**.
+4. Confirm with your password or Touch ID and click **Open Anyway** again.
+
+### macOS 11–14 (including older Intel Macs)
+
+1. Open **Applications** in Finder.
+2. Right-click (or **Control**-click) **Skimre** and choose **Open**.
+3. Click **Open** in the confirmation dialog.
+
+### Terminal alternative (all macOS versions)
+
+After dragging **Skimre** to **Applications** and verifying its checksum, you can remove the quarantine attribute directly:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Skimre.app
+```
+
+> **Note:** On macOS, you can verify checksums with the built-in `shasum` tool:
+> `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`
 
 ## Verifying Checksums
 

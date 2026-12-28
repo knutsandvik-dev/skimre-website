@@ -1,15 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE } from '../../config/site';
+import { SITE, withBase } from '../../config/site';
 import { RELEASES, describeAsset, formatBytes, formatDate } from '../../lib/releases';
-import type { Lang } from '../../i18n/ui';
+import { langPrefix, type Lang } from '../../i18n/ui';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const prefix = langPrefix(lang);
 const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
+const gatekeeperDocUrl = withBase(`${prefix}/docs/installation/#macos-gatekeeper`);
 const stable = RELEASES.latestStable;
 const beta = RELEASES.latestBeta;
 const pending = RELEASES.pendingBeta ?? null;
@@ -110,6 +112,32 @@ const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
         ) : (
           <p class="mt-4 text-sm text-muted">{tr('No beta release available right now.', 'Ingen betautgivelse tilgjengelig.', 'Ii leat beta-almmuhus oažžumis dál.')}</p>
         )}
+      </div>
+    </div>
+
+    <div class="editorial-container mt-8">
+      <div class="rounded-md border border-amber/35 bg-charcoal/50 px-6 py-4 text-sm leading-relaxed text-muted">
+        <p class="font-medium text-ink">
+          {tr(
+            'macOS Gatekeeper warning on first launch',
+            'macOS Gatekeeper-advarsel ved første oppstart',
+            'macOS Gatekeeper-várrehus vuosttaš álggaheamis',
+          )}
+        </p>
+        <p class="mt-1.5">
+          {tr(
+            'SKIMRE beta builds (.dmg) are ad-hoc signed and not yet notarized by Apple, so macOS will show a security warning when you open the app for the first time. ',
+            'SKIMRE-betabygg (.dmg) er ikke Apple-notariserte ennå, så macOS vil vise en sikkerhetsadvarsel (Gatekeeper) første gang du åpner appen. ',
+            'SKIMRE beta-byggát (.dmg) eai leat vel Apple-notariserejuvvon, nu ahte macOS čájeha dorvvolašvuođavárrehusa (Gatekeeper) vuosttaš geardde go rabat prográmma. ',
+          )}
+          <a href={gatekeeperDocUrl} class="font-medium text-amber underline underline-offset-4 hover:text-ink transition-colors">
+            {tr(
+              'See how to open SKIMRE safely on macOS →',
+              'Se hvordan du åpner SKIMRE på macOS →',
+              'Geahča movt rahpat SKIMRE macOS:s →',
+            )}
+          </a>
+        </p>
       </div>
     </div>
   </section>

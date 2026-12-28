@@ -35,8 +35,38 @@ chmod +x Skimre_*_amd64.AppImage
 ## macOS (Apple Silicon og Intel)
 
 1. Last ned `aarch64.dmg` (Apple Silicon M-serien) eller `x64.dmg` (Intel).
-2. Dra **SKIMRE** over i **Programmer**.
-3. Fordi betabyggene ennå ikke er notariserte, kan Gatekeeper stoppe første oppstart. Høyreklikk appen og velg **Åpne** (eller tillat under **Systeminnstillinger → Personvern og sikkerhet**).
+2. Dra **Skimre** over i **Programmer**.
+3. Fordi betabyggene ennå ikke er Apple-notariserte, vil macOS Gatekeeper vise en advarsel første gang du åpner appen — følg trinnene under etter at du har verifisert `SHA256SUMS.txt`.
+
+## macOS Gatekeeper
+
+Dagens SKIMRE-betabygg er ad-hoc-signerte og **ikke notariserte av Apple** ennå. Etter at du har verifisert sjekksummen for `.dmg`-filen mot `SHA256SUMS.txt`, bruker du fremgangsmåten for din macOS-versjon:
+
+### macOS 15 (Sequoia) og nyere
+
+Fra macOS Sequoia fungerer ikke lenger høyreklikk → **Åpne** alene for unotariserte apper. Gjør i stedet dette:
+
+1. Prøv å åpne **Skimre** én gang fra **Programmer**, og klikk **Ferdig** på advarselen.
+2. Åpne **Systeminnstillinger → Personvern og sikkerhet**.
+3. Bla ned til **Sikkerhet** og klikk **Åpne likevel** ved meldingen om **Skimre**.
+4. Bekreft med passord eller Touch ID, og klikk **Åpne likevel** på nytt.
+
+### macOS 11–14 (inkludert eldre Intel-Mac-er)
+
+1. Åpne **Programmer** i Finder.
+2. Høyreklikk (eller hold **Ctrl** og klikk) på **Skimre** og velg **Åpne**.
+3. Klikk **Åpne** i bekreftelsesdialogen.
+
+### Alternativ via Terminal (alle macOS-versjoner)
+
+Etter at du har dratt **Skimre** inn i **Programmer** og verifisert sjekksummen, kan du fjerne karanteneflagget direkte:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Skimre.app
+```
+
+> **Merk:** På macOS kan du verifisere sjekksummer med det innebygde `shasum`-verktøyet:
+> `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`
 
 ## Verifisere sjekksummer
 
