@@ -10,7 +10,7 @@ const outFile = path.join(rootDir, 'src', 'data', 'releases.generated.json');
 const snapshotFile = path.join(rootDir, 'src', 'data', 'releases.snapshot.json');
 
 const REPO = process.env.PUBLIC_RELEASES_REPO || 'knutsandvik-dev/kornrom';
-const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=15`;
+const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
 
 function parseAssetPlatform(name) {
   const n = name.toLowerCase();
@@ -19,6 +19,25 @@ function parseAssetPlatform(name) {
   if (n.endsWith('.dmg') || n.endsWith('.app.tar.gz')) return 'macos';
   if (n.includes('sha256sums')) return 'checksum';
   return 'other';
+}
+
+function compareSemverDesc(a, b) {
+  const parse = (tag) => {
+    const m = String(tag || '').replace(/^v/, '').match(/^(\d+)\.(\d+)\.(\d+)(?:-([a-zA-Z]+)\.?(\d+)?)?/);
+    if (!m) return null;
+    return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] ? 0 : 1, m[5] ? Number(m[5]) : 0];
+  };
+  const pa = parse(a.tag);
+  const pb = parse(b.tag);
+  if (pa && pb) {
+    for (let i = 0; i < pa.length; i++) {
+      if (pb[i] !== pa[i]) return pb[i] - pa[i];
+    }
+    return 0;
+  }
+  const ta = Date.parse(a.publishedAt || '') || 0;
+  const tb = Date.parse(b.publishedAt || '') || 0;
+  return tb - ta;
 }
 
 function normalize(rawReleases, source) {
@@ -40,7 +59,8 @@ function normalize(rawReleases, source) {
           platform: parseAssetPlatform(a.name),
         }))
         .sort((a, b) => (platformOrder[a.platform] - platformOrder[b.platform]) || a.name.localeCompare(b.name)),
-    }));
+    }))
+    .sort(compareSemverDesc);
 
   const hasCompletePlatforms = (r) => {
     const p = new Set(r.assets.map((a) => a.platform));
