@@ -9,11 +9,25 @@ interface Props {
 
 const { lang } = Astro.props;
 const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang === 'se' ? se : en);
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang === 'no' ? 'nb' : lang === 'se' ? 'se' : 'en',
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.q[lang],
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a[lang],
+    },
+  })),
+};
 ---
 <BaseLayout
   lang={lang}
   title={tr('FAQ — SKIMRE', 'Spørsmål og svar — SKIMRE', 'Dávjá jearahuvvon — SKIMRE')}
   description={tr('Frequently asked questions about SKIMRE.', 'Ofte stilte spørsmål om SKIMRE.', 'Dávjá jearahuvvon gažaldagat SKIMRE birra.')}
+  structuredData={faqJsonLd}
 >
   <section class="editorial-section">
     <div class="editorial-container max-w-3xl">

@@ -14,8 +14,27 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  inLanguage: 'en',
+  author: {
+    '@type': 'Person',
+    name: post.data.author,
+    url: 'https://www.linkedin.com/in/ksandvik/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'SKIMRE',
+    url: 'https://skimre.photo/',
+  },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
 ---
-<BaseLayout lang="en" title={`${post.data.title} — SKIMRE`} description={post.data.description}>
+<BaseLayout lang="en" title={`${post.data.title} — SKIMRE`} description={post.data.description} structuredData={articleJsonLd}>
   <article class="editorial-section">
     <div class="editorial-container max-w-3xl">
       <a href={withBase('/news/')} class="text-xs uppercase tracking-[0.12em] text-muted hover:text-amber">← All updates</a>

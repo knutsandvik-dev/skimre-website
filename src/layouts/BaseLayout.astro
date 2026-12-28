@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE, withBase } from '../config/site';
+import { RELEASES } from '../lib/releases';
 import { UI, localizedUrls, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -33,18 +34,41 @@ const baseRss = withBase(lang === 'no' ? '/no/rss.xml' : lang === 'se' ? '/se/rs
 const htmlLang = lang === 'no' ? 'nb' : lang === 'se' ? 'se' : 'en';
 const ogLocale = lang === 'no' ? 'nb_NO' : lang === 'se' ? 'se_NO' : 'en_GB';
 
-const defaultJsonLd = {
+const isDefaultOg = ogImage === '/images/hero-fjord.jpg';
+const latestVersion = RELEASES.latestBeta?.tag ?? RELEASES.latestStable?.tag;
+const screenshotAbs = new URL(withBase('/images/screenshot-negative-lab.jpg'), Astro.site).toString();
+const defaultJsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'SKIMRE',
   applicationCategory: 'PhotographyApplication',
   operatingSystem: 'Linux, Windows, macOS',
   license: 'https://www.mozilla.org/en-US/MPL/2.0/',
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  ...(latestVersion ? { softwareVersion: latestVersion } : {}),
   url: Astro.site?.toString(),
+  downloadUrl: new URL(withBase('/download/'), Astro.site).toString(),
+  screenshot: screenshotAbs,
+  codeRepository: SITE.githubRepo,
+  sameAs: [SITE.githubRepo, 'https://www.linkedin.com/in/ksandvik/'],
+  featureList: [
+    'Non-destructive RAW editing with LibRaw and WebGL2',
+    'Physics v2 analog color negative conversion with CC BY 4.0 film profiles',
+    'Local SQLite photo library with sidecar files',
+    'Read-only Lightroom (.lrcat, .xmp) catalog and preset import',
+    'OpenStreetMap GPS map view and local ONNX face detection',
+    'Pure-Rust CMYK/RGB PDF 1.4 print layout engine',
+  ],
   description,
   author: {
     '@type': 'Person',
     name: SITE.author,
+    url: 'https://www.linkedin.com/in/ksandvik/',
   },
 };
 const jsonLd = structuredData || defaultJsonLd;
@@ -68,6 +92,7 @@ const jsonLd = structuredData || defaultJsonLd;
     )}
     <link rel="icon" type="image/png" href={withBase('/brand/skimre-icon-sm.png')} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} News`} href={baseRss} />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href={withBase('/llms.txt')} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -76,6 +101,13 @@ const jsonLd = structuredData || defaultJsonLd;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogAbs} />
+    {isDefaultOg && (
+      <>
+        <meta property="og:image:width" content="1344" />
+        <meta property="og:image:height" content="756" />
+      </>
+    )}
+    <meta property="og:image:alt" content={UI[lang].hero.imgAlt} />
     <meta property="og:locale" content={ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

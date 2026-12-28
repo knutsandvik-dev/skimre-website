@@ -1,0 +1,38 @@
+# SKIMRE
+
+> Local-first, open-source desktop photography platform uniting non-destructive RAW editing, photo library cataloging, camera-scanned analog film negative conversion, and print layout — without subscriptions or cloud lock-in.
+
+SKIMRE is developed independently by Knut Sandvik under the **MPL-2.0** license using **Tauri 2, Rust, TypeScript, and WebGL2**. Public beta installers are published for **Linux** (`.deb`, `.rpm`, `.AppImage`), **Windows** (`x64` `.exe`), and **macOS** (`aarch64.dmg` for Apple Silicon and `x64.dmg` for Intel).
+
+## Key Capabilities
+
+- **Non-destructive RAW editing:** LibRaw decoding, exposure/tone/curves, 8-color HSL, split toning, halation, film grain, vignette, spot healing, lens corrections, and LUT presets.
+- **Analog film negative conversion (Physics v2):** Linear-light `f32` optical density inversion, orange-mask film-base sampling (plus automatic fallback), spectral 3x3 dye unmixing using CC BY 4.0 film datasheet curves (`OwlMightyCh/film-scan-calibration`), roll-wide calibration, two-point neutral balance, flat-field correction, and pixel-aligned before/after export.
+- **Photo library & organization:** Local SQLite catalog with lightweight `*.kornrom.json` sidecars, folders, film rolls, collections, smart collections, ratings/flags, keyword search, GPS map clusters (OpenStreetMap + GPX), and optional local ONNX face detection (YuNet/SFace — no cloud uploads).
+- **Lightroom migration:** Read-only import for `.lrcat` catalogs (flags, stars, labels, collections, keywords), `.xmp` sidecars, and `.xmp`/`.lrtemplate` presets.
+- **Print layout & export:** Built-in pure-Rust PDF 1.4 engine (CMYK/RGB, zines, contact sheets, imposition), JPEG/PNG/TIFF/AVIF export, and slideshows.
+- **Languages:** English (`/`), Norwegian Bokmål (`/no/`), and Northern Sámi / Davvisámegiella (`/se/`).
+
+## Official Links
+
+- [Homepage (EN)](https://skimre.photo/)
+- [Homepage (NO)](https://skimre.photo/no/)
+- [Homepage (SE)](https://skimre.photo/se/)
+- [Download Center](https://skimre.photo/download/)
+- [Features](https://skimre.photo/features/)
+- [Analog & Film Profiles](https://skimre.photo/analog/)
+- [Roadmap](https://skimre.photo/development/)
+- [FAQ](https://skimre.photo/faq/)
+- [The Story Behind SKIMRE](https://skimre.photo/news/the-story-behind-skimre/)
+- [Documentation (EN)](https://skimre.photo/docs/getting-started/)
+- [Documentation (NO)](https://skimre.photo/no/docs/getting-started/)
+- [Documentation (SE)](https://skimre.photo/se/docs/getting-started/)
+- [Installation & macOS Gatekeeper Fix](https://skimre.photo/docs/installation/#macos-gatekeeper)
+- [Negative Conversion Docs](https://skimre.photo/docs/negative-conversion/)
+- [GitHub Repository & Releases](https://github.com/knutsandvik-dev/kornrom)
+- [Creator (LinkedIn)](https://www.linkedin.com/in/ksandvik/)
+
+## Important Status Notes
+
+- **Active public beta:** Windows and macOS installers are currently ad-hoc signed / unsigned and not yet Apple-notarized. Verify downloads against `SHA256SUMS.txt` on GitHub Releases.
+- **Free & open source:** Zero subscription fees, local-first storage, source code available under MPL-2.0.
