@@ -66,12 +66,15 @@ const msgUnconfigured = tr(
         class="mt-8 space-y-6 rounded-md border border-hairline bg-charcoal/40 p-7 sm:p-8"
         action={SITE.integrations.brevoFormAction || undefined}
         method="POST"
+        data-type="subscription"
         data-configured={configured ? '1' : '0'}
         novalidate
       >
         <div class="hidden" aria-hidden="true">
           <label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" />
         </div>
+        <input type="hidden" name="locale" value="en" />
 
         <div class="grid gap-5 sm:grid-cols-2">
           <div>
@@ -146,6 +149,7 @@ const msgUnconfigured = tr(
       e.preventDefault();
       if (!feedback) return;
       if (form.querySelector('input[name="website"]')?.value?.trim()) return;
+      if (form.querySelector('input[name="email_address_check"]')?.value?.trim()) return;
       feedback.classList.remove('hidden', 'text-amber', 'text-red-400');
       const name = document.getElementById('nl-name')?.value?.trim();
       const email = document.getElementById('nl-email')?.value?.trim();

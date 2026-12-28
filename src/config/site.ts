@@ -12,7 +12,7 @@ export const SITE = {
   contactEmail: 'knut@sandvik.bz',
   // External integration endpoints (leave empty until configured; UI never fakes success).
   integrations: {
-    brevoFormAction: '', // e.g. https://xxxxx.sibforms.com/serve/...
+    brevoFormAction: 'https://badcaa3d.sibforms.com/serve/MUIFAPmsLBAv12yAUaTTeSLANVagiFcguo7qmVrXobueqIqFXLNqWFW6SgaLuDB3yrN2KXx9mp0CZo9ZWkDxPp2UPOBShQ98Z7l7KSFusBwNCP7QbwbPhgN-jxjDIdh1pCCqW_iUyzoklmUoV1KeKVW6SNAVNjZLYLvn5J_aV6in8Lfhns411qixSeVQ5kquevC9uiI0lYIeyOccSQ==',
     betaFormEndpoint: '', // e.g. Cloudflare Worker / Formspree / Brevo endpoint
     contactFormEndpoint: '', // e.g. secure form backend endpoint
     analyticsProvider: 'umami' as 'none' | 'plausible' | 'umami',
