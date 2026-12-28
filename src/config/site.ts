@@ -14,7 +14,7 @@ export const SITE = {
   integrations: {
     brevoFormAction: 'https://badcaa3d.sibforms.com/serve/MUIFAPmsLBAv12yAUaTTeSLANVagiFcguo7qmVrXobueqIqFXLNqWFW6SgaLuDB3yrN2KXx9mp0CZo9ZWkDxPp2UPOBShQ98Z7l7KSFusBwNCP7QbwbPhgN-jxjDIdh1pCCqW_iUyzoklmUoV1KeKVW6SNAVNjZLYLvn5J_aV6in8Lfhns411qixSeVQ5kquevC9uiI0lYIeyOccSQ==',
     betaFormEndpoint: 'https://badcaa3d.sibforms.com/serve/MUIFAGOloJjOGnx_BKeWE9stlio4yN7pPSvBxGqsluW6j1oy4Poke1aFzGo06OPDTbvQKN0PhRFtscwGV8NYJfmiyyDBC0jz02to2popbjV4UzIL7Oyn1RnUd3m5YWUdPmrNiggCdIHf2mhZYGQnD0DEPQ3R6YiOvkKJI9zy1Gnz0N6PG296XctgGwGK6zKaJ-g2cbAH0i6602FwHQ==',
-    contactFormEndpoint: '', // e.g. secure form backend endpoint
+    contactFormEndpoint: 'https://formspree.io/f/mvkrlodn',
     analyticsProvider: 'umami' as 'none' | 'plausible' | 'umami',
     analyticsDomain: '249b084c-2c69-4e8e-aaa9-19e8d2f13108',
     analyticsSrc: 'https://cloud.umami.is/script.js',
