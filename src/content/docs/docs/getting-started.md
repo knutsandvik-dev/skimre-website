@@ -17,6 +17,8 @@ SKIMRE is currently in public beta under **MPL-2.0**. Original photographs are n
 
 ## First Launch Setup Wizard
 
+![SKIMRE welcome screen introducing the local darkroom workflow](/images/screenshot-welcome.jpg)
+
 When you open SKIMRE for the first time, a short setup wizard helps you choose:
 
 - **Interface language:** English, Norwegian Bokmål (`nb`), or Northern Sami (`se`).

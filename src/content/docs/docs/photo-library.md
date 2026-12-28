@@ -5,6 +5,8 @@ description: Organizing folders, importing, ratings, smart collections, culling,
 
 SKIMRE indexes your existing photo folders into a fast local **SQLite** database without moving or duplicating files.
 
+![SKIMRE Library displaying scanned 35mm CR2 color negatives in a dark grid](/images/screenshot-library.jpg)
+
 ## Core Organization Tools
 
 - **Root Folders & Subfolders:** Add any existing directory via **Settings → Folders** or the sidebar.
@@ -36,7 +38,11 @@ Save frequently used searches as **Smart Albums** that update automatically as n
 - **Safe Photo Import:** Copy from memory cards or folders with duplicate badges, optional subfolder templates, film roll linking, and film stock tag suggestions.
 - **Lightroom Import:** Read `.lrcat` catalogs and `.xmp` sidecars **read-only** without touching original files.
 
+![SKIMRE Lightroom migration settings for .lrtemplate presets, .xmp sidecars, and .lrcat catalogs](/images/screenshot-lightroom.jpg)
+
 ## Local Faces & Map Views
 
 - **Faces:** Optional local YuNet + SFace ONNX face detection, landmark alignment, and clustering — zero cloud services.
 - **Map:** Editable geolocation view using OpenStreetMap tiles (GPX import supported).
+
+![SKIMRE Map view showing clustered GPS photo locations over the Oslo fjord](/images/screenshot-map.jpg)

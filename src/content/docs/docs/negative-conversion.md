@@ -5,6 +5,10 @@ description: Complete 6-step guide to converting color negatives, B&W film, and 
 
 Open any scanned negative in the **Negative** tab to launch the guided 6-step conversion workspace.
 
+![SKIMRE Negative Lab showing a raw 35mm CR2 color negative scan with sprocket holes and filmstrip](/images/screenshot-negative-raw.jpg)
+
+![SKIMRE Negative Lab converting the same frame to a positive landscape using Physics v2](/images/screenshot-negative-lab.jpg)
+
 ## The 6-Step Workflow
 
 1. **Sample Film Base:** Use **Sample film base** to click an unexposed orange border area (or clear leader). For RAW files, SKIMRE samples in **float32 linear light**.
@@ -19,6 +23,14 @@ Open any scanned negative in the **Negative** tab to launch the guided 6-step co
 4. **Refine Light & Color:** Fine-tune exposure, gamma, or sample neutral grays with the eyedropper (double-click any slider or label to reset to default). Additional controls (**Auto balance**, **RGB midtones**, **Color picker**) sit in a collapsible dropdown so the main panel stays uncluttered.
 5. **Advanced Color Options:** Adjust **Natural tone curve (%)** (`0%` = off), **Density channel balance (%)**, frame-only ROI analysis (recommended ON by default), optional reference-positive learning, or switch engine modes (`classic`, `natural`, `density`, `bw`, `slide`).
 6. **Dust & Spot Healing:** Click dust specks to remove them non-destructively (use `[` and `]` to adjust brush size).
+
+## Exporting Before & After Pairs
+
+Open **More options ▾ → Export before/after (negative + positive)** (added in `v0.3.0-beta.110`) to save two pixel-aligned PNGs with the exact same rotation, straightening, and crop (`<name>-negativ.png` and `<name>-positiv.png`).
+
+![Raw 35mm C-41 negative exported from SKIMRE Negative Lab (Akerselva, Oslo)](/images/demo-akerselva-negative.jpg)
+
+![Converted positive exported from SKIMRE Negative Lab (Akerselva, Oslo)](/images/demo-akerselva-positive.jpg)
 
 ## Saving the Roll
 

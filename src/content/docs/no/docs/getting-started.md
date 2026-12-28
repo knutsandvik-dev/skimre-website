@@ -17,6 +17,8 @@ SKIMRE er i offentlig beta under **MPL-2.0**. Originalbildene dine røres aldri,
 
 ## Veiviser ved første oppstart
 
+![SKIMREs velkomstskjerm som introduserer det lokale mørkerommet](/images/screenshot-welcome.jpg)
+
 Første gang du åpner SKIMRE kan du raskt stille inn:
 
 - **Språk:** Norsk bokmål, engelsk eller nordsamisk.

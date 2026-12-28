@@ -5,6 +5,8 @@ description: Non-destructive WebGL2 developing, Lensfun corrections, noise reduc
 
 SKIMRE's **Develop** module uses **LibRaw** decoding and **WebGL2** rendering for responsive, non-destructive RAW editing.
 
+![SKIMRE Develop workspace editing a Fujifilm RAF file with CineStill 800T LUT, halation, vignette, and film grain](/images/screenshot-develop.jpg)
+
 ## Core Adjustments
 
 - **Light & Tone:** Exposure, highlights, shadows, whites, blacks, contrast, and Auto-Tone (`Ctrl+Z` to undo).

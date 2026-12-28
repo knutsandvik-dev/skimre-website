@@ -5,6 +5,8 @@ description: Ikke-destruktiv WebGL2-redigering, Lensfun-korrigering, støyfjerni
 
 **Rediger**-modulen i SKIMRE bruker **LibRaw**-dekoding og **WebGL2**-rendring for rask, ikke-destruktiv RAW-fremkalling.
 
+![SKIMRE Rediger med Fujifilm RAF RAW-fil, CineStill 800T-LUT, halation, vignett og filmkorn](/images/screenshot-develop.jpg)
+
 ## Kjernejusteringer
 
 - **Lys og tone:** Eksponering, høylys, skygger, hvitt, svart, kontrast og Auto-tone (`Ctrl+Z` for å angre).

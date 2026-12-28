@@ -5,6 +5,10 @@ description: Komplett 6-stegs guide for fargenegativer, sorthvittfilm og E-6-dia
 
 Åpne et skannet negativ under **Negativ**-fanen for å starte den veiledede 6-stegs arbeidsflyten.
 
+![SKIMRE Negativ med ubehandlet 35 mm CR2-negativ, perforering og filmstripe på 36 bilder](/images/screenshot-negative-raw.jpg)
+
+![SKIMRE Negativ med samme bilde konvertert til positivt landskap med Fysikk v2](/images/screenshot-negative-lab.jpg)
+
 ## De 6 stegene
 
 1. **Mål filmbase:** Trykk **Mål filmbase** og klikk på et ueksponert område av den oransje filmkanten. For RAW-filer måles basen i **float32 lineært lys**.
@@ -19,6 +23,14 @@ description: Komplett 6-stegs guide for fargenegativer, sorthvittfilm og E-6-dia
 4. **Finjuster lys og farge:** Juster eksponering, gamma eller gråpipette rett i panelet (dobbeltklikk på enhver glider/etikett for å nullstille). Ekstra valg (**Auto-balanse**, **RGB-mellomtoner**, **Fargepipette**) ligger samlet i en nedtrekksboks for å holde visningen ryddig.
 5. **Avanserte fargevalg:** Styr **Naturlig tonekurve (%)** (`0 %` = av), **Kanalbalanse i tetthet (%)**, markert filmrute (anbefalt PÅ som standard), referansepositiv eller motorvalg (`classic`, `natural`, `density`, `bw`, `slide`).
 6. **Støv og flekkfjerning:** Klikk på støvkorn for ikke-destruktiv fjerning (`[` og `]` endrer penselstørrelsen).
+
+## Eksportere før/etter-par
+
+Åpne **Flere valg ▾ → Eksporter før/etter (negativ + positiv)** (fra `v0.3.0-beta.110`) for å lagre to pikseljusterte PNG-filer med helt lik rotasjon, oppretting og utsnitt (`<filnavn>-negativ.png` og `<filnavn>-positiv.png`).
+
+![Rått 35 mm C-41-negativ eksportert fra SKIMREs negativmodul (Akerselva, Oslo)](/images/demo-akerselva-negative.jpg)
+
+![Ferdig konvertert positiv eksportert fra SKIMREs negativmodul (Akerselva, Oslo)](/images/demo-akerselva-positive.jpg)
 
 ## Lagre hele filmrullen
 

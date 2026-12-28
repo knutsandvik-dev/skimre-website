@@ -5,6 +5,8 @@ description: Organisere mapper, importere, stjerner, smarte samlinger, utvelgels
 
 SKIMRE indekserer bildemappene dine i en rask lokal **SQLite**-database uten å flytte eller kopiere originalfilene.
 
+![SKIMRE Bibliotek med skannede 35 mm CR2-fargenegativer i mørkt rutenett](/images/screenshot-library.jpg)
+
 ## Grunnverktøy
 
 - **Rotmapper og undermapper:** Legg til eksisterende mapper via **Innstillinger → Mapper** eller sidepanelet.
@@ -36,7 +38,11 @@ Lagre hyppige søk som **Smarte album** som oppdaterer seg automatisk.
 - **Trygg bildeimport:** Kopiering med duplikatmerking, datomapper, kobling til filmrull og filmtype-tags.
 - **Lightroom-import:** Leser `.lrcat`-kataloger og `.xmp`-sidecars **skrivebeskyttet** uten å røre originalene.
 
+![SKIMREs innstillinger for Lightroom-import av presets, .xmp-sidecars og .lrcat-katalog](/images/screenshot-lightroom.jpg)
+
 ## Lokale ansikter og kart
 
 - **Ansikter:** Valgfri lokal YuNet + SFace ONNX-deteksjon, oppretting og klynging — null skytjenester.
 - **Kart:** Redigerbar kartvisning med OpenStreetMap og GPX-støtte.
+
+![SKIMRE Kartvisning med GPS-klynger over Oslofjorden og Håøya](/images/screenshot-map.jpg)
