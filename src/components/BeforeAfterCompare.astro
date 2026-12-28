@@ -15,26 +15,26 @@ interface Props {
 
 const {
   lang,
-  beforeSrc = '/images/demo-coastal-negative.jpg',
-  afterSrc = '/images/demo-coastal-positive.jpg',
+  beforeSrc = '/images/demo-silo-negative.jpg',
+  afterSrc = '/images/demo-silo-positive.jpg',
   beforeAlt = lang === 'no'
-    ? 'Simulert oransjemasket fargenegativ av et nordisk naust ved sjøen'
+    ? 'Ekte oransjemasket 35 mm fargenegativ av Grünerløkka studenthus (Siloen) i Oslo, eksportert fra SKIMRE'
     : lang === 'se'
-      ? 'Simulerejuvvon oranša-másket ivdnenegatiiva davvi fanasviesus meara gáttis'
-      : 'Simulated orange-masked color negative of a Nordic coastal boathouse',
+      ? 'Duohta oranša-másket 35 mm ivdnenegatiiva Oslo siloviessus, olggossáddejuvvon SKIMREs'
+      : 'Actual orange-masked 35mm color negative of Grünerløkka Studenthus (the Silo) in Oslo, exported from SKIMRE',
   afterAlt = lang === 'no'
-    ? 'Konvertert positivt fotografi av et værbitt nordisk naust ved stille sjø'
+    ? 'Ferdig konvertert positiv av Grünerløkka studenthus (Siloen) i Oslo, konvertert i SKIMRE'
     : lang === 'se'
-      ? 'Konverterejuvvon positiiva govva davvi fanasviesus jaskes meara gáttis'
-      : 'Converted positive photograph of a weathered wooden Nordic boathouse by calm sea',
+      ? 'Konverterejuvvon positiiva Oslo siloviessus, konverterejuvvon SKIMREs'
+      : 'Converted positive of Grünerløkka Studenthus (the Silo) in Oslo, converted inside SKIMRE',
   beforeLabel = UI[lang].compare.beforeLabel,
   afterLabel = UI[lang].compare.afterLabel,
   id = 'cmp-' + Math.random().toString(36).slice(2, 8),
 } = Astro.props;
 const c = UI[lang].compare;
 ---
-<figure class="skimre-compare-wrap" data-compare-id={id}>
-  <div class="skimre-compare relative aspect-[3/2] w-full overflow-hidden rounded-md border border-hairline bg-charcoal select-none" data-compare>
+<figure class="skimre-compare-wrap mx-auto max-w-[540px]" data-compare-id={id}>
+  <div class="skimre-compare relative aspect-[970/1500] w-full overflow-hidden rounded-md border border-hairline bg-charcoal select-none shadow-[var(--shadow-frame)]" data-compare>
     <img
       src={withBase(afterSrc)}
       alt={afterAlt}

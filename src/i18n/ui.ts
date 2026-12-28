@@ -47,12 +47,12 @@ export const UI = {
       legalDraftNote: 'Legal documents are editable drafts pending formal legal review.',
     },
     compare: {
-      beforeLabel: 'Color Negative (Illustrative)',
-      afterLabel: 'Converted Positive (Illustrative)',
+      beforeLabel: 'Raw 35mm Negative',
+      afterLabel: 'Converted in SKIMRE',
       ariaLabel: 'Before and after analog film conversion comparison slider',
       fullscreen: 'Fullscreen',
       exitFullscreen: 'Close fullscreen',
-      disclaimer: 'Illustrative photograph simulating an orange-masked C-41 negative and converted positive — not an exported app screenshot.',
+      disclaimer: 'Actual pixel-aligned 35mm C-41 color negative and converted positive exported directly from SKIMRE Negative Lab — Grünerløkka, Oslo.',
     },
     common: {
       learnMore: 'Learn more',
@@ -107,12 +107,12 @@ export const UI = {
       legalDraftNote: 'Juridiske tekster er redigerbare utkast som krever formell gjennomgang.',
     },
     compare: {
-      beforeLabel: 'Fargenegativ (illustrativt)',
-      afterLabel: 'Konvertert positiv (illustrativt)',
+      beforeLabel: 'Rått 35 mm negativ',
+      afterLabel: 'Konvertert i SKIMRE',
       ariaLabel: 'Før- og etter-sammenligning av analog filmkonvertering',
       fullscreen: 'Fullskjerm',
       exitFullscreen: 'Lukk fullskjerm',
-      disclaimer: 'Illustrativt fotografi som simulerer et oransjemasket C-41-negativ og konvertert positiv — ikke et skjermbilde fra appen.',
+      disclaimer: 'Ekte, pikseljustert 35 mm C-41-fargenegativ og ferdig positiv eksportert rett fra SKIMREs negativmodul — Grünerløkka, Oslo.',
     },
     common: {
       learnMore: 'Les mer',
@@ -167,12 +167,12 @@ export const UI = {
       legalDraftNote: 'Lágalaš teavsttat leat rievdadahtti čálusárvalusat mat gáibidit dárkkisteami.',
     },
     compare: {
-      beforeLabel: 'Ivdnenegatiiva (ovdamearka)',
-      afterLabel: 'Jorgaluvvon positiiva (ovdamearka)',
+      beforeLabel: '35 mm negatiiva',
+      afterLabel: 'Konverterejuvvon SKIMREs',
       ariaLabel: 'Ovdal ja maŋŋil buohtastahttin analoga filmma jorgaleamis',
       fullscreen: 'Ollesšearbma',
       exitFullscreen: 'Gidde ollesšearpma',
-      disclaimer: 'Govva čájeha oránšamaskájuvvon C-41-negatiivva ja positiivva ovdamearkan — ii leat šearbmagovva prográmmas.',
+      disclaimer: 'Duohta 35 mm C-41-ivdnenegatiiva ja konverterejuvvon positiiva olggossáddejuvvon njuolga SKIMRE Negatiiva-lábbas — Oslo.',
     },
     common: {
       learnMore: 'Loga eambbo',

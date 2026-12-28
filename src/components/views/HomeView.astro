@@ -214,9 +214,9 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-muted">
           {tr(
-            'Real product screenshots captured directly from SKIMRE v0.3.0-beta.108 on Linux — Library, Develop, Negative Lab (Physics v2), and Welcome overview.',
-            'Ekte skjermbilder tatt rett fra SKIMRE v0.3.0-beta.108 på Linux — Bibliotek, Rediger, Negativ (Fysikk v2) og velkomstskjerm.',
-            'Duohta šearbmagovat váldojuvvon njuolga SKIMRE v0.3.0-beta.108:s Linuxas — Bibliotehka, Rievdadeapmi, Negatiiva-lábba (Fysihkka v2) ja buresboahtinsiidu.',
+            'Real product screenshots captured directly from SKIMRE v0.3.0-beta.108 on Linux — Library, Develop, Negative Lab (Physics v2), Map/GPS, Lightroom migration, and Welcome overview.',
+            'Ekte skjermbilder tatt rett fra SKIMRE v0.3.0-beta.108 på Linux — Bibliotek, Rediger, Negativ (Fysikk v2), Kart/GPS, Lightroom-import og velkomstskjerm.',
+            'Duohta šearbmagovat váldojuvvon njuolga SKIMRE v0.3.0-beta.108:s Linuxas — Bibliotehka, Rievdadeapmi, Negatiiva-lábba (Fysihkka v2), Kárta/GPS, Lightroom-viežžan ja buresboahtinsiidu.',
           )}
         </p>
       </div>
@@ -298,6 +298,46 @@ const allNews = (await getCollection('news', ({ data }) => !data.draft && data.l
               'Negative Lab (Physics v2) — CC BY 4.0 spectral 3×3 unmixing, midtone anchor & 36-frame strip',
               'Negativ (Fysikk v2) — CC BY 4.0 spektral 3×3-avblanding, midttone-anker og filmstripe',
               'Negatiiva-lábba (Fysihkka v2) — CC BY 4.0 spektrála 3×3-earuhanmatriissa ja filbmastrijppa',
+            )}
+          </figcaption>
+        </figure>
+        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal shadow-[var(--shadow-frame)]">
+          <img
+            src={withBase('/images/screenshot-map.jpg')}
+            alt={tr(
+              'SKIMRE v0.3.0-beta.108 Map view displaying photo GPS clusters over the Oslo fjord and Håøya island',
+              'SKIMRE v0.3.0-beta.108 Kartvisning med GPS-klynger over Oslofjorden og Håøya',
+              'SKIMRE v0.3.0-beta.108 Kártačájáhus mas GPS-gokčamat oidnojit Oslo vuonas ja Håøya sullos',
+            )}
+            class="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="border-t border-hairline px-5 py-3.5 text-xs text-muted">
+            {tr(
+              'Map & GPS — clustered OpenStreetMap locations, GPX import & manual pin placement',
+              'Kart & GPS — klyngede OpenStreetMap-plasseringer, GPX-import og manuell GPS-setting',
+              'Kárta & GPS — OpenStreetMap-báikkit, GPX-viežžan ja giehta-GPS-biddjan',
+            )}
+          </figcaption>
+        </figure>
+        <figure class="overflow-hidden rounded-md border border-hairline bg-charcoal shadow-[var(--shadow-frame)]">
+          <img
+            src={withBase('/images/screenshot-lightroom.jpg')}
+            alt={tr(
+              'SKIMRE v0.3.0-beta.108 Lightroom import settings supporting .lrcat catalogs, .xmp sidecars, and presets',
+              'SKIMRE v0.3.0-beta.108 Lightroom-import med støtte for .lrcat-katalog, .xmp-sidecars og presets',
+              'SKIMRE v0.3.0-beta.108 Lightroom-viežžan mii doarju .lrcat-katalogaid, .xmp-fiillaid ja presets',
+            )}
+            class="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="border-t border-hairline px-5 py-3.5 text-xs text-muted">
+            {tr(
+              'Lightroom Migration — read-only .lrcat catalog, .xmp sidecar & preset importer',
+              'Lightroom-import — skrivebeskyttet .lrcat-katalog, .xmp-sidecars og preset-importør',
+              'Lightroom-viežžan — lohkan-dušše .lrcat-kataloga, .xmp-fiillat ja preset-viežži',
             )}
           </figcaption>
         </figure>
