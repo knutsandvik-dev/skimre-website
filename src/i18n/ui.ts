@@ -52,7 +52,7 @@ export const UI = {
       ariaLabel: 'Before and after analog film conversion comparison slider',
       fullscreen: 'Fullscreen',
       exitFullscreen: 'Close fullscreen',
-      disclaimer: 'Actual pixel-aligned 35mm C-41 color negative and converted positive exported directly from SKIMRE Negative Lab — Grünerløkka, Oslo.',
+      disclaimer: 'Actual pixel-aligned 35mm C-41 color negative and converted positive exported directly from SKIMRE Negative Lab — Akerselva, Oslo.',
     },
     common: {
       learnMore: 'Learn more',
@@ -112,7 +112,7 @@ export const UI = {
       ariaLabel: 'Før- og etter-sammenligning av analog filmkonvertering',
       fullscreen: 'Fullskjerm',
       exitFullscreen: 'Lukk fullskjerm',
-      disclaimer: 'Ekte, pikseljustert 35 mm C-41-fargenegativ og ferdig positiv eksportert rett fra SKIMREs negativmodul — Grünerløkka, Oslo.',
+      disclaimer: 'Ekte, pikseljustert 35 mm C-41-fargenegativ og ferdig positiv eksportert rett fra SKIMREs negativmodul — Akerselva, Oslo.',
     },
     common: {
       learnMore: 'Les mer',
@@ -172,7 +172,7 @@ export const UI = {
       ariaLabel: 'Ovdal ja maŋŋil buohtastahttin analoga filmma jorgaleamis',
       fullscreen: 'Ollesšearbma',
       exitFullscreen: 'Gidde ollesšearpma',
-      disclaimer: 'Duohta 35 mm C-41-ivdnenegatiiva ja konverterejuvvon positiiva olggossáddejuvvon njuolga SKIMRE Negatiiva-lábbas — Oslo.',
+      disclaimer: 'Duohta 35 mm C-41-ivdnenegatiiva ja konverterejuvvon positiiva olggossáddejuvvon njuolga SKIMRE Negatiiva-lábbas — Akerselva, Oslo.',
     },
     common: {
       learnMore: 'Loga eambbo',

@@ -15,26 +15,26 @@ interface Props {
 
 const {
   lang,
-  beforeSrc = '/images/demo-silo-negative.jpg',
-  afterSrc = '/images/demo-silo-positive.jpg',
+  beforeSrc = '/images/demo-akerselva-negative.jpg',
+  afterSrc = '/images/demo-akerselva-positive.jpg',
   beforeAlt = lang === 'no'
-    ? 'Ekte oransjemasket 35 mm fargenegativ av Grünerløkka studenthus (Siloen) i Oslo, eksportert fra SKIMRE'
+    ? 'Ekte oransjemasket 35 mm fargenegativ fra Akerselva med graffiti, trebro og Siloen i Oslo, eksportert fra SKIMRE'
     : lang === 'se'
-      ? 'Duohta oranša-másket 35 mm ivdnenegatiiva Oslo siloviessus, olggossáddejuvvon SKIMREs'
-      : 'Actual orange-masked 35mm color negative of Grünerløkka Studenthus (the Silo) in Oslo, exported from SKIMRE',
+      ? 'Duohta oranša-másket 35 mm ivdnenegatiiva Akerselvas Oslo, olggossáddejuvvon SKIMREs'
+      : 'Actual orange-masked 35mm color negative along Akerselva with graffiti, boardwalk, and the Silo in Oslo, exported from SKIMRE',
   afterAlt = lang === 'no'
-    ? 'Ferdig konvertert positiv av Grünerløkka studenthus (Siloen) i Oslo, konvertert i SKIMRE'
+    ? 'Ferdig konvertert positiv fra Akerselva med graffiti, trebro og Siloen i Oslo, konvertert i SKIMRE'
     : lang === 'se'
-      ? 'Konverterejuvvon positiiva Oslo siloviessus, konverterejuvvon SKIMREs'
-      : 'Converted positive of Grünerløkka Studenthus (the Silo) in Oslo, converted inside SKIMRE',
+      ? 'Konverterejuvvon positiiva Akerselvas Oslo, konverterejuvvon SKIMREs'
+      : 'Converted positive along Akerselva with graffiti, boardwalk, and the Silo in Oslo, converted inside SKIMRE',
   beforeLabel = UI[lang].compare.beforeLabel,
   afterLabel = UI[lang].compare.afterLabel,
   id = 'cmp-' + Math.random().toString(36).slice(2, 8),
 } = Astro.props;
 const c = UI[lang].compare;
 ---
-<figure class="skimre-compare-wrap mx-auto max-w-[540px]" data-compare-id={id}>
-  <div class="skimre-compare relative aspect-[970/1500] w-full overflow-hidden rounded-md border border-hairline bg-charcoal select-none shadow-[var(--shadow-frame)]" data-compare>
+<figure class="skimre-compare-wrap" data-compare-id={id}>
+  <div class="skimre-compare relative aspect-[1500/987] w-full overflow-hidden rounded-md border border-hairline bg-charcoal select-none shadow-[var(--shadow-frame)]" data-compare>
     <img
       src={withBase(afterSrc)}
       alt={afterAlt}
