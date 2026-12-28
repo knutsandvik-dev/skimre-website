@@ -66,25 +66,28 @@ const msgUnconfigured = tr(
         class="mt-8 space-y-6 rounded-md border border-hairline bg-charcoal/40 p-7 sm:p-8"
         action={SITE.integrations.betaFormEndpoint || undefined}
         method="POST"
+        data-type="subscription"
         data-configured={configured ? '1' : '0'}
         novalidate
       >
         <div class="hidden" aria-hidden="true">
           <label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" />
         </div>
+        <input type="hidden" name="locale" value="en" />
 
         <div class="grid gap-5 sm:grid-cols-2">
           <div>
             <label for="beta-name" class="block text-xs font-semibold uppercase tracking-wider text-ink">
               {tr('First name *', 'Fornavn *', 'Ovdanamma *')}
             </label>
-            <input id="beta-name" name="firstName" type="text" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
+            <input id="beta-name" name="FIRSTNAME" type="text" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
           </div>
           <div>
             <label for="beta-email" class="block text-xs font-semibold uppercase tracking-wider text-ink">
               {tr('Email address *', 'E-postadresse *', 'E-poastačujuhus *')}
             </label>
-            <input id="beta-email" name="email" type="email" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
+            <input id="beta-email" name="EMAIL" type="email" required class="mt-2 w-full rounded-sm border border-hairline bg-obsidian px-3.5 py-2.5 text-sm text-ink" />
           </div>
         </div>
 
@@ -204,6 +207,7 @@ const msgUnconfigured = tr(
       e.preventDefault();
       if (!feedback) return;
       if (form.querySelector('input[name="website"]')?.value?.trim()) return;
+      if (form.querySelector('input[name="email_address_check"]')?.value?.trim()) return;
       feedback.classList.remove('hidden', 'text-amber', 'text-red-400');
       const name = document.getElementById('beta-name')?.value?.trim();
       const email = document.getElementById('beta-email')?.value?.trim();
