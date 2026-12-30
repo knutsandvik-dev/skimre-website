@@ -15,29 +15,29 @@ const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang ==
 const topics =
   lang === 'no'
     ? [
-        { id: 'conversion', title: 'Negativkonvertering', body: 'Veiledet 6-stegs flyt: mål filmbase, rett opp og beskjær, velg filmtype, finjuster lys og farge, avanserte valg og støvfjerning.' },
-        { id: 'c41', title: 'Fargenegativfilm (C-41)', body: 'Lineær RAW-filmbasemåling, markert filmrute, rullbasert redigering og valg mellom Auto, Filmprofil (D-logE + spektral 3×3), Kalibrert, Egenkalib. og Fysikk v2.' },
-        { id: 'bw', title: 'Sorthvittfilm', body: 'Ren luminansinvertering uten uønsket fargestikk, med eksponering, gamma og finjusterbar kontrast.' },
+        { id: 'conversion', title: 'Negativkonvertering', body: 'Veiledet 6-stegs flyt: mål filmbase, Auto rett opp og beskjær, velg filmtype (Fysikk v2), juster lys/farge, valgfri kalibrering og støvfjerning.' },
+        { id: 'c41', title: 'Fargenegativfilm (C-41 & klar base)', body: 'Universell filmbasestøtte for oransje C-41-masker, ECN-2 og klare filmbaser. Velg mellom Fysikk v2 (anbefalt), Filmprofil, Rullkalibrert, Egenkalib. og Auto.' },
+        { id: 'bw', title: 'Sorthvittfilm', body: 'Ren luminansinvertering uten uønsket fargestikk, med eksponering, kontrast (gamma) og finjusterbare toner.' },
         { id: 'slides', title: 'Positivfilm og dias (E-6)', body: 'Egen dias-modus uten invertering for rask fargebalansering og katalogisering av skannede lysbilder.' },
-        { id: 'scanning', title: 'Filmskanning med kamera', body: 'Optimalisert for RAW-filer (.CR2, .NEF, .ARW, .RAF m.fl.) fra kamera-oppsett med lysbord og makroobjektiv.' },
-        { id: 'workflow', title: 'Analog arbeidsflyt', body: 'Organiser bilder i filmruller med metadata, tagg produsent og filmtype ved import, og eksporter hele rullen som 16-bit TIFF-kopier.' },
+        { id: 'scanning', title: 'Filmskanning og kalibrering', body: 'Optimalisert for RAW-skann (.CR2, .NEF, .ARW, .RAF m.fl.) med flattbilde-kalibrering mot ujevnt baklys, 2-punkts gråbalanse, soneanalyse og ColorChecker.' },
+        { id: 'workflow', title: 'Hel filmrull og bibliotek', body: 'Bytt filmstripen i bunnen mellom Negativ og Positiv, følg konverteringsgraden, kopier innstillinger til hele rullen på ett klikk og lagre ferdige PNG- eller 16-bit TIFF-kopier til biblioteket.' },
       ]
     : lang === 'se'
       ? [
-          { id: 'conversion', title: 'Negatiivakonverteren', body: 'Rávvejuvvon 6-lávkkát bargovuohki: mihtit filbmavuođu, njulge ja čuohpa, vállje filbmašlája, čuovgga ja ivnni fiinnálaš heiveheapmi, ovdánan válljejumit ja gavjja jávkadeapmi.' },
-          { id: 'c41', title: 'Ivdnenegatiivafilbma (C-41)', body: 'Lineára RAW-filbmavuođumihtten, merkejuvvon filbmaruvtto analyysa, rulla-vuođul rievdadeapmi ja 5 vuogi: Auto, Filbmaprofiila (D-logE + spektrála 3×3), Kalibrerejuvvon, Ieškalib. ja Fysihkka v2.' },
-          { id: 'bw', title: 'Čáhppes-vilges filbma', body: 'Buhtes čuovggafámolaš inverteren almmá ivdneboastuvuođaid haga, sierra eksponeren-, gamma- ja kontrasta-stivremiin.' },
-          { id: 'slides', title: 'Positiivafilbma ja diat (E-6)', body: 'Sierra dia-vuohki almmá inverterema haga jođánis ivdnedássedeapmái ja skánnejuvvon čuovgagovaid katalogiseremii.' },
-          { id: 'scanning', title: 'Filbmaskánnen kamerain', body: 'Optimiserejuvvon RAW-fiillaide (.CR2, .NEF, .ARW, .RAF ja earát) kameraplus čuovgabeavde ja makro-objektiivva bokte.' },
-          { id: 'workflow', title: 'Analoga bargovuohki', body: 'Čohkke govaid filbmarullaide metadieđuidguin, merke buvttadeaddji ja filbmašlája viežžama oktavuođas, ja eksportte olles rulla 16-bit TIFF-kopiijan.' },
+          { id: 'conversion', title: 'Negatiivakonverteren', body: 'Rávvejuvvon 6-lávkkát bargovuohki: mihtit filbmavuođu, njulge ja čuohpa, vállje Fysihkka v2, heiveha čuovgga/ivnni ja sihkko gavjja.' },
+          { id: 'c41', title: 'Ivdnenegatiivafilbma (C-41)', body: 'Lineára RAW-filbmavuođumihtten (oranša ja čielga filbmabása) ja 5 vuogi: Fysihkka v2, Filbmaprofiila, Rullakalibrerejuvvon, Ieškalib. ja Auto.' },
+          { id: 'bw', title: 'Čáhppes-vilges filbma', body: 'Buhtes čuovggafámolaš inverteren almmá ivdneboastuvuođaid haga.' },
+          { id: 'slides', title: 'Positiivafilbma ja diat (E-6)', body: 'Sierra dia-vuohki almmá inverterema haga jođánis ivdnedássedeapmái.' },
+          { id: 'scanning', title: 'Filbmaskánnen ja kalibreren', body: 'RAW-fiillaide duogáščuovga-kalibreremiin, 2-čuoggá ránesbalánssain, ivdneruvttu analysain ja ColorChecker:in.' },
+          { id: 'workflow', title: 'Olles rulla ja bibliotehka', body: 'Geahča strijppa positiivan, kopiere ásahusaid olles rullii ja vurke buot bibliotehkii duogážis.' },
         ]
       : [
-          { id: 'conversion', title: 'Film Negative Conversion', body: 'Guided 6-step workflow: measure film base, straighten & crop, choose film stock, refine tone & color, advanced options, and dust healing.' },
-          { id: 'c41', title: 'Color Negative Film (C-41)', body: 'Linear RAW film-base sampling, frame-only ROI analysis, roll-wide look application, and 5 modes: Auto, Film Profile (D-logE + spectral 3×3), Calibrated, Self-cal., and Physics v2.' },
-          { id: 'bw', title: 'Black and White Film', body: 'Clean luminance-only inversion with zero color cast, dedicated exposure and gamma control.' },
+          { id: 'conversion', title: 'Film Negative Conversion', body: 'Guided 6-step workflow: measure film base, Auto straighten & crop, pick Physics v2, refine exposure & color, optional calibration, and dust healing.' },
+          { id: 'c41', title: 'Color Negative Film (C-41 & Clear Base)', body: 'Universal support for orange C-41 masks, ECN-2, and clear-base color films across 5 modes: Physics v2 (default), Film Profile, Roll-calibrated, Self-cal., and Auto.' },
+          { id: 'bw', title: 'Black and White Film', body: 'Clean luminance-only inversion with zero color cast and full contrast control.' },
           { id: 'slides', title: 'Positive Film & Slides (E-6)', body: 'Non-inverting slide mode for fast tonal balancing and cataloging of scanned reversals.' },
-          { id: 'scanning', title: 'Camera Film Scanning', body: 'Built for linear RAW files (.CR2, .NEF, .ARW, .RAF, and more) captured on macro camera-scanning rigs.' },
-          { id: 'workflow', title: 'Analog Workflow', body: 'Group frames into film rolls with stock metadata, tag films at import, and batch-export rolls as 16-bit TIFF copies.' },
+          { id: 'scanning', title: 'Camera Scanning Calibration', body: 'Built for linear RAW files (.CR2, .NEF, .ARW, .RAF, etc.) with flat-field backlight calibration, 2-point gray balance, grid zone analysis, and ColorChecker support.' },
+          { id: 'workflow', title: 'Roll Strip & Library Export', body: 'Toggle the bottom roll strip between Negative and Positive, track frame progress, copy settings across the roll in one click, and save positive PNGs or 16-bit TIFFs straight to your library.' },
         ];
 ---
 <BaseLayout
@@ -63,6 +63,14 @@ const topics =
             'Digitalisere olles rullaid almmá originálaid lohkkema haga balvabálvalusaide. Doalat olles RAW-negatiivaid guoskkatkeahttá, ja ráhkat eahpe-hávkkodivva positiivakopiijaid ovtta oktasaš bargovugiin.'
           )}
         </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={withBase(lang === 'no' ? '/no/docs/negative-conversion/' : lang === 'se' ? '/se/docs/negative-conversion/' : '/docs/negative-conversion/')}
+            class="btn-primary"
+          >
+            {tr('Read Complete Negative Guide →', 'Les fullstendig negativguide →', 'Loga olles negatiivabagadus →')}
+          </a>
+        </div>
       </div>
       <div class="lg:col-span-6">
         <img

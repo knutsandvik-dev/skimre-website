@@ -66,6 +66,18 @@ export const FAQ_ITEMS: FaqEntry[] = [
   },
   {
     q: {
+      en: 'Do I need to understand advanced settings to convert negatives?',
+      no: 'Må jeg forstå avanserte innstillinger for å konvertere negativer?',
+      se: 'Fertengo áddet viiddiduvvon ásahusaid negatiivaid jorgalit?',
+    },
+    a: {
+      en: 'No. Physics v2 automatically converts ordinary color negatives with natural tones and highlights. Advanced options like Backlight calibration (flat-field), 2-point neutral balance, Grid zone analysis, Lock exposure/contrast, and ColorChecker are optional tools for uneven light tables or tricky rolls — all documented in plain language in the Negative Conversion docs.',
+      no: 'Nei. Fysikk v2 konverterer vanlige fargenegativer automatisk med naturlige farger og høylys. Avanserte valg som Kalibrer baklys (flattbilde), 2-punkts gråbalanse, Rutenett farge/lys, Lås lys/kontrast og ColorChecker er valgfrie verktøy for ujevne lysbord eller krevende ruller — alt forklart i detalj i dokumentasjonen.',
+      se: 'Ii. Fysihkka v2 konvertere dábálaš ivdnenegatiivaid automáhtalaččat. Viiddiduvvon válljejumit (duogáščuovgga kalibreren, 2-čuoggá ránesbalánsa, ivdneruvtto ja ColorChecker) leat eaktodáhtolaš reaiddut mat leat čilgejuvvon dokumentašuvnnas.',
+    },
+  },
+  {
+    q: {
       en: 'How do I report a bug or request a feature?',
       no: 'Hvordan melder jeg en feil eller foreslår en funksjon?',
       se: 'Movt dieđihan meattáhusa dahje evttohan ođđa doaimma?',
