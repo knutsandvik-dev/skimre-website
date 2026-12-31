@@ -13,7 +13,7 @@ Raba skánnejuvvon negatiiva **Negatiiva**-gilkoris. Standárdaválljen (**Fysih
 
 1. **Mihtit filbmavuođu:** Coahkkal čuovggahas filbmaravddas (doarju sihke oranša C-41-maskka ja čielga filbmavuođu). RAW-fiillat mihtiduvvojit lineára čuovggas.
 2. **Njulge ja čuohpa:** Geavat **Auto rett opp**, jorgal dahje čuohpa čielgasit gova siskkáldasa (čáhppes ravddaid haga).
-3. **Vállje filbmašlája ja modusa:**
+3. **Vállje filbmašlája ja modusa:** SKIMRE dovdá automáhtalaččat leago skánnen *Ivdnenegatiiva*, *Č/V-negatiiva* vai *Dias / Positiiva* ja doarju sihke RAW- ja JPEG/TIFF/PNG-fiillaid rullastrippas.
    - **Fysikk v2 *(ávžžuhuvvon standárda)*:** Buoremus automáhtalaš ivdnegovva, liikiivdnit ja dipma čuovggasat.
    - **Filmprofil (`D-logE`):** CC BY 4.0-kurvvat (`OwlMightyCh/film-scan-calibration`).
    - **Rullkalibrert:** Geavaha rullareferánssa dássedis ivdnái miehtá rulla.
@@ -37,4 +37,5 @@ Raba skánnejuvvon negatiiva **Negatiiva**-gilkoris. Standárdaválljen (**Fysih
 - **Kalibrere duogáščuovgga (flattbilde):** Váldde ovtta guorus RAW-gova duogáščuovggas filbma haga vai jávkada sevdnjes čiegaid ja eahpedássedis čuovgga miehtá rulla.
 - **Lohkat čuovgga/kontrástta:** Bisoha seamma vuođđočuovgga miehtá rulla govaide mat leat váldojuvvon seamma čuovggas.
 - **ColorChecker (4 čiega):** Kalibrere ivdnekoarttain (`ColorChecker Classic`) ja čájeha `ΔE2000`-dárkkisvuođa.
-- **Fargebehandling (`RAW lineær`, `Naturlig`, `Klassisk`, `Tetthet`, `Svart-hvitt`, `Dias / Positiv`):** RAW-fiillat geavahit `RAW lineær`; JPEG/TIFF geavahit `Naturlig`/`Klassisk`/`Tetthet`.
+- **Fargebehandling (`RAW lineær`, `Naturlig`, `Klassisk`, `Tetthet`, `Svart-hvitt`, `Dias / Positiv`):** RAW-fiillat geavahit `RAW lineær`; `Svart-hvitt` doarju maid BW400CN, bábernegatiivaid ja collodion-govaid; `Dias / Positiv` doarju E-6 ja Kodachrome-diat.
+- **24 sisabidjojuvvon teastagova:** Coahkkal **Teastagovat (24)** Negatiiva-lábbas dahje viečča ZIP-páhka [viežžansiiddus](/se/download/#test-samples). Liseansadieđut gávdnojit **Veahkki → Skimre birra** vuolde.

@@ -15,7 +15,7 @@ Open any scanned negative in the **Negative** tab to launch the guided 6-step co
 
 1. **Film Base:** Click **Sample film base** and click an unexposed area of the orange film border (or clear leader on B&W/clear-base color film). For RAW files, SKIMRE measures the film base in linear light and adapts automatically whether your stock uses an orange mask, weak tint, or clear base.
 2. **Rotate & Crop:** Click **Auto straighten**, rotate or mirror if needed, and crop cleanly inside the image area — excluding dark holder borders and sprocket holes. Switch between **Free** and **Locked aspect** (`3:2`, `XPan`, `4×5`, `8×10`) when resizing manually.
-3. **Choose Film Type & Conversion Mode:** Select *Color negative*, *B&W*, or *Slide*, then pick how colors are reconstructed:
+3. **Choose Film Type & Conversion Mode:** SKIMRE automatically detects whether a scan is a *Color negative*, *B&W negative*, or *Slide (positive)* and pre-selects the matching mode (you can override anytime at the top of the panel), then pick how colors are reconstructed:
    - **Physics v2 *(recommended default)*:** Produces natural colors, realistic skin tones, and soft highlight roll-off automatically by combining stock characteristics with physical density math.
    - **Film Profile:** Neutral conversion using measured open **CC BY 4.0** stock curves from `OwlMightyCh/film-scan-calibration` (*UltraMax 400, Portra 160/400/800, Gold 200, Ektar 100, Superia 400, Vision3 250D*). Creative film looks can be added separately in **Develop**.
    - **Roll-calibrated:** Applies your roll reference (**+ Use as reference**) for consistent color balance across frames.
@@ -96,8 +96,15 @@ Under **Color engine** you control how pixels are processed:
 | **Natural** | Softer highlight roll-off and gentler saturation than classic 8-bit inversion. | JPEG, PNG, or TIFF scans without a RAW original. |
 | **Classic** | Fast histogram-based inversion. | Legacy edits or simple 8-bit scans. |
 | **Density** | Simulates film density curves on non-RAW images and exposes **Film curve blend (%)**, **Highlight protection (%)**, and **Reduce green/cyan (%)**. | Taming harsh contrast or cyan casts on 8-bit/16-bit raster scans. |
-| **Black & White** | Pure luminance inversion with zero color cast. | Black-and-white negatives. |
-| **Slide / Positive** | Skips negative inversion while keeping crop, straightening, spot healing, and color tools. | E-6 slide film or pre-inverted positive scans. |
+| **Black & White** | Pure luminance inversion with ROI histogram normalization and automatic base compensation for chromogenic C-41 (BW400CN), waxed paper negatives, and wet collodion. | Black-and-white negatives, paper negatives, glass plates, and B&W conversions. |
+| **Slide / Positive** | Skips negative inversion while keeping automatic slide-mount/strip cropping and gentle fade/black-floor stabilization via the Auto Balance slider. | E-6 slide film, Kodachrome, or pre-inverted positive scans. |
+
+---
+
+## Roll Filmstrip for RAW & Raster Scans + 24 Built-in Test Images
+
+- **Universal Filmstrip:** The bottom filmstrip loads full rolls not only for **RAW files** (`.CR2`, `.NEF`, `.ARW`, `.RAF`, `.DNG`, etc.), but also directly for scanned **JPEG, TIFF, PNG, and WebP** frames.
+- **24 Built-in Test Images:** Click **Test samples (24)** on the Negative Lab toolbar or inside **More options ▾** to open 6 negatives, 6 slide positives, 6 paper negatives, and 6 wet-collodion/glass plates with verified open licenses (full photographer credits live under **Help → About Skimre**, and the standalone ZIP is available on the [Download page](/download/#test-samples)).
 
 When using **RAW linear** in **Auto** mode, two extra sliders live under **Advanced**:
 - **Soft contrast & highlights (%):** Gently lifts deep shadows and protects bright sky detail from clipping (`0%` = off).

@@ -15,27 +15,27 @@ const tr = (en: string, no: string, se: string) => (lang === 'no' ? no : lang ==
 const topics =
   lang === 'no'
     ? [
-        { id: 'conversion', title: 'Negativkonvertering', body: 'Veiledet 6-stegs flyt: mål filmbase, Auto rett opp og beskjær, velg filmtype (Fysikk v2), juster lys/farge, valgfri kalibrering og støvfjerning.' },
+        { id: 'conversion', title: 'Negativkonvertering', body: 'Veiledet 6-stegs flyt med automatisk gjenkjenning av fargenegativ, sorthvitt og lysbilde/dias — støtter både RAW-filer og JPEG/TIFF/PNG-skann i filmstripen.' },
         { id: 'c41', title: 'Fargenegativfilm (C-41 & klar base)', body: 'Universell filmbasestøtte for oransje C-41-masker, ECN-2 og klare filmbaser. Velg mellom Fysikk v2 (anbefalt), Filmprofil, Rullkalibrert, Egenkalib. og Auto.' },
-        { id: 'bw', title: 'Sorthvittfilm', body: 'Ren luminansinvertering uten uønsket fargestikk, med eksponering, kontrast (gamma) og finjusterbare toner.' },
-        { id: 'slides', title: 'Positivfilm og dias (E-6)', body: 'Egen dias-modus uten invertering for rask fargebalansering og katalogisering av skannede lysbilder.' },
+        { id: 'bw', title: 'Sorthvitt, papir & collodion', body: 'Ren luminansinvertering med automatisk filmbase-/tonehåndtering for klassisk S/H-film, kromogen C-41 (BW400CN), papirnegativer og våtcollodion.' },
+        { id: 'slides', title: 'Positivfilm og dias (E-6 & Kodachrome)', body: 'Egen dias-modus uten invertering med varsom normalisering av falming, ramme-/stripebeskjæring og full fargekontroll for E-6 og Kodachrome.' },
         { id: 'scanning', title: 'Filmskanning og kalibrering', body: 'Optimalisert for RAW-skann (.CR2, .NEF, .ARW, .RAF m.fl.) med flattbilde-kalibrering mot ujevnt baklys, 2-punkts gråbalanse, soneanalyse og ColorChecker.' },
         { id: 'workflow', title: 'Hel filmrull og bibliotek', body: 'Bytt filmstripen i bunnen mellom Negativ og Positiv, følg konverteringsgraden, kopier innstillinger til hele rullen på ett klikk og lagre ferdige PNG- eller 16-bit TIFF-kopier til biblioteket.' },
       ]
     : lang === 'se'
       ? [
-          { id: 'conversion', title: 'Negatiivakonverteren', body: 'Rávvejuvvon 6-lávkkát bargovuohki: mihtit filbmavuođu, njulge ja čuohpa, vállje Fysihkka v2, heiveha čuovgga/ivnni ja sihkko gavjja.' },
+          { id: 'conversion', title: 'Negatiivakonverteren', body: 'Rávvejuvvon 6-lávkkát bargovuohki automáhtalaš ivdnenegatiiva-, č/v- ja dias-dovdamiin sihke RAW- ja JPEG/TIFF/PNG-skánnemiidda.' },
           { id: 'c41', title: 'Ivdnenegatiivafilbma (C-41)', body: 'Lineára RAW-filbmavuođumihtten (oranša ja čielga filbmabása) ja 5 vuogi: Fysihkka v2, Filbmaprofiila, Rullakalibrerejuvvon, Ieškalib. ja Auto.' },
-          { id: 'bw', title: 'Čáhppes-vilges filbma', body: 'Buhtes čuovggafámolaš inverteren almmá ivdneboastuvuođaid haga.' },
-          { id: 'slides', title: 'Positiivafilbma ja diat (E-6)', body: 'Sierra dia-vuohki almmá inverterema haga jođánis ivdnedássedeapmái.' },
+          { id: 'bw', title: 'Čáhppes-vilges, báber ja collodion', body: 'Buhtes čuovggafámolaš inverteren ja automáhtalaš bása-heiveheapmi č/v-filbmii, BW400CN:ii, bábernegatiivaide ja collodionii.' },
+          { id: 'slides', title: 'Positiivafilbma ja diat (E-6)', body: 'Sierra dia-vuohki almmá inverterema haga jođánis ivdnedássedeapmái ja rámmáčuohpamii.' },
           { id: 'scanning', title: 'Filbmaskánnen ja kalibreren', body: 'RAW-fiillaide duogáščuovga-kalibreremiin, 2-čuoggá ránesbalánssain, ivdneruvttu analysain ja ColorChecker:in.' },
           { id: 'workflow', title: 'Olles rulla ja bibliotehka', body: 'Geahča strijppa positiivan, kopiere ásahusaid olles rullii ja vurke buot bibliotehkii duogážis.' },
         ]
       : [
-          { id: 'conversion', title: 'Film Negative Conversion', body: 'Guided 6-step workflow: measure film base, Auto straighten & crop, pick Physics v2, refine exposure & color, optional calibration, and dust healing.' },
+          { id: 'conversion', title: 'Film Negative Conversion', body: 'Guided 6-step workflow with automatic detection of color negatives, B&W negatives, and positive slides — supporting both RAW files and JPEG/TIFF/PNG scans in the filmstrip.' },
           { id: 'c41', title: 'Color Negative Film (C-41 & Clear Base)', body: 'Universal support for orange C-41 masks, ECN-2, and clear-base color films across 5 modes: Physics v2 (default), Film Profile, Roll-calibrated, Self-cal., and Auto.' },
-          { id: 'bw', title: 'Black and White Film', body: 'Clean luminance-only inversion with zero color cast and full contrast control.' },
-          { id: 'slides', title: 'Positive Film & Slides (E-6)', body: 'Non-inverting slide mode for fast tonal balancing and cataloging of scanned reversals.' },
+          { id: 'bw', title: 'Black & White, Paper & Collodion', body: 'Pure luminance inversion with ROI histogram normalization and base compensation for silver B&W, chromogenic C-41 (BW400CN), paper negatives, and wet collodion.' },
+          { id: 'slides', title: 'Positive Film & Slides (E-6 & Kodachrome)', body: 'Non-inverting slide mode with gentle fade recovery, slide-mount border cropping, and full tonal control for E-6 and Kodachrome.' },
           { id: 'scanning', title: 'Camera Scanning Calibration', body: 'Built for linear RAW files (.CR2, .NEF, .ARW, .RAF, etc.) with flat-field backlight calibration, 2-point gray balance, grid zone analysis, and ColorChecker support.' },
           { id: 'workflow', title: 'Roll Strip & Library Export', body: 'Toggle the bottom roll strip between Negative and Positive, track frame progress, copy settings across the roll in one click, and save positive PNGs or 16-bit TIFFs straight to your library.' },
         ];
@@ -69,6 +69,12 @@ const topics =
             class="btn-primary"
           >
             {tr('Read Complete Negative Guide →', 'Les fullstendig negativguide →', 'Loga olles negatiivabagadus →')}
+          </a>
+          <a
+            href={withBase(lang === 'no' ? '/no/download/#test-samples' : lang === 'se' ? '/se/download/#test-samples' : '/download/#test-samples')}
+            class="btn-secondary"
+          >
+            {tr('Download 24 Test Images →', 'Last ned 24 testbilder →', 'Viečča 24 teastagova →')}
           </a>
         </div>
       </div>

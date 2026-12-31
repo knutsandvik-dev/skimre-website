@@ -15,7 +15,7 @@ description: Komplett guide til SKIMRE Negativ — fra rask 1-klikks filmrullkon
 
 1. **Filmbase:** Trykk **Mål filmbase** og klikk på den ueksponerte oransje filmkanten (eller den klare kanten på sorthvitt/klar-base film). For RAW-filer måler SKIMRE filmbasen direkte i lineært lys før fargejustering, og tilpasser seg automatisk enten negativet har oransje C-41-maske, svak tone eller klar filmbase.
 2. **Utsnitt og oppretting:** Bruk **Auto rett opp**, roter eller speilvend, og trekk utsnittet rent inn i bildeflaten (uten svart filmkant eller perforering). Velg **Fri** eller **Låst forhold** (f.eks. `3:2`, `XPan`, `4×5`, `8×10`).
-3. **Velg filmtype og konverteringsmodus:** Velg filmtype (*Fargenegativ*, *Svart/hvitt*, *Lysbilde*) og ønsket konvertering:
+3. **Velg filmtype og konverteringsmodus:** SKIMRE gjenkjenner automatisk om skannet er *Fargenegativ*, *Svart/hvitt* eller *Lysbilde (dias)* og forhåndsvelger riktig modus (kan alltid overstyres øverst i panelet). Velg deretter konvertering:
    - **Fysikk v2 *(anbefalt standard)*:** Gjengir naturlige farger, hudtoner og myke høylys automatisk uten fargekast. Kombinerer filmspesifikk fargeprofil med fysisk lys- og tetthetsmodell.
    - **Filmprofil:** Nøytral konvertering basert på målte filmdata (**CC BY 4.0** fra `OwlMightyCh/film-scan-calibration` for *UltraMax 400, Portra 160/400/800, Gold 200, Ektar 100, Superia 400, Vision3 250D*). Kreativ filmlook kan legges til separat i **Rediger**.
    - **Rullkalibrert:** Bruker rullreferansen (**+ Bruk som referanse**) for jevn fargebalanse på tvers av en hel filmrull.
@@ -97,8 +97,15 @@ Under **Fargebehandling** velger du hvordan pikslene dekodes:
 | **Naturlig** | Mykere høylysbeskyttelse og roligere fargemetning enn gammel JPEG-konvertering. | For ferdige JPEG-, PNG- eller TIFF-skann når RAW ikke finnes. |
 | **Klassisk** | Enkel histogram-basert negativinvertering. | For eldre prosjekter eller rask testing av 8-bits skann. |
 | **Tetthet** | Simulerer filmlagets tetthetskurve oppå 8-bits/16-bits bilder. Gir ekstra kontroller: **Filmkurve-blanding (%)**, **Høylysbeskyttelse (%)** og **Demp grønt/cyan (%)**. | Når du vil dempe skarp digital kontrast på JPEG/TIFF-skann. |
-| **Svart-hvitt** | Ren gråskalakonvertering uten oransjemaske eller fargestikk. | For sorthvittnegativer (og hvis du vil se et fargenegativ i S/H). |
-| **Dias / Positiv** | Hoppper over negativ-invertering helt, men beholder oppretting, beskjæring, støvfjerning og fargejustering. | For positiver, E-6 lysbilder (dias) eller allerede inverterte TIFF-er. |
+| **Svart-hvitt** | Ren gråskalakonvertering med automatisk kompensasjon for kromogen C-41-maske (f.eks. BW400CN) og varm papir-/collodion-tone, samt utsnittbasert histogram. | For sorthvittnegativer, papirnegativer, collodion og S/H-konvertering. |
+| **Dias / Positiv** | Hoppper over negativ-invertering, bevarer ekte fargemiljø og gir skånsom balanse mot falming og skannerslør, samt automatisk beskjæring av diarammer og striper. | For positiver, E-6 lysbilder (Kodak Ektachrome, Fujichrome Provia), Kodachrome eller allerede inverterte skann. |
+
+---
+
+## Filmstripe for både RAW og skannede bilder + 24 innebygde testbilder
+
+- **Alle skann i filmstripen:** Nederst i Negativ-vinduet vises hele mappen eller rullen som filmstripe både for **RAW-filer** (`.CR2`, `.NEF`, `.ARW`, `.RAF`, `.DNG` m.fl.) og for skannede **JPEG-, TIFF-, PNG- og WebP-filer**.
+- **24 innebygde testbilder:** Klikk **Testbilder (24)** på verktøylinjen eller under **Flere valg ▾** i Negativ-modulen for å øve på 6 negativer, 6 positiver/dias, 6 papirnegativer og 6 collodion-/glassplater med verifisert åpen lisens. Pakken kan også lastes ned som ZIP fra [nedlastingssiden](/no/download/#test-samples), og full fotograf-/lisensoversikt finner du i appen under **Hjelp → Om Skimre**.
 
 Når **RAW lineær** brukes i **Auto**-modus finner du også to finjusteringsglidere under **Avansert**:
 - **Myk kontrast og høylys (%):** Løfter mørke skygger forsiktig og ruller av sterke høylys så himmel ikke brenner ut (`0 %` = av).

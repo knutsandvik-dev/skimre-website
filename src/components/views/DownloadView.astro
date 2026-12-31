@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, withBase } from '../../config/site';
 import { RELEASES, describeAsset, formatBytes, formatDate } from '../../lib/releases';
 import { langPrefix, type Lang } from '../../i18n/ui';
+import testSamples from '../../../public/downloads/test-samples/manifest.json';
 
 interface Props {
   lang: Lang;
@@ -16,6 +17,12 @@ const stable = RELEASES.latestStable;
 const beta = RELEASES.latestBeta;
 const pending = RELEASES.pendingBeta ?? null;
 const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
+const sampleCats = [
+  { id: 'negatives', label: tr('Negatives (6)', 'Negativer (6)', 'Negatiivat (6)') },
+  { id: 'positives', label: tr('Positives / Slides (6)', 'Positiver / Dias (6)', 'Positiivat / Dias (6)') },
+  { id: 'paper_negatives', label: tr('Paper Negatives (6)', 'Papirnegativer (6)', 'Bábernegatiivat (6)') },
+  { id: 'collodion', label: tr('Collodion & Glass Plates (6)', 'Collodion og glassplater (6)', 'Collodion ja glássapláhtat (6)') },
+] as const;
 ---
 <BaseLayout
   lang={lang}
@@ -138,6 +145,75 @@ const older = RELEASES.releases.filter((r) => r.tag !== beta?.tag).slice(0, 7);
             )}
           </a>
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated 24 Analog Test Samples -->
+  <section id="test-samples" class="editorial-section border-b border-hairline bg-charcoal/25">
+    <div class="editorial-container">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="eyebrow">{tr('Analog Test Pack', 'Analoge testbilder', 'Analoga teastagovat')}</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl text-ink">
+            {tr(
+              '24 License-Verified Test Images',
+              '24 lisenssjekkede testbilder for Negativlab',
+              '24 liseansadárkkistuvvon teastagova',
+            )}
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            {tr(
+              'Download the complete practice & benchmark archive (6 negatives, 6 slide positives, 6 waxed/paper negatives, and 6 wet-collodion/glass plates — also built straight into SKIMRE Negative Lab).',
+              'Last ned komplett pakke med 6 negativer, 6 positiver/dias, 6 papirnegativer og 6 collodion-/glassplater for å teste SKIMRE Negativlab (også innebygd i selve appen under «Testbilder (24)»).',
+              'Viečča olles páhka mas leat 6 negatiiva, 6 positiiva/dias, 6 bábernegatiiva ja 6 collodion-/glássapláhta (maiddái sisabidjojuvvon SKIMRE Negatiiva-lábbái).',
+            )}
+          </p>
+        </div>
+        <a
+          href={withBase('/downloads/skimre-testbilder-24.zip')}
+          download="skimre-testbilder-24.zip"
+          class="btn-primary shrink-0"
+        >
+          {tr('Download all 24 (ZIP · 6.4 MB)', 'Last ned alle 24 (ZIP · 6,4 MB)', 'Viečča buot 24 (ZIP · 6,4 MB)')}
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        {sampleCats.map((cat) => (
+          <div class="rounded-md border border-hairline bg-charcoal/50 p-6">
+            <h3 class="text-xl text-ink">{cat.label}</h3>
+            <ul class="mt-4 divide-y divide-hairline text-xs">
+              {testSamples.filter((s) => s.category === cat.id).map((s) => (
+                <li class="py-2.5 flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="font-medium text-ink">{lang === 'en' ? s.titleEn : s.titleNb}</div>
+                    <div class="mt-0.5 text-muted">
+                      {s.process} · {s.author} · <span class="text-ink/80">{s.license}</span>
+                    </div>
+                  </div>
+                  <div class="shrink-0 flex items-center gap-3">
+                    <a
+                      href={s.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-muted underline underline-offset-4 hover:text-ink"
+                    >
+                      {tr('Source', 'Kilde', 'Gáldu')}
+                    </a>
+                    <a
+                      href={withBase(`/downloads/test-samples/${s.file}`)}
+                      download={s.file}
+                      class="font-medium text-amber hover:underline underline-offset-4"
+                    >
+                      JPG
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
