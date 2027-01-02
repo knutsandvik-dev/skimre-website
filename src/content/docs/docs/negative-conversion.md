@@ -28,6 +28,14 @@ Open any scanned negative in the **Negative** tab to launch the guided 6-step co
 
 ---
 
+## Automation When a Negative Opens (new in 0.4.0-rc.4)
+
+- **Auto straighten, crop and convert:** When you open a negative, Skimre finds the frame, straightens it, crops away the holder/sprockets and converts it to a positive automatically. Everything can be overridden afterwards, and the automation can be switched off.
+- **Colour, B&W or slide is detected automatically** and the right mode is preselected.
+- **Show full negative + crop frame:** Shows the whole scan with the crop frame on top, so you can check the crop quickly.
+- **Key film settings under the film picker:** The most-used controls for the selected film look (Physics v2 and classic, including the zone tool) sit right below the film list.
+- **Keep crop aspect:** Manual adjustments keep the chosen aspect ratio, and you can set a percentage edge inset.
+
 ## Working With an Entire Film Roll
 
 At the bottom of Negative Lab sits the interactive **film roll strip**:

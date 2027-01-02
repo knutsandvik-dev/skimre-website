@@ -40,6 +40,14 @@ Save frequently used searches as **Smart Albums** that update automatically as n
 
 ![SKIMRE Lightroom migration settings for .lrtemplate presets, .xmp sidecars, and .lrcat catalogs](/images/screenshot-lightroom.jpg)
 
+## Lightroom Catalog With Edits
+
+From 0.4.0-rc.4, `.lrcat` import also brings in **Develop edits** (tone, colour, HSL, curve, crop, grain, vignette) — no XMP files needed. It is robust for large catalogs and skips unavailable files. See [Lightroom](/docs/lightroom/).
+
+## DAM Tools
+
+The **DAM** button in the library toolbar gathers archiving tools: XMP/IPTC sync and metadata, batch rename, duplicate finder, multiple catalogs and catalog export, hot folder, offline-drive sync, video files, a static web gallery and EXIF/GPS stripping on export.
+
 ## Local Faces & Map Views
 
 - **Faces:** Optional local YuNet + SFace ONNX face detection, landmark alignment, and clustering — zero cloud services.

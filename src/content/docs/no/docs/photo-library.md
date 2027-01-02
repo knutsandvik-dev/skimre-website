@@ -40,6 +40,23 @@ Lagre hyppige søk som **Smarte album** som oppdaterer seg automatisk.
 
 ![SKIMREs innstillinger for Lightroom-import av presets, .xmp-sidecars og .lrcat-katalog](/images/screenshot-lightroom.jpg)
 
+## Lightroom-katalog med redigeringer
+
+Fra 0.4.0-rc.4 importerer `.lrcat` også **Develop-redigeringer** (tone, farge, HSL, kurve, utsnitt, korn, vignett) — du trenger ikke XMP-filer. Importen er robust for store kataloger og hopper over utilgjengelige filer. Se [Lightroom](/no/docs/lightroom/) for detaljer.
+
+## DAM-verktøy
+
+Knappen **DAM** i bibliotekets verktøylinje samler verktøy for arkivering:
+
+- **XMP/IPTC-synk** og metadata (tittel, bildetekst, opphavsrett m.m.)
+- **Batch-omdøping** med mønstre
+- **Duplikatsøk** på tvers av mapper
+- **Flere kataloger** og **katalogeksport**
+- **Overvåket mappe** (hot folder) som importerer nye filer automatisk
+- **Frakoblet disk-synk** og visning av **videofiler**
+- **Statisk webgalleri** (HTML som kan legges på hvilken som helst webserver)
+- **Fjerning av EXIF/GPS** ved eksport
+
 ## Lokale ansikter og kart
 
 - **Ansikter:** Valgfri lokal YuNet + SFace ONNX-deteksjon, oppretting og klynging — null skytjenester.

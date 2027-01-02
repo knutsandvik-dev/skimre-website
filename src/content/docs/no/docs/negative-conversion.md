@@ -28,6 +28,14 @@ description: Komplett guide til SKIMRE Negativ — fra rask 1-klikks filmrullkon
 
 ---
 
+## Automatikk når negativet åpnes (nytt i 0.4.0-rc.4)
+
+- **Auto rett opp, beskjær og konverter:** Når du åpner et negativ, finner Skimre filmruten, retter den opp, beskjærer bort filmholder/perforering og konverterer til positiv — uten at du trenger å trykke noe. Alt kan overstyres etterpå, og automatikken kan slås av.
+- **Farge, S/H eller dias gjenkjennes automatisk** og riktig modus forhåndsvelges.
+- **Vis hele negativet + utsnittsramme:** Viser hele skannet med beskjæringsrammen oppå, slik at du raskt ser om utsnittet ble riktig før du går videre.
+- **Viktigste filminnstillinger under filmvelgeren:** De mest brukte justeringene for valgt filmlook (Fysikk v2 og klassisk, inkludert soneverktøyet) ligger rett under listen med filmer.
+- **Behold utsnittsformat:** Når du justerer et valgt utsnitt (f.eks. 3:2) manuelt, beholdes formatet. Du kan også angi hvor mange prosent av ytterkanten som skal trekkes fra.
+
 ## Arbeide med hel filmrull
 
 Nederst i Negativ-vinduet ligger **filmrullstripen**:

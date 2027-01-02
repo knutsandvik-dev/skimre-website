@@ -59,6 +59,8 @@ export default defineConfig({
             { slug: 'docs/photo-library' },
             { slug: 'docs/raw-editing' },
             { slug: 'docs/export' },
+            { slug: 'docs/print-layout' },
+            { slug: 'docs/lightroom' },
           ],
         },
         {
